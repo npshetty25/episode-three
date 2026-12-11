@@ -1,4 +1,5 @@
-"""Build the dashboard's snapshot files (app_data/) from the database and the committed reports. Pure functions.
+"""Build the dashboard's snapshot files (app_data/, or the committed public_data/) from the database and the committed
+reports. Pure functions.
 
 The app reads ONLY these files, never MongoDB: a database outage or an IP change cannot break a demo. Every file
 carries `_meta` = {source, exported_at}; apart from exported_at the content is deterministic.
@@ -11,6 +12,10 @@ from episode_three.collect.season_forecast import exclusion_counts
 
 SNAPSHOT_FILES = ("home.json", "model_a_report.json", "model_b_report.json", "forecast.json")
 DEMO_FILE = "dropped_demo.json"   # written by scripts/export_dropped_demo.py, not by the main export (TASK 023)
+# The public snapshot (TASK 024 ruling b) never contains Kaggle user-level rows: MAL-scraped per-user data is not
+# republished (spec §4.6). These keys of dropped_demo.json describe the Kaggle test users and are left out.
+PUBLIC_EXCLUDED_KEYS = ("test_users", "selection_rule")
+KAGGLE_USER_MARKERS = ("mal_user", "user_key", "Test user", "test_users")
 STATUS_ORDER = ("CURRENT", "PLANNING", "COMPLETED", "DROPPED", "PAUSED", "REPEATING")
 
 
@@ -155,13 +160,36 @@ def _manifest_entries(directory):
     return json.loads(path.read_text(encoding="utf-8"))["files"] if path.exists() else []
 
 
-def write_snapshot(directory, files, exported_at):
+def public_demo(demo):
+    """dropped_demo.json for the public snapshot: the author's hold-out and list and the importance chart; every Kaggle
+    test-user row (and the rule that picked them) left out."""
+    return {k: v for k, v in demo.items() if k not in PUBLIC_EXCLUDED_KEYS and k != "_meta"}
+
+
+def kaggle_user_rows(files):
+    """What in {name: (payload, source)} would publish Kaggle user-level data: test-user rows, plus any file whose text
+    contains a Kaggle user marker. The public export writes nothing unless this is empty."""
+    found = []
+    for name, (payload, source) in files.items():
+        found += [f"{name}: test user {u.get('label')}" for u in payload.get("test_users", [])]
+        text = json.dumps(payload) + source
+        found += [f"{name}: contains '{marker}'" for marker in KAGGLE_USER_MARKERS if marker in text]
+    return found
+
+
+def write_snapshot(directory, files, exported_at, public=False):
     """files: {name: (payload, source)}. Writes each file with _meta and a manifest.json. Returns the manifest.
-    A file written by another export (dropped_demo.json) keeps its manifest entry while the file exists."""
+    Local: a file written by another export (dropped_demo.json) keeps its manifest entry while the file exists.
+    Public (public_data/, committed): the manifest says "public": true and lists only the files written here; it refuses
+    to write anything if a file would contain Kaggle user-level rows."""
     directory = Path(directory)
+    if public:
+        problems = kaggle_user_rows(files)
+        if problems:
+            raise ValueError("public snapshot would contain Kaggle user rows: " + "; ".join(problems))
     directory.mkdir(parents=True, exist_ok=True)
-    kept = [f for f in _manifest_entries(directory) if f["name"] not in files and (directory / f["name"]).exists()]
-    manifest = {"exported_at": exported_at, "files": []}
+    kept = [] if public else [f for f in _manifest_entries(directory) if f["name"] not in files and (directory / f["name"]).exists()]
+    manifest = {"exported_at": exported_at, "files": [], "public": public}
     for name, (payload, source) in files.items():
         path = directory / name
         _write_json(path, with_meta(payload, source, exported_at))

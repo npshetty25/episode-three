@@ -285,3 +285,48 @@ def test_my_list_line_does_not_claim_nothing_is_flagged_when_a_row_is(snapshot):
 def test_forecast_caption_uses_the_instructor_wording(snapshot):
     assert any("A few finished shows prove nothing either way, so they are not summarised; the model's quality is the "
                "test result above." in c.value for c in run(FORECAST_PAGE).caption)
+
+
+# --- Public mode (TASK 024 ruling c) ------------------------------------------------------------------------------------
+
+PUBLIC_LINE = ("Demo viewers from the anonymous Kaggle test set are shown only in the local version: that data was "
+               "collected from MyAnimeList, and its per-user rows are not republished.")
+
+
+@pytest.fixture
+def public_only(tmp_path, monkeypatch):
+    """app_data/ absent, public_data/ present: the deployed situation. Uses the folder fallback, not the forced folder."""
+    write_fixture(tmp_path / "public_data", public=True)
+    monkeypatch.delenv("EPISODE_THREE_APP_DATA", raising=False)
+    monkeypatch.setenv("EPISODE_THREE_LOCAL_DATA", str(tmp_path / "app_data"))
+    monkeypatch.setenv("EPISODE_THREE_PUBLIC_DATA", str(tmp_path / "public_data"))
+    return tmp_path
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_every_page_runs_from_the_public_snapshot_alone(public_only, page):
+    at = run(page)
+    assert not at.exception
+    errors = [e.value for e in at.error]
+    assert errors == [] or (page.endswith("Model_Report.py") and len(errors) == 1 and errors[0].startswith("**FAIL**"))
+    assert any("Data as of 2026-12-11 00:00 UTC: the public snapshot" in c.value for c in at.caption)
+    assert "Test user" not in visible_text(at)
+
+
+def test_public_mode_replaces_the_test_users_with_one_line(public_only):
+    at = run(DROPPED_PAGE)
+    assert [i.value for i in at.info][1:] == [PUBLIC_LINE]                          # after the flag line
+    assert at.selectbox[0].options == ["Author: finished shows (hold-out)", "Author: planning & watching list"]
+    assert list(at.dataframe[0].value["Title"]) == ["Dropped one", "Kept"]           # the hold-out, from public_data/
+    at = pick(at, "Author: planning & watching list")
+    assert list(at.dataframe[0].value["Score used"]) == ["forecast", "none", "current community"]
+
+
+def test_local_snapshot_wins_when_it_exists(public_only):
+    write_fixture(public_only / "app_data")
+    at = run(DROPPED_PAGE)
+    assert PUBLIC_LINE not in [i.value for i in at.info] and at.selectbox[0].options[0] == "Test user A"
+
+
+def test_local_mode_does_not_show_the_public_line(snapshot):
+    assert PUBLIC_LINE not in [i.value for i in run(DROPPED_PAGE).info]

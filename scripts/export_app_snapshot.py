@@ -1,12 +1,17 @@
 """Export the dashboard snapshot to app_data/ (git-ignored). Reads Atlas and the committed reports. 0 AniList requests.
 
 Run from the episode-three folder:
-    python -m scripts.export_app_snapshot
+    python -m scripts.export_app_snapshot             local snapshot, app_data/ (git-ignored)
+    python -m scripts.export_app_snapshot --public    public snapshot, public_data/ (COMMITTED, TASK 024 ruling b):
+        the same files plus the author's part of dropped_demo.json (hold-out, planning & watching list, importance),
+        read from app_data/. Every Kaggle test-user row is left out, and the export stops if any would be written.
+        The deployed app reads public_data/ whenever app_data/ is absent.
 
 The app reads only these files and never connects to MongoDB, so it works with Atlas unreachable. Each file records
 its source and the export time ("data as of" on the pages). Re-running changes nothing but the export time unless the
 data changed.
 """
+import argparse
 import json
 import subprocess
 import sys
@@ -25,6 +30,7 @@ from episode_three.features import model_b as mb
 from episode_three.models import demo_b
 
 APP_DATA = PROJECT_ROOT / "app_data"
+PUBLIC_DATA = PROJECT_ROOT / "public_data"
 REPORTS = PROJECT_ROOT / "reports"
 
 
@@ -49,7 +55,22 @@ def nirav_counts(database):
             "prediction_rows": int(len(predict)), "airing": int(predict["is_airing"].sum())}
 
 
+def public_demo_file():
+    """(payload, source) for public_data/dropped_demo.json, from the local demo export (never re-runs it)."""
+    path = APP_DATA / app_snapshot.DEMO_FILE
+    if not path.exists():
+        raise SystemExit(f"Stopped: {path.relative_to(PROJECT_ROOT)} is missing. Run python -m scripts.export_dropped_demo first.")
+    demo = json.loads(path.read_text(encoding="utf-8"))
+    return (app_snapshot.public_demo(demo),
+            f"app_data/{app_snapshot.DEMO_FILE} (exported {demo['_meta']['exported_at']}) without the Kaggle test users: "
+            "the author's hold-out and planning & watching list, and the importance chart")
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Export the dashboard snapshot (0 AniList requests).")
+    parser.add_argument("--public", action="store_true", help="write the committed public snapshot to public_data/")
+    public = parser.parse_args().public
+    out = PUBLIC_DATA if public else APP_DATA
     sys.stdout.reconfigure(errors="backslashreplace")
     database = db.get_client()[config.MONGODB_DB]
     print(f"Database: {database.name}")
@@ -72,16 +93,21 @@ def main():
     docs = list(database["forecast_candidates"].find({"season": run["season"], "season_year": run["season_year"]})) if run else []
     forecast = app_snapshot.forecast_view(run, docs)
 
-    manifest = app_snapshot.write_snapshot(APP_DATA, {
+    files = {
         "home.json": (home, "MongoDB my_entries + sync_runs (read-only copy of Nirav's AniList list)"),
         "model_a_report.json": (model_a, "reports/model_a_v1.json, reports/model_a_data_funnel.md (committed)"),
         "model_b_report.json": (model_b, "reports/model_b_v1.json, reports/model_b_data_funnel.md (committed); Nirav's counts from MongoDB"),
         "forecast.json": (forecast, "MongoDB forecast_candidates + sync_runs (scripts/forecast_season.py, model_a_v1)"),
-    }, exported_at)
-    print(f"\nWrote {APP_DATA.relative_to(PROJECT_ROOT)}/ (data as of {exported_at}):")
+    }
+    if public:
+        files[app_snapshot.DEMO_FILE] = public_demo_file()
+    manifest = app_snapshot.write_snapshot(out, files, exported_at, public=public)
+    print(f"\nWrote {out.relative_to(PROJECT_ROOT)}/ (data as of {exported_at}{', public' if public else ''}):")
     for f in manifest["files"]:
         print(f"  {f['name']:<22}{f['bytes']:>8,} bytes   source: {f['source']}")
-    print(f"  {'manifest.json':<22}{(APP_DATA / 'manifest.json').stat().st_size:>8,} bytes")
+    print(f"  {'manifest.json':<22}{(out / 'manifest.json').stat().st_size:>8,} bytes")
+    if public:
+        print(f"{len(app_snapshot.kaggle_user_rows(files))} Kaggle user rows (checked before writing).")
     print(f"\nNirav: {home['total']:,} entries {json.dumps(home['status_counts'])}; last synced {home['last_synced_at']}.")
     if forecast["season"]:
         print(f"Forecast: {forecast['season']} {forecast['season_year']}, {forecast['counts']['forecast']} shows.")

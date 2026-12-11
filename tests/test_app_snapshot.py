@@ -74,8 +74,12 @@ def demo_fixture():
             "importance": demo_b.importance_view(json.loads((REPORTS / "model_b_selection_v1.json").read_text(encoding="utf-8")))}
 
 
-def write_fixture(directory, exported_at="2026-12-11 00:00 UTC"):
-    """A small snapshot for the app tests: real committed model reports, a made-up home list and demo predictions."""
+def write_fixture(directory, exported_at="2026-12-11 00:00 UTC", public=False):
+    """A small snapshot for the app tests: real committed model reports, a made-up home list and demo predictions.
+    public=True writes it the way `export_app_snapshot --public` does (no Kaggle test users)."""
+    if public:
+        files = {**build_files(), snap.DEMO_FILE: (snap.public_demo(demo_fixture()), "fixture")}
+        return snap.write_snapshot(directory, files, exported_at, public=True)
     manifest = snap.write_snapshot(directory, build_files(), exported_at)
     snap.write_extra_file(directory, snap.DEMO_FILE, demo_fixture(), "fixture", exported_at)
     return manifest
@@ -128,3 +132,36 @@ def test_snapshot_is_deterministic_apart_from_the_export_time(tmp_path):
         assert one == two
     manifest = json.loads((tmp_path / "one" / "manifest.json").read_text(encoding="utf-8"))
     assert [f["name"] for f in manifest["files"]] == list(snap.SNAPSHOT_FILES) + [snap.DEMO_FILE] and all(f["source"] for f in manifest["files"])
+
+
+# --- Public snapshot (TASK 024 ruling b) --------------------------------------------------------------------------------
+
+def test_public_demo_keeps_the_author_and_drops_every_kaggle_test_user():
+    demo = demo_fixture()
+    public = snap.public_demo({**demo, "_meta": {"source": "x"}})
+    assert set(public) == set(demo) - {"test_users", "selection_rule"}
+    assert public["holdout"] == demo["holdout"] and public["my_list"] == demo["my_list"] and public["importance"]
+
+
+def test_kaggle_user_rows_finds_rows_and_markers():
+    assert snap.kaggle_user_rows({"a.json": ({"rows": [1]}, "fixture")}) == []
+    found = snap.kaggle_user_rows({"d.json": ({"test_users": [{"label": "Test user A"}]}, "fixture"),
+                                   "b.json": ({"x": "mal_user:123"}, "fixture")})
+    assert "d.json: test user Test user A" in found and "b.json: contains 'mal_user'" in found
+
+
+def test_public_write_refuses_kaggle_user_rows(tmp_path):
+    files = {**build_files(), snap.DEMO_FILE: (demo_fixture(), "fixture")}           # the local demo, with test users
+    with pytest.raises(ValueError, match="Kaggle user rows"):
+        snap.write_snapshot(tmp_path / "public", files, "2026-12-11 00:00 UTC", public=True)
+    assert not (tmp_path / "public").exists()                                         # nothing written
+
+
+def test_public_fixture_has_no_kaggle_user_data_anywhere(tmp_path):
+    manifest = write_fixture(tmp_path, public=True)
+    assert manifest["public"] is True
+    assert [f["name"] for f in manifest["files"]] == list(snap.SNAPSHOT_FILES) + [snap.DEMO_FILE]
+    for path in tmp_path.iterdir():
+        text = path.read_text(encoding="utf-8")
+        assert not any(marker in text for marker in snap.KAGGLE_USER_MARKERS), path.name
+    assert json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))["public"] is True

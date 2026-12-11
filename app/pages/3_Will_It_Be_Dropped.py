@@ -15,6 +15,8 @@ st.set_page_config(page_title="Will It Be Dropped? | Episode Three", layout="wid
 
 DEMO_MISSING = ("The predictions for this page are missing. Create them from the episode-three folder with:\n\n"
                 "`python -m scripts.export_dropped_demo`")
+PUBLIC_LINE = ("Demo viewers from the anonymous Kaggle test set are shown only in the local version: that data was "
+               "collected from MyAnimeList, and its per-user rows are not republished.")
 HOLDOUT, MY_LIST = "Author: finished shows (hold-out)", "Author: planning & watching list"
 INPUT_NAMES = {
     "user_genre_drop_rate": "Viewer's drop rate in the show's genres",
@@ -41,7 +43,9 @@ st.write(f"Model B ({demo['model_version']}) predicts the chance that a viewer d
 st.info(f"**The flag line:** shows at or above {round(100 * rf['threshold'])}% are flagged; about 1 in "
         f"{round(1 / rf['precision'])} flagged shows was really dropped on test.")
 
-users = {u["label"]: u for u in demo["test_users"]}
+users = {} if data.is_public() else {u["label"]: u for u in demo.get("test_users", [])}
+if not users:
+    st.info(PUBLIC_LINE)
 profile = st.selectbox("Profile", list(users) + [HOLDOUT, MY_LIST])
 
 
