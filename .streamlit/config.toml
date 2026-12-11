@@ -1,0 +1,9 @@
+# Streamlit settings for the dashboard (read when "streamlit run" is started from the episode-three folder).
+
+[browser]
+# Do not send Streamlit usage statistics.
+gatherUsageStats = false
+
+[server]
+# Serve the app to this computer only, not to other devices on the same network.
+address = "localhost"
