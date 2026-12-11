@@ -1,8 +1,17 @@
-# Episode Three: Project Spec v1.19 (2026-12-11)
+# Episode Three: Project Spec v1.20 (2026-12-11)
 
 > Written by the instructor; saved here verbatim by TASK 002. Changes to the plan go into a new spec version with a changelog entry, not silent edits.
 
 ## Changelog
+
+**v1.20 (2026-12-11)**, TASK 021 (dashboard skeleton: Home, Model Report, About & Credits; 0 AniList requests; Phase 9 started):
+1. **Streamlit 1.68.0**, the latest release, installed and pinned with its dependencies (altair 6.4.0, pillow 13.0.0, protobuf 7.37.0, starlette 1.10.0, uvicorn 0.56.0, watchdog 7.1.1 and others); runs on Python 3.13.5 with pandas 3.0.6 and numpy 2.5.3, no existing pin changed. Only built-in charts (`st.line_chart`, `st.table`, `st.metric`) and the built-in `streamlit.testing.v1.AppTest` are used (§9).
+2. **Ruling a: snapshot export.** `python -m scripts.export_app_snapshot` reads Atlas (`my_entries`, the latest `anilist_list` `sync_runs` row) and the committed reports, and writes `app_data/` (git-ignored): `home.json` (370 B), `model_a_report.json` (3,520 B), `model_b_report.json` (8,705 B), `manifest.json` (554 B). Every file has a `_meta` block (source, export time); the manifest lists each file's source and size. The pure view-building code is `episode_three/app_snapshot.py` (tested offline on the committed reports). **The app never imports pymongo or `episode_three.db`** and never reads `MONGODB_URI` (tested by parsing every module under `app/`). The app reads the folder through `app/data.py` (`st.cache_data`, keyed by path and modification time); if a file is missing the page shows "run: python -m scripts.export_app_snapshot" and stops (§8).
+3. **Ruling b: Kaggle demo users' rows stay local.** No Kaggle row is in the snapshot; Model B's page shows aggregate results only (§8).
+4. **Ruling c: wording follows §1.** No "first", no "predicts whether you'll like a show", no "real-time", no endorsement (only the line "Not affiliated with or endorsed by AniList or MyAnimeList."), not a tracker, and **every result number is read from the snapshot** of the committed test reports (a test fails if any string in `app/` contains a decimal number; the one exception is the definition "0.5 would be a coin flip"). Model B's FAIL is shown as an error box with the margin (+0.025 vs a +0.03 bar) and "The mark was not changed after seeing the result." Model A's PASS is shown as narrow (10.01% vs 10%). Banned phrases are tested on every page's rendered text (§1).
+5. **Ruling d: the author's profile on the Model Report.** States that the AniList list's 4,181 finished-or-dropped TV entries are outside Model B's training range (largest training user 2,750 history entries; no test user above 724), that the entry-count feature is capped at the training maximum, and that on unaired shows the model ranks only as well as the viewer's own drop rate (blanked RF 0.808 vs B2 0.807; +0.0009 [-0.0019, +0.0039]). The page uses "the author", not a pronoun (§7, §8).
+6. **Pages built.** `app/Home.py` (pitch, both models in plain words with their test results and verdicts, status counts of the author's list, last sync, links), `app/pages/1_Model_Report.py` (one tab per model: test table with 95% user/season CIs for all baselines and the model, paired CI vs the best baseline, PASS/FAIL vs the pre-set bar, data funnel, Model B calibration chart (10 bins, predicted vs actual), sensitivity highlights, pre-registration statement with lock commit and run count, MAE / ROC-AUC / PR-AUC / Brier explained in one line each) and `app/pages/9_About_and_Credits.py` (AniList API; Kaggle "Anime Recommendation Database 2020" by hernan4444, CC0, scraped from MyAnimeList; non-affiliation line; limitations; design decisions from §17). Numbering leaves room for Season Forecast, Will It Be Dropped? and My List (§8).
+7. **Tests.** `tests/test_app.py` (14 AppTest tests, offline, fixture snapshot in a temporary folder via `EPISODE_THREE_APP_DATA`) + `tests/test_app_snapshot.py` (4). The offline network guard in `tests/conftest.py` now allows loopback connections only (127.0.0.1, ::1), which asyncio needs on Windows to build its internal socket pair; every outside connection is still refused (§12).
 
 **v1.19 (2026-12-11)**, TASK 020 (Model B final evaluation on the locked test set; 0 AniList requests; Phase 8 closed):
 1. **Ruling a: leaf-size extension before the lock.** RF-only GroupKFold(5) on train, max_features 0.33, min_samples_leaf {20, 50, 100, 200, 400}: CV ROC-AUC 0.8703, 0.8717, 0.8721, **0.8721**, 0.8711 (100: 0.872069; 200: 0.872110). **Final leaf size 200, an interior optimum.** Validation re-reported: ROC-AUC 0.8577 [0.8453, 0.8695], PR-AUC 0.3613, Brier 0.0495; paired vs B3 +0.0211 [+0.0158, +0.0263]. Threshold re-chosen on validation: **0.2008** (P 0.354, R 0.454, F1 0.398). Family and max_features not reopened (§7).
@@ -577,12 +586,14 @@ The sample dataset was measured (143 MB) and dropped in TASK 002.
 
 | Page | Shows | Uses |
 |---|---|---|
-| Home | Counts by status, last sync time, what the project is | `my_entries`, `sync_runs` |
+| Home | Counts by status, last sync time, what the project is | `app_data/home.json` (exported from `my_entries`, `sync_runs`) |
 | Season Forecast | Current-season shows with ≥3 episodes: ep3 score, predicted finale ± test MAE | Model A, `score_trends` |
 | Will It Be Dropped? | Predicted drop probability per show for a demo profile (a held-out Kaggle test user, or Nirav), vs what actually happened; global feature importance | Model B, `predictions` |
-| Model Report | Metrics vs baselines, error charts (Streamlit built-in charts), and Nirav's profile vs the training users | `reports/*.json`, `reports/profile_vs_training.md` |
+| Model Report | Metrics vs baselines, error charts (Streamlit built-in charts), and Nirav's profile vs the training users | `app_data/model_*_report.json` (exported from `reports/*.json` and the funnel reports) |
 | About & Credits | Credits (AniList, Kaggle dataset), limitations, "not affiliated with MyAnimeList or AniList" | static |
 | My List *(optional)* | Read-only view of the synced AniList list | `my_entries` + `titles` |
+
+**Snapshot, not live (v1.20).** The app reads only `app_data/`, written by `python -m scripts.export_app_snapshot`; it never connects to MongoDB. Built so far: Home, Model Report (`pages/1_`), About & Credits (`pages/9_`).
 
 **Demo profiles (v1.5):** (a) anonymous held-out Kaggle test users; (b) Nirav's own list. Never other AniList users' lists.
 
@@ -601,7 +612,7 @@ The sample dataset was measured (143 MB) and dropped in TASK 002.
 | pyarrow 25.0.1 | Write/read Parquet samples (fast, typed, compressed) | installed (TASK 004) |
 | scikit-learn (+ joblib, included) | Models, metrics, saving models | Phase 6 |
 | Jupyter (VS Code notebooks) | Exploration only | Phase 2 |
-| Streamlit | Dashboard | Phase 9 |
+| Streamlit 1.68.0 | Dashboard; built-in charts and AppTest only | installed (TASK 021) |
 | pytest 9.1.1 | Tests. **New tool:** the standard, simplest Python test runner; needed for section 12 | installed (TASK 004) |
 | ~~ytmusicapi~~ | ~~YouTube Music~~ | **Removed in v1.5** (Phase 10) |
 
@@ -629,7 +640,8 @@ episode-three/
 │   ├── features/         # model_a.py, model_b.py
 │   └── models/           # train_a.py, train_b.py, evaluate.py, predict.py
 ├── scripts/              # entry points: python -m scripts.<name>
-├── app/                  # Streamlit: Home.py + pages/
+├── app/                  # Streamlit: Home.py + pages/ + data.py (reads app_data/ only)
+├── app_data/             # dashboard snapshot JSON (git-ignored; scripts/export_app_snapshot.py)
 ├── notebooks/            # exploration only, never imported
 ├── tests/  (+ tests/fixtures/*.json saved API responses)
 ├── reports/              # model_*_vN.json (committed)
@@ -667,6 +679,7 @@ episode-three/
 - **Parsing tests:** saved API responses in `tests/fixtures/` are parsed into our document shapes, so tests never call real APIs.
 - **Integration test:** a write/read/delete round trip against `episode_three_test`, marked so it can be skipped when offline.
 - **Model smoke tests:** load the saved model, predict one row, check the output range.
+- **App tests (v1.20):** Streamlit AppTest runs every page offline on a fixture snapshot; database-import, wording and hard-coded-number guards.
 - **Evaluation checks:** split disjointness (no shared users, no overlapping seasons) asserted in code.
 
 ## 13. Deliverables
