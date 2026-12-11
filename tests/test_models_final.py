@@ -111,8 +111,9 @@ def test_the_test_split_is_requested_from_one_script_only():
         for path in (ROOT / folder).rglob("*.py"):
             if pattern.search(path.read_text(encoding="utf-8")):
                 offenders.append(path.relative_to(ROOT).as_posix())
-    assert offenders == ["scripts/evaluate_model_a_final.py"]
-    assert len(pattern.findall((ROOT / "scripts" / "evaluate_model_a_final.py").read_text(encoding="utf-8"))) == 1
+    assert sorted(offenders) == ["scripts/evaluate_model_a_final.py", "scripts/evaluate_model_b_final.py"]   # one per model
+    for script in offenders:
+        assert len(pattern.findall((ROOT / script).read_text(encoding="utf-8"))) == 1
 
 
 # --- refit and scoring -------------------------------------------------------------------------------------------------

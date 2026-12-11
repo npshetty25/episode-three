@@ -90,3 +90,18 @@ def test_evaluation_is_deterministic_and_states_pass_or_fail(fitted):
     assert len(one["sensitivity"]["calibration_rf"]) == 10
     assert one["sensitivity"]["robustness"]["B2"]["blanked"] == one["sensitivity"]["robustness"]["B2"]["normal"]
     assert set(one["sensitivity"]["by_user_volume"]) == {"Q1", "Q2", "Q3", "Q4", "top_1pct_users"}
+
+
+def test_the_script_refuses_a_second_run_without_a_reason(monkeypatch, tmp_path):
+    import sys
+    from scripts import evaluate_model_b_final as script
+    existing = tmp_path / "model_b_v1.json"
+    existing.write_text(json.dumps({"run_count": 1}), encoding="utf-8")
+    monkeypatch.setattr(final_b, "REPORT_JSON", existing)
+    monkeypatch.setattr(final_b, "check_lock", lambda *a, **k: {"thresholds": {}})
+    loaded = []
+    monkeypatch.setattr(script.data_b, "load_model_b", lambda *a, **k: loaded.append(1))
+    monkeypatch.setattr(sys, "argv", ["evaluate_model_b_final"])
+    with pytest.raises(final_b.AlreadyEvaluated, match="--rerun-reason"):
+        script.main()
+    assert loaded == []                                                       # refused BEFORE the test split is loaded
