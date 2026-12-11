@@ -401,6 +401,76 @@
       }
     }
   },
+  "rf_leaf_extension": {
+    "chosen_at_boundary": false,
+    "chosen_leaf": 200,
+    "code_commit": "f4846a8dccd0803e4317744e7e16973ff98aaff7",
+    "cv_curve": {
+      "100": {
+        "mean_roc_auc": 0.872069,
+        "std_roc_auc": 0.008091
+      },
+      "20": {
+        "mean_roc_auc": 0.870326,
+        "std_roc_auc": 0.008309
+      },
+      "200": {
+        "mean_roc_auc": 0.87211,
+        "std_roc_auc": 0.008603
+      },
+      "400": {
+        "mean_roc_auc": 0.871051,
+        "std_roc_auc": 0.008716
+      },
+      "50": {
+        "mean_roc_auc": 0.871658,
+        "std_roc_auc": 0.007979
+      }
+    },
+    "fits": 27,
+    "grid": [
+      20,
+      50,
+      100,
+      200,
+      400
+    ],
+    "max_features": 0.33,
+    "paired_vs_B3_validation": {
+      "pr_auc": {
+        "ci95": [
+          0.01924,
+          0.054354
+        ],
+        "difference": 0.03649
+      },
+      "roc_auc": {
+        "ci95": [
+          0.015761,
+          0.026268
+        ],
+        "difference": 0.021125
+      }
+    },
+    "rule": "highest mean GroupKFold(5) ROC-AUC inside train; RF and max_features not reopened",
+    "validation": {
+      "brier": 0.049506,
+      "f1": 0.397999,
+      "pr_auc": 0.361327,
+      "pr_auc_ci95": [
+        0.323447,
+        0.401468
+      ],
+      "precision": 0.35428,
+      "recall": 0.454027,
+      "roc_auc": 0.857712,
+      "roc_auc_ci95": [
+        0.845278,
+        0.869492
+      ],
+      "threshold": 0.200832
+    }
+  },
   "robustness_validation": {
     "B1": {
       "blanked": {
