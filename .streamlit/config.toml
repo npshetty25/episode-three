@@ -7,3 +7,7 @@ gatherUsageStats = false
 [server]
 # Serve the app to this computer only, not to other devices on the same network.
 address = "localhost"
+
+[client]
+# Viewer toolbar: hides the Deploy button and developer options; this dashboard is only run locally.
+toolbarMode = "viewer"

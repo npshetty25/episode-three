@@ -71,6 +71,14 @@ def test_about_states_that_the_project_is_not_affiliated(snapshot):
     assert [i.value for i in at.info] == [NOT_AFFILIATED]
     text = visible_text(at)
     assert "hernan4444" in text and "CC0" in text and "AniList API" in text
+    assert "mild look-ahead" in text and "read from finished shows" in text          # TASK 023 disclosure
+
+
+def test_streamlit_config_is_local_and_hides_the_deploy_button():
+    import tomllib
+    config = tomllib.loads((APP.parent / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
+    assert config["client"]["toolbarMode"] == "viewer"
+    assert config["server"]["address"] == "localhost" and config["browser"]["gatherUsageStats"] is False
 
 
 @pytest.mark.parametrize("page", PAGES)

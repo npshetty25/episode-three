@@ -41,6 +41,9 @@ st.markdown(
     "- **Model A was trained on seasons from Fall 2018 to 2023** (and refitted on "
     f"{model_a['data_window']['fit']} before its final test on {model_a['data_window']['evaluated']}). "
     "Shows that behave unlike those seasons may be predicted worse.\n"
+    "- **Model A's episode count is a mild look-ahead.** For the training shows, the planned number of episodes was read "
+    "from finished shows, so it is the final count, which a viewer at episode 3 may not know for sure. This is "
+    "disclosed, not changed: the Season Forecast uses the count AniList lists while a show airs.\n"
     "- **Model B missed its pre-set target** on the test users (see the Model Report), although it beat every simple "
     "baseline reliably.")
 
