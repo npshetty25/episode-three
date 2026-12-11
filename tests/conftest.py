@@ -2,7 +2,7 @@
 
 A "fixture" is a piece of setup pytest runs for a test. The one below runs for
 EVERY test automatically (autouse) and makes any attempt to open a network
-connection fail, so normal tests are fast, repeatable, and never spend
+connection fail (except to this computer itself), so normal tests are fast, repeatable, and never spend
 AniList's rate limit. Tests marked @pytest.mark.live are allowed through.
 """
 import json
@@ -22,7 +22,16 @@ def block_network(request, monkeypatch):
     def refuse(*args, **kwargs):
         raise RuntimeError("This offline test tried to use the network. Mark it @pytest.mark.live if intended.")
 
-    monkeypatch.setattr(socket.socket, "connect", refuse)
+    real_connect = socket.socket.connect
+
+    def connect(sock, address, *args, **kwargs):
+        # Loopback only: on Windows, asyncio (used by Streamlit's AppTest) builds its internal
+        # socket pair by connecting to 127.0.0.1. That never leaves this computer.
+        if isinstance(address, tuple) and address[0] in ("127.0.0.1", "::1"):
+            return real_connect(sock, address, *args, **kwargs)
+        refuse()
+
+    monkeypatch.setattr(socket.socket, "connect", connect)
     monkeypatch.setattr(socket, "create_connection", refuse)
     monkeypatch.setattr(socket, "getaddrinfo", refuse)
 
