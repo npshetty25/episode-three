@@ -12,7 +12,8 @@ def frame(n=6, **overrides):
             "ep3_popularity": [1000 * (i + 2) for i in range(n)], "ep3_popularity_season_pct": [10.0 * i for i in range(n)],
             "ep3_popularity_vs_prev_season": [0.5 + i / 10 for i in range(n)], "popularity_growth_1_3": [1.5] * n,
             "ep3_in_progress": [100 * (i + 1) for i in range(n)], "episodes_planned": [12] * n,
-            "prequel_finale_score": [None] * n, "is_sequel": [False] * n, "prequel_score_known": [False] * n,
+            "prequel_finale_score": [75.0 if i % 2 == 0 else None for i in range(n)],      # like real data: known for some sequels
+            "is_sequel": [i % 2 == 0 for i in range(n)], "prequel_score_known": [i % 2 == 0 for i in range(n)],
             "format": ["TV"] * n, "source_material": ["MANGA"] * n, "genres": [["Action", "Drama"]] * n,
             "y": [72.0 + i for i in range(n)]}
     data.update(overrides)
@@ -27,7 +28,7 @@ def test_build_xy_columns_and_the_delta_round_trip():
     assert list(X["ep3_score"] + y_delta) == list(y) == list(df["y"])   # ep3 + delta = label
     assert X["popularity"].iloc[0] == pytest.approx(np.log1p(2000))       # raw variant is log1p
     assert X["ep3_in_progress"].iloc[0] == pytest.approx(np.log1p(100))
-    assert np.isnan(X["prequel_finale_score"]).all() and X["is_sequel"].dtype == float
+    assert np.isnan(X["prequel_finale_score"].iloc[1]) and X["prequel_finale_score"].iloc[0] == 75.0 and X["is_sequel"].dtype == float
 
 
 def test_popularity_variants_pick_the_right_source_column():

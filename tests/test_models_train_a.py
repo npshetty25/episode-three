@@ -17,7 +17,7 @@ def make_df(years=(2018, 2019, 2020, 2021, 2022, 2023), per_year=14, split="trai
                          "ep1_score": ep3 - 1 if i % 5 else None, "score_delta_1_3": 1.0, "ep3_popularity": 3000 + 100 * i,
                          "ep3_popularity_season_pct": 7.0 * i, "ep3_popularity_vs_prev_season": 1.0 + i / 20,
                          "popularity_growth_1_3": 1.2, "ep3_in_progress": 500 + i, "episodes_planned": 12,
-                         "prequel_finale_score": None, "is_sequel": bool(i % 3 == 0), "prequel_score_known": False,
+                         "prequel_finale_score": ep3 - 3 if i % 3 == 0 else None, "is_sequel": bool(i % 3 == 0), "prequel_score_known": i % 3 == 0,
                          "format": "TV" if i % 6 else "ONA", "source_material": "MANGA", "genres": [["Action"], ["Drama", "Comedy"]][i % 2],
                          "y": ep3 + 2 + rng.normal(0, 1)})
     return pd.DataFrame(rows)
