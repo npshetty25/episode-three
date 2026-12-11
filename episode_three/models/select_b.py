@@ -156,7 +156,7 @@ def lines(report):
     for f, r in report["cv_results"].items():
         for c in r["configurations"]:
             mark = "  <- best" if c["params"] == r["best_params"] else ""
-            out.append(f"  {f:<9}{json.dumps(c['params'], sort_keys=True):<62}{c['mean_roc_auc']:.4f} +- {c['std_roc_auc']:.4f}{mark}")
+            out.append(f"  {f:<9}{json.dumps(c["params"], sort_keys=True):<66}{c['mean_roc_auc']:.4f} +- {c['std_roc_auc']:.4f}{mark}")
     out += ["", f"{'Validation':<26}{'ROC-AUC [95% CI]':>24}{'PR-AUC [95% CI]':>24}{'Brier':>8}{'thr':>7}{'P':>7}{'R':>7}{'F1':>7}"]
     for m, s in report["validation"].items():
         out.append(f"{NAMES[m]:<26}{s['roc_auc']:.3f} [{s['roc_auc_ci95'][0]:.3f}, {s['roc_auc_ci95'][1]:.3f}]"
