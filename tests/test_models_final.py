@@ -111,7 +111,10 @@ def test_the_test_split_is_requested_from_one_script_only():
         for path in (ROOT / folder).rglob("*.py"):
             if pattern.search(path.read_text(encoding="utf-8")):
                 offenders.append(path.relative_to(ROOT).as_posix())
-    assert sorted(offenders) == ["scripts/evaluate_model_a_final.py", "scripts/evaluate_model_b_final.py"]   # one per model
+    # One final evaluation per model, plus ONE display-only exception (TASK 023 ruling a): export_dropped_demo.py shows four
+    # test users' predictions after every decision was locked. It computes no metric (tests/test_dropped_demo.py checks).
+    assert sorted(offenders) == ["scripts/evaluate_model_a_final.py", "scripts/evaluate_model_b_final.py",
+                                 "scripts/export_dropped_demo.py"]
     for script in offenders:
         assert len(pattern.findall((ROOT / script).read_text(encoding="utf-8"))) == 1
 

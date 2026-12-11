@@ -10,6 +10,7 @@ from pathlib import Path
 from episode_three.collect.season_forecast import exclusion_counts
 
 SNAPSHOT_FILES = ("home.json", "model_a_report.json", "model_b_report.json", "forecast.json")
+DEMO_FILE = "dropped_demo.json"   # written by scripts/export_dropped_demo.py, not by the main export (TASK 023)
 STATUS_ORDER = ("CURRENT", "PLANNING", "COMPLETED", "DROPPED", "PAUSED", "REPEATING")
 
 
@@ -145,14 +146,39 @@ def forecast_view(run, docs):
 
 # --- writing ---------------------------------------------------------------------------------------------------------
 
+def _write_json(path, content):
+    path.write_text(json.dumps(content, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+
+
+def _manifest_entries(directory):
+    path = Path(directory) / "manifest.json"
+    return json.loads(path.read_text(encoding="utf-8"))["files"] if path.exists() else []
+
+
 def write_snapshot(directory, files, exported_at):
-    """files: {name: (payload, source)}. Writes each file with _meta and a manifest.json. Returns the manifest."""
+    """files: {name: (payload, source)}. Writes each file with _meta and a manifest.json. Returns the manifest.
+    A file written by another export (dropped_demo.json) keeps its manifest entry while the file exists."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
+    kept = [f for f in _manifest_entries(directory) if f["name"] not in files and (directory / f["name"]).exists()]
     manifest = {"exported_at": exported_at, "files": []}
     for name, (payload, source) in files.items():
         path = directory / name
-        path.write_text(json.dumps(with_meta(payload, source, exported_at), indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+        _write_json(path, with_meta(payload, source, exported_at))
         manifest["files"].append({"name": name, "source": source, "bytes": path.stat().st_size})
-    (directory / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    manifest["files"] += kept
+    _write_json(directory / "manifest.json", manifest)
     return manifest
+
+
+def write_extra_file(directory, name, payload, source, exported_at):
+    """Write one snapshot file from a separate export and add or replace its manifest entry. Returns its size in bytes."""
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / name
+    _write_json(path, with_meta(payload, source, exported_at))
+    manifest_path = directory / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"exported_at": exported_at, "files": []}
+    manifest["files"] = [f for f in manifest["files"] if f["name"] != name] + [{"name": name, "source": source, "bytes": path.stat().st_size}]
+    _write_json(manifest_path, manifest)
+    return path.stat().st_size
