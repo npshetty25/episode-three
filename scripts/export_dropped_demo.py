@@ -78,12 +78,12 @@ def dry_run(state):
     print(f"Sync of {state['username']}'s list: last sync {state['sync_hours']:.1f} h ago -> "
           + (f"due; planned <= {planned['sync']} requests ({state['last_fetched']:,} entries at {anilist_sync.PER_CHUNK} per request, "
              f"+ margin), cap {CAPS['sync']}" if planned["sync"] else "skipped (24 h rule)"))
-    print(f"Refresh of his {state['prediction_ids']} PLANNING / CURRENT TV shows into {mba.CURRENT_COLLECTION}: "
+    print(f"Refresh of the author's {state['prediction_ids']} PLANNING / CURRENT TV shows into {mba.CURRENT_COLLECTION}: "
           + (f"planned <= {planned['anime']} requests ({mba.PER_PAGE} per request, + margin), cap {CAPS['anime']}"
              if planned["anime"] else "skipped (refreshed under 24 h ago)"))
     total = sum(planned.values())
     print(f"Planned requests: {total} (hard cap {HARD_CAP}; earlier runs of this script used {state['earlier_requests']})")
-    print("Then (0 requests): features -> predictions with the locked model_b_v1 -> his list to `predictions` -> "
+    print("Then (0 requests): features -> predictions with the locked model_b_v1 -> the author's list to `predictions` -> "
           "app_data/dropped_demo.json")
     print("Dry run: 0 requests.")
     return total
