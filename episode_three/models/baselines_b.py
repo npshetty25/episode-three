@@ -19,10 +19,11 @@ def b2(frame):
     return frame["user_drop_rate"].to_numpy(dtype=float)
 
 
-def fit_b3(train):
-    """LogisticRegression(random_state=42) on the two rates. Refuses any row that is not from the train split."""
-    if "split" in train.columns and set(train["split"]) != {"train"}:
-        raise ValueError(f"B3 is fitted on train rows only, got splits {sorted(set(train['split']))}")
+def fit_b3(train, allowed_splits=("train",)):
+    """LogisticRegression(random_state=42) on the two rates. Refuses rows from any other split than allowed_splits
+    (train only, except the final refit on train + validation in TASK 020)."""
+    if "split" in train.columns and not set(train["split"]) <= set(allowed_splits):
+        raise ValueError(f"B3 is fitted on {' + '.join(allowed_splits)} rows only, got splits {sorted(set(train['split']))}")
     return LogisticRegression(random_state=42).fit(train[B3_FEATURES].to_numpy(dtype=float), train["label"].to_numpy())
 
 
