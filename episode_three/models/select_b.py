@@ -59,6 +59,32 @@ def nirav_unaired_rule(y, blanked_chosen, b2, groups, n_boot):
                        "the model's ROC-AUC without show information is not below B2's beyond sampling noise")}
 
 
+# --- The chosen family only: calibration and importance (ruling f; descriptive) -------------------------------------
+
+def calibration_bins(y, score, n_bins=10):
+    """Sort rows by predicted probability and cut them into n_bins groups of (as near as possible) equal size.
+    For each: rows, mean predicted probability, observed drop rate. Calibrated means the two columns agree."""
+    y, score = np.asarray(y, dtype=float), np.asarray(score, dtype=float)
+    order = np.argsort(score, kind="mergesort")
+    out = []
+    for chunk in np.array_split(order, n_bins):
+        out.append({"rows": int(len(chunk)), "mean_predicted": _r(score[chunk].mean()), "observed": _r(y[chunk].mean()),
+                    "score_min": _r(score[chunk].min()), "score_max": _r(score[chunk].max())})
+    return out
+
+
+def permutation_importance_table(model, X, y, top=10):
+    """Drop in validation ROC-AUC when one INPUT column is shuffled (n_repeats 10, random_state 42), top `top`.
+
+    Inputs are the stored columns, so genres (one list per row) and source_material are each shuffled as one group,
+    and shuffling episodes or user_avg_episodes_completed also moves the derived episodes_vs_user."""
+    from sklearn.inspection import permutation_importance
+    result = permutation_importance(model, X, y, scoring="roc_auc", n_repeats=10, random_state=42, n_jobs=1)
+    rows = [{"feature": name, "mean_drop_roc_auc": _r(mean), "std": _r(std)}
+            for name, mean, std in zip(X.columns, result.importances_mean, result.importances_std)]
+    return sorted(rows, key=lambda r: (-r["mean_drop_roc_auc"], r["feature"]))[:top]
+
+
 def run_selection(train, validation, meta, code_commit, fingerprint, versions, grids=None, n_boot=1000, progress=print):
     """Returns (report, {family: fitted pipeline}). `grids` overrides the declared grids (tests only)."""
     grids = grids or train_b.GRIDS
@@ -109,6 +135,8 @@ def run_selection(train, validation, meta, code_commit, fingerprint, versions, g
                    "validation_threshold": table[chosen]["threshold"]},
         "robustness_validation": robustness,
         "nirav_unaired_rule": nirav_unaired_rule(y, blanked[chosen], scores["B2"], groups, n_boot),
+        "calibration_chosen_validation": calibration_bins(y, scores[chosen]),
+        "importance_chosen_validation": permutation_importance_table(models[chosen], X_val, validation["label"].to_numpy()),
         "fixed_for_task_020": "the chosen configuration, B3 and the validation threshold are refitted on train + validation "
                               "and scored on test once, under a committed pre-registration lock",
     }
@@ -147,4 +175,11 @@ def lines(report):
     d = g["chosen_blanked_minus_b2_roc_auc"]
     out.append(f"  Ruling g: chosen (blanked) - B2 ROC-AUC {d['difference']:+.4f} [{d['ci95'][0]:+.4f}, {d['ci95'][1]:+.4f}] -> "
                f"Nirav's unaired shows are scored with: {g['score_unaired_with']} ({g['reason']})")
+    out += ["", f"Calibration of {report['chosen']['family']} on validation (10 equal-count bins):",
+            f"  {'bin':>4}{'rows':>7}{'mean predicted':>16}{'observed':>10}"]
+    for i, b in enumerate(report["calibration_chosen_validation"], 1):
+        out.append(f"  {i:>4}{b['rows']:>7,}{b['mean_predicted']:>16.4f}{b['observed']:>10.4f}")
+    out += ["", f"Permutation importance of {report['chosen']['family']} on validation (drop in ROC-AUC when shuffled), top 10:"]
+    for r in report["importance_chosen_validation"]:
+        out.append(f"  {r['feature']:<30}{r['mean_drop_roc_auc']:>8.4f} +- {r['std']:.4f}")
     return out

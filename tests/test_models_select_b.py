@@ -45,3 +45,24 @@ def test_nirav_rule_uses_b2_only_when_the_model_is_clearly_worse():
     informative = y + rng.normal(0, 0.3, len(y))               # a reference that clearly ranks drops higher
     noise = rng.random(len(y))                                  # a "model" that knows nothing
     assert select_b.nirav_unaired_rule(y, noise, informative, groups, 30)["score_unaired_with"] == "B2"
+
+
+def test_calibration_bins_are_equal_count_and_ordered():
+    import numpy as np
+    rng = np.random.default_rng(1)
+    score = rng.random(1003)
+    y = (rng.random(1003) < score).astype(float)
+    bins = select_b.calibration_bins(y, score)
+    sizes = [b["rows"] for b in bins]
+    assert len(bins) == 10 and sum(sizes) == 1003 and max(sizes) - min(sizes) <= 1
+    assert all(a["score_max"] <= b["score_min"] for a, b in zip(bins, bins[1:]))     # bins follow the score order
+    assert abs(bins[0]["observed"] - bins[0]["mean_predicted"]) < 0.1                  # calibrated by construction
+
+
+def test_importance_shuffles_genres_and_source_as_whole_columns():
+    report, models = run()
+    names = [r["feature"] for r in report["importance_chosen_validation"]]
+    assert len(names) == 10 and len(set(names)) == 10
+    from episode_three.models import features_b
+    assert set(names) <= set(features_b.INPUT_COLUMNS)                           # raw inputs: genres is one group
+    assert len(report["calibration_chosen_validation"]) == 10
