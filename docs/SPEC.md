@@ -1,8 +1,18 @@
-# Episode Three: Project Spec v1.20 (2026-12-11)
+# Episode Three: Project Spec v1.21 (2026-12-11)
 
 > Written by the instructor; saved here verbatim by TASK 002. Changes to the plan go into a new spec version with a changelog entry, not silent edits.
 
 ## Changelog
+
+**v1.21 (2026-12-11)**, TASK 022 (Season Forecast: the locked Model A v1 on Fall 2026; **31 AniList requests**; test split not loaded). Also from TASK 021's review: `.streamlit/config.toml` turns off Streamlit's usage statistics and serves the app on localhost only.
+1. **Ruling a: season and separation.** `python -m scripts.forecast_season [--dry-run] [--season S --year Y]`; the default season is the **broadcast quarter of today's JST date** (Jan-Mar Winter, Apr-Jun Spring, Jul-Sep Summer, Oct-Dec Fall; 2026-12-11 is Fall 2026). Seasons inside Model A's data (up to Summer 2026) are refused. The collectors gained a forecast mode (eligibility statuses, a listing query with cover and next episode, marker batches); the forecast's data goes to **separate collections** `forecast_candidates` and `forecast_trends`, and every document carries `role: "forecast"`. Why separate collections instead of a role in `model_a_candidates`: the Model A feature build reads every document of `model_a_candidates` and `score_trends`, and a 2026 show would land in the test split; with separate collections no training code can even see them. Guards: `model_a.build_all` and `data_a.load_documents` / `to_frames` raise `ForecastDataInTraining` on any `role: "forecast"` document; no training or evaluation module names the forecast collections; the script only reads `model_a_snapshots` (tested). After the run: 0 Fall 2026 documents in `model_a_candidates` and `model_a_features` (§5, §7).
+2. **Ruling b: eligibility** = Model A's rules with RELEASING and FINISHED allowed (other statuses: `not_airing_or_finished`); same exclusion codes; popularity >= 2,000 at the ep3 snapshot; floored ep3 window (K = 3). One forecast-only rule: **`episode_4_not_aired`** (M(4) after today), because the ep3 snapshot is taken before M(4). Airing shows ask the airing schedule for episodes 1-4 only (12 shows per request); finished shows also for the finale N (§7).
+3. **Ruling c: the locked model.** `artifacts/models/model_a_v1.joblib` is loaded as saved by the final evaluation and checked against `reports/model_a_test_lock.json` (ridge, alpha 100, popularity variant raw, fit on train + validation) before any request; its sha256 (146d294ce460...) is stored with every prediction. No refit; the test split is not loaded. The prequel feature uses the finale label of each forecast show's prequels from `model_a_snapshots` (only those prequels' label fields are read), the same rule as for training rows (§7).
+4. **Ruling d: uncertainty** shown on the page is read from Model A's test report: "typical error ±1.5 points (MAE); about 9 in 10 test shows finished within 3 points" (MAE 1.5194, within 3 points 88.4%). No new accuracy number (§1).
+5. **Ruling e: finished shows.** Finale labels are requested **after** the prediction (w2 window, primary label rule); the actual score is shown next to the prediction per show only when the label is settled (the trend records already switch from releasing to not releasing). No aggregate is computed on forecast shows (tested on the page module and the export view) (§1).
+6. **Ruling f: predictions.** Written to `predictions` (model "A", model_version "model_a_v1", title_id, value, label "finale_score", created_at set on insert only, plus role, season, ep3_score, model_sha256), `_id` `model_a_v1:<title_id>`, so a re-run never duplicates; then exported to `app_data/forecast.json` (19,172 B). The app still reads only the snapshot (§5, §8).
+7. **Result (Fall 2026).** Requests: listing 2, markers 7, w1 21, labels 1 = **31 of 100** (budget 4 / 12 / 50 / 15); second run **0**. **Listed 64, eligible 40, forecast 38** (37 airing, 1 finished). Excluded, by first reason: episodes_unknown 19 (18 of them airing shows with no planned episode count on AniList yet), duration_unknown 4, no_w1_records 2 (both released all at once), duration_short 1. Predictions 51.0 to 86.1. Finished: STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE, predicted 86.1, actual 87 (§7).
+8. **Page.** `app/pages/2_Season_Forecast.py`: table sorted by predicted finale (title, status, episodes aired, episode-3 score, predicted finale, actual finale), status filter, the uncertainty line, "how this works" in 3 sentences, exclusions by reason, data as of. The cover URL is exported but not shown, so the page needs no network (§8).
 
 **v1.20 (2026-12-11)**, TASK 021 (dashboard skeleton: Home, Model Report, About & Credits; 0 AniList requests; Phase 9 started):
 1. **Streamlit 1.68.0**, the latest release, installed and pinned with its dependencies (altair 6.4.0, pillow 13.0.0, protobuf 7.37.0, starlette 1.10.0, uvicorn 0.56.0, watchdog 7.1.1 and others); runs on Python 3.13.5 with pandas 3.0.6 and numpy 2.5.3, no existing pin changed. Only built-in charts (`st.line_chart`, `st.table`, `st.metric`) and the built-in `streamlit.testing.v1.AppTest` are used (§9).
@@ -449,6 +459,8 @@ Status is normalized across sources to: `watching | completed | dropped | planni
 `date` is the BSON UTC datetime that equals 00:00 JST of that day (the same convention as the marker days). `snapshots_w2` / `n_snapshots_w2` / `w2_collected_at` are added the same way by the finale collection. `model_a_candidates` carries `w1_status` / `w1_collected_at` (and later `w2_*`): `collected`, or `no_records` when a show has no record inside its window. Snapshots are trimmed to the show's own window.
 
 **`model_a_features`**: one row per eligible anime, built by an aggregation pipeline. Index: `split`.
+
+**`forecast_candidates`** and **`forecast_trends`** (v1.21): the season forecast's own copies of the candidate and trend documents (same fields as `model_a_candidates` / `score_trends`, plus `role: "forecast"`, `cover_url`, `episodes_aired`, `forecast_status`, `forecast_reasons`, `ep3`, `predicted_finale`, `actual_finale`). Never read by training or evaluation code; Model A's builders refuse `role: "forecast"`. Progress in `sync_runs` (`_id` `season_forecast:<SEASON>:<YEAR>`, per-stage request counts).
 ```json
 {"_id": "anilist:154587", "split": "train", "ep1_score": 87, "ep3_score": 89, "score_delta_1_3": 2,
  "ep3_popularity": 180000, "popularity_growth_1_3": 1.4, "ep3_in_progress": 120000,
@@ -587,13 +599,13 @@ The sample dataset was measured (143 MB) and dropped in TASK 002.
 | Page | Shows | Uses |
 |---|---|---|
 | Home | Counts by status, last sync time, what the project is | `app_data/home.json` (exported from `my_entries`, `sync_runs`) |
-| Season Forecast | Current-season shows with ≥3 episodes: ep3 score, predicted finale ± test MAE | Model A, `score_trends` |
+| Season Forecast | Current-season shows past episode 4: ep3 score, predicted finale, typical error from the test report; actual finale per show once finished | `app_data/forecast.json` (exported from `forecast_candidates`, written by `scripts/forecast_season.py` with the locked Model A) |
 | Will It Be Dropped? | Predicted drop probability per show for a demo profile (a held-out Kaggle test user, or Nirav), vs what actually happened; global feature importance | Model B, `predictions` |
 | Model Report | Metrics vs baselines, error charts (Streamlit built-in charts), and Nirav's profile vs the training users | `app_data/model_*_report.json` (exported from `reports/*.json` and the funnel reports) |
 | About & Credits | Credits (AniList, Kaggle dataset), limitations, "not affiliated with MyAnimeList or AniList" | static |
 | My List *(optional)* | Read-only view of the synced AniList list | `my_entries` + `titles` |
 
-**Snapshot, not live (v1.20).** The app reads only `app_data/`, written by `python -m scripts.export_app_snapshot`; it never connects to MongoDB. Built so far: Home, Model Report (`pages/1_`), About & Credits (`pages/9_`).
+**Snapshot, not live (v1.20).** The app reads only `app_data/`, written by `python -m scripts.export_app_snapshot`; it never connects to MongoDB. Built so far: Home, Model Report (`pages/1_`), Season Forecast (`pages/2_`, v1.21), About & Credits (`pages/9_`).
 
 **Demo profiles (v1.5):** (a) anonymous held-out Kaggle test users; (b) Nirav's own list. Never other AniList users' lists.
 
