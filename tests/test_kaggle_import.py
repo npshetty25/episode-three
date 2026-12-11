@@ -190,3 +190,12 @@ def test_writing_stops_as_soon_as_the_database_passes_the_limit():
     with pytest.raises(config.ConfigError, match="over 350 MB"):
         imp.write_documents(collection, docs, total_mb=lambda: next(sizes))
     assert collection.batch_sizes == [500, 500]                               # the third batch was never written
+
+
+def test_db_stats_works_without_a_total_size_field():
+    from scripts import import_kaggle_users as imp
+
+    class FakeDatabase:
+        def command(self, name, scale):
+            return {"dataSize": 40.5, "storageSize": 20.0, "indexSize": 2.5}          # what the shared Atlas tier returns
+    assert imp.db_stats(FakeDatabase()) == {"dataSize": 40.5, "storageSize": 20.0, "indexSize": 2.5, "totalSize": 43.0}

@@ -34,8 +34,12 @@ STOP_MB = 350
 
 
 def db_stats(database):
+    """dbStats in MB. totalSize is dataSize + indexSize, the quota measure db.py uses (Atlas's shared tier does not
+    return a totalSize field)."""
     stats = database.command("dbStats", scale=1024 * 1024)
-    return {key: stats[key] for key in ("dataSize", "storageSize", "indexSize", "totalSize") if key in stats}
+    out = {key: float(stats[key]) for key in ("dataSize", "storageSize", "indexSize")}
+    out["totalSize"] = out["dataSize"] + out["indexSize"]
+    return out
 
 
 def write_documents(collection, docs, total_mb=None):
