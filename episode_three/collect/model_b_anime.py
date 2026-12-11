@@ -32,6 +32,12 @@ query ({variable}: [Int], $page: Int, $perPage: Int) {{
 QUERY_BY_MAL_ID = query("idMal_in")
 QUERY_BY_ANILIST_ID = query("id_in")
 
+# Refreshed show data for Nirav's PLANNING / CURRENT shows (TASK 023 ruling e). A SEPARATE collection: model_b_anime is
+# the input of the training features and stays exactly as it is; predictions for his list read these documents.
+CURRENT_COLLECTION = "model_b_anime_current"
+REFRESH_JOB = "model_b_anime_current"
+REFRESH_MIN_HOURS = 24          # the sync's rule: a refresh less than 24 h old is not repeated
+
 # Nirav's entries Model B uses: finished/dropped TV for his features, planned/current for predictions.
 FEATURE_STATUSES = ("COMPLETED", "DROPPED", "REPEATING")
 PREDICTION_STATUSES = ("PLANNING", "CURRENT")
@@ -81,6 +87,23 @@ def todo_ids(universe, stored_mal_ids, stored_anilist_ids, unmapped_mal_ids, for
     done_mal = set(stored_mal_ids) | set(unmapped_mal_ids)
     return ([i for i in universe["mal_ids"] if i not in done_mal],
             [i for i in universe["anilist_ids"] if i not in set(stored_anilist_ids)])
+
+
+def prediction_show_ids(entries, titles_by_id):
+    """AniList ids of the shows Model B scores for Nirav: his PLANNING / CURRENT entries whose title is TV and not adult
+    (the training filter). Sorted, each once."""
+    ids = set()
+    for entry in entries:
+        title = titles_by_id.get(entry["title_id"])
+        if entry.get("anilist_status") in PREDICTION_STATUSES and title is not None \
+                and title.get("format") == "TV" and not title.get("is_adult"):
+            ids.add(int(title["anilist_id"]))
+    return sorted(ids)
+
+
+def to_current_doc(media, fetched_at):
+    """A model_b_anime_current document: the same fields as model_b_anime (one definition), plus when it was fetched."""
+    return {**to_model_b_anime_doc(media), "role": "inference", "fetched_at": fetched_at}
 
 
 def chunk(ids, size=PER_PAGE):

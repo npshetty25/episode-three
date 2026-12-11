@@ -63,11 +63,16 @@ IMPORT_EDIT_GRACE_SECONDS = 60
 
 # --- Fetching --------------------------------------------------------------
 
-def fetch_list(username):
-    """Download the user's whole anime list. Returns a list of chunk answers (usually one)."""
+def fetch_list(username, before_request=None):
+    """Download the user's whole anime list. Returns a list of chunk answers (usually one).
+
+    `before_request()` is called before every chunk request, so a caller can enforce a request budget (it may raise).
+    """
     chunks = []
     chunk = 1
     while True:
+        if before_request is not None:
+            before_request()
         try:
             data = anilist.post_query(LIST_QUERY, {"userName": username, "chunk": chunk, "perChunk": PER_CHUNK})
         except anilist.AniListError as error:
@@ -95,6 +100,15 @@ def unique_entries(chunks):
             for entry in one_list["entries"]:
                 seen.setdefault(entry["id"], entry)
     return list(seen.values())
+
+
+def list_changes(before, after):
+    """What changed in a list between two syncs. before / after: {title_id: anilist_status}.
+
+    Returns {"added": [title_id], "removed": [title_id], "status_changed": [(title_id, old, new)]}, each sorted.
+    """
+    return {"added": sorted(set(after) - set(before)), "removed": sorted(set(before) - set(after)),
+            "status_changed": sorted((t, before[t], after[t]) for t in set(before) & set(after) if before[t] != after[t])}
 
 
 # --- Converting AniList answers into our documents --------------------------
