@@ -1,5 +1,8 @@
 """Checks on the COMMITTED public snapshot, public_data/ (TASK 024 rulings b, c, e): what the deployed app serves."""
+import csv
 import json
+import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -46,3 +49,35 @@ def test_every_page_runs_from_the_committed_public_data(tmp_path, monkeypatch, p
         for profile in at.selectbox[0].options:
             at.selectbox[0].set_value(profile).run()
             assert not at.exception and len(at.dataframe[0].value) > 0
+
+
+SAMPLE_IDS = ROOT / "data" / "processed" / "sample_user_ids_seed42.csv"      # git-ignored: the 5,000 sampled Kaggle users
+# A Kaggle user id written the way this project writes one. Bare numbers are not checked: the sample has small ids
+# (e.g. 187) that also occur as ordinary counts.
+USER_ID = re.compile(r"mal_user:(\d+)|\buser[ _-]?id\b\D{0,3}(\d+)|\bKaggle user\D{0,3}(\d+)", re.IGNORECASE)
+
+
+def test_no_real_kaggle_user_id_in_any_tracked_file():
+    """TASK 024 fix-up: no id from the Kaggle sample in a tracked file (source, docs, devlogs, public_data). Needs the
+    local sample, so it is skipped where the data folder is absent (for example a fresh clone)."""
+    if not SAMPLE_IDS.exists():
+        pytest.skip("Kaggle sample ids not present (data/ is git-ignored)")
+    with SAMPLE_IDS.open(encoding="utf-8") as handle:
+        real = {int(row["user_id"]) for row in csv.DictReader(handle)}
+    assert len(real) == 5000
+    names = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    found = []
+    for name in names:
+        data = (ROOT / name).read_bytes() if (ROOT / name).is_file() else b""
+        if b"\0" in data:
+            continue
+        for number, line in enumerate(data.decode("utf-8", errors="replace").splitlines(), 1):
+            for m in USER_ID.finditer(line):
+                if int(next(g for g in m.groups() if g)) in real:
+                    found.append(f"{name}:{number}")
+    assert not found, f"real Kaggle user ids in: {found}"
+
+
+def test_the_user_id_pattern_reads_the_project_formats():
+    ids = [int(next(g for g in m.groups() if g)) for m in USER_ID.finditer("mal_user:12345, user_id=77, Kaggle user 9")]
+    assert ids == [12345, 77, 9]

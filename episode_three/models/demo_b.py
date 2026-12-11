@@ -47,7 +47,7 @@ def user_quartiles(frame):
 
 
 def kaggle_number(user_key):
-    """'mal_user:100155' -> 100155."""
+    """'mal_user:12345' -> 12345 (a made-up example id)."""
     return int(user_key.split(":")[1])
 
 

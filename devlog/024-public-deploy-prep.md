@@ -75,7 +75,7 @@ Data as of 2026-12-11 17:13 UTC. 0 Kaggle user rows: no `mal_user`, `user_key`, 
 4. **Devlog 001** describes the two chat exposures of the database password (rotated since). Devlog 006 names the author's ISP (Jio) and its DNS block address. Devlogs 001/005 mention the Atlas IP access list.
 5. **Spec §15 "How to teach Nirav"** quotes the author's personal learning preferences, and the devlogs' "Teach Nirav" sections describe the author as a beginner.
 6. **The author's full planning & watching list and hold-out** (253 + 836 titles with drop chances) are in `public_data/dropped_demo.json`, by ruling b.
-7. **One Kaggle user number** in a docstring example (`'mal_user:100155'`, `demo_b.py:50`); other ids in tests and the spec are made up (1, 2, 3, 77, 12345). Anonymous, but it is a real-looking id.
+7. **One real Kaggle user number** in a docstring example (`demo_b.py:50`; replaced by a made-up id in the fix-up below); other ids in tests and the spec are made up (1, 2, 3, 77, 12345). Anonymous, but real.
 
 ## Teach Nirav
 
