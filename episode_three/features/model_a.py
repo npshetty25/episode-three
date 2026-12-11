@@ -7,6 +7,7 @@ passes it to the label functions and nowhere else. tests/test_model_a_features.p
 import statistics
 from datetime import timedelta
 
+from episode_three.collect import model_a_candidates as candidates_mod
 from episode_three.collect import score_trends as trends
 
 DAY = timedelta(days=1)
@@ -255,6 +256,7 @@ def build_all(candidates, w1_by_id, w2_by_id):
     w1_by_id / w2_by_id: {_id: list of snapshots}. Features are built from w1 only; w2 goes to primary_label
     and to the prequel lookup (a prequel's label), nowhere else.
     """
+    candidates_mod.assert_not_forecast(candidates, "model_a.build_all")
     eligible = [c for c in candidates if c.get("eligible")]
     finale_day = {c["_id"]: c["trend_windows"]["w2"]["from"] + DAY for c in eligible if c.get("trend_windows")}
     labels = {c["_id"]: primary_label(w2_by_id.get(c["_id"], []), finale_day[c["_id"]])

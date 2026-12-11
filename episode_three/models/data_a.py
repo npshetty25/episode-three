@@ -10,6 +10,7 @@ import json
 import pandas as pd
 
 from episode_three import config, db
+from episode_three.collect.model_a_candidates import assert_not_forecast
 
 FEATURES = "model_a_features"
 SPLITS = ("train", "validation", "test")
@@ -30,11 +31,14 @@ def load_documents(splits=DEFAULT_SPLITS, allow_test=False, database=None):
     if "test" in splits and not allow_test:
         raise TestSplitLocked("The test split is locked until the final evaluation (TASK 014): only that script may set the allow_test flag.")
     database = database if database is not None else db.get_client()[config.MONGODB_DB]
-    return list(database[FEATURES].find({"split": {"$in": list(splits)}}).sort("_id", 1))
+    documents = list(database[FEATURES].find({"split": {"$in": list(splits)}}).sort("_id", 1))
+    assert_not_forecast(documents, "data_a.load_documents")
+    return documents
 
 
 def to_frames(documents):
     """{split: DataFrame}: one row per show; features as columns; the label is column y."""
+    assert_not_forecast(documents, "data_a.to_frames")
     rows = []
     for doc in documents:
         row = {"_id": doc["_id"], "split": doc["split"], "season": doc["season"], "season_year": doc["season_year"],

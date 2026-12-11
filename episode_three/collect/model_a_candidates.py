@@ -23,6 +23,10 @@ SEASONS = ["WINTER", "SPRING", "SUMMER", "FALL"]
 FIRST_SEASON, FIRST_YEAR = "FALL", 2018
 LAST_SEASON, LAST_YEAR = "SUMMER", 2026
 
+TRAINING_STATUSES = ("FINISHED",)                 # Model A's training data: finished shows only
+FORECAST_STATUSES = ("FINISHED", "RELEASING")      # season forecast (TASK 022 ruling b): airing shows too
+FORECAST_ROLE = "forecast"                         # tag on every forecast document; training code refuses it
+
 MIN_EPISODES, MAX_EPISODES = 8, 30
 MIN_DURATION_MIN = 10
 LISTING_REQUEST_CAP = 100   # the task's budget for the listing
@@ -47,9 +51,26 @@ query ($season: MediaSeason, $seasonYear: Int, $page: Int, $perPage: Int) {
   }
 }"""
 
+# Forecast mode: the same listing plus the cover image and the next episode to air (for "episodes aired").
+FORECAST_FIELDS = "coverImage { large } nextAiringEpisode { episode airingAt }"
+FORECAST_SEASON_QUERY = SEASON_QUERY.replace("averageScore popularity", "averageScore popularity " + FORECAST_FIELDS)
+
 
 class RequestBudgetExceeded(Exception):
     """The next request would go over the task's request cap."""
+
+
+class ForecastDataInTraining(Exception):
+    """A forecast document reached code that builds or loads training/evaluation data."""
+
+
+def assert_not_forecast(documents, where):
+    """Refuse any document tagged role "forecast". Called by Model A's feature builder and data loader, so a
+    current-season show can never become a training or evaluation row by accident."""
+    bad = [d.get("_id") for d in documents if d.get("role") == FORECAST_ROLE]
+    if bad:
+        raise ForecastDataInTraining(f"{where}: forecast documents are never training or evaluation data "
+                                     f"({len(bad)}, e.g. {bad[:3]})")
 
 
 # --- Pure functions (tested offline) ---------------------------------------
@@ -64,13 +85,15 @@ def season_range():
                 yield season, year
 
 
-def check_eligibility(media):
+def check_eligibility(media, allowed_statuses=TRAINING_STATUSES):
     """Decide whether a show can be used by Model A. Returns (eligible, reasons).
 
     A show can fail several rules at once, so `reasons` is a list of codes:
     format, country, adult, episodes_unknown, episodes_out_of_range (not 8-30),
     duration_unknown, duration_short (under 10 minutes), not_finished.
     (The "popularity at episode 3" rule needs trend data and comes later.)
+    Forecast mode passes FORECAST_STATUSES: RELEASING is allowed too, and the status code becomes
+    not_airing_or_finished (e.g. a show that has not started, or is on hiatus or cancelled).
     """
     reasons = []
     if media.get("format") not in ("TV", "ONA"):
@@ -89,17 +112,17 @@ def check_eligibility(media):
         reasons.append("duration_unknown")
     elif duration < MIN_DURATION_MIN:
         reasons.append("duration_short")
-    if media.get("status") != "FINISHED":
-        reasons.append("not_finished")
+    if media.get("status") not in allowed_statuses:
+        reasons.append("not_finished" if tuple(allowed_statuses) == TRAINING_STATUSES else "not_airing_or_finished")
     return not reasons, reasons
 
 
-def to_candidate_doc(media, listed_at=None):
-    """One AniList media -> one model_a_candidates document.
+def to_candidate_doc(media, listed_at=None, allowed_statuses=TRAINING_STATUSES):
+    """One AniList media -> one model_a_candidates document (forecast mode: see season_forecast.to_forecast_doc).
 
     current_average_score and current_popularity are for ANALYSIS ONLY, never features.
     """
-    eligible, reasons = check_eligibility(media)
+    eligible, reasons = check_eligibility(media, allowed_statuses)
     studios = ((media.get("studios") or {}).get("nodes")) or []
     edges = ((media.get("relations") or {}).get("edges")) or []
     relations = [{"type": edge["relationType"],
@@ -144,7 +167,8 @@ def dedupe_by_id(media_list):
 
 # --- Talking to AniList -----------------------------------------------------
 
-def list_season(season, year, requests_at_start, request_cap=LISTING_REQUEST_CAP, per_page_steps=PER_PAGE_STEPS):
+def list_season(season, year, requests_at_start, request_cap=LISTING_REQUEST_CAP, per_page_steps=PER_PAGE_STEPS,
+                query=SEASON_QUERY):
     """Download one season's candidate shows. Returns (shows, per_page_used).
 
     Pages are fetched until hasNextPage is false. If AniList reports a complexity error,
@@ -152,7 +176,7 @@ def list_season(season, year, requests_at_start, request_cap=LISTING_REQUEST_CAP
     """
     for step, per_page in enumerate(per_page_steps):
         try:
-            return dedupe_by_id(_all_pages(season, year, per_page, requests_at_start, request_cap)), per_page
+            return dedupe_by_id(_all_pages(season, year, per_page, requests_at_start, request_cap, query)), per_page
         except anilist.AniListError as error:
             is_last_step = step == len(per_page_steps) - 1
             if "complex" in str(error).lower() and not is_last_step:
@@ -161,14 +185,14 @@ def list_season(season, year, requests_at_start, request_cap=LISTING_REQUEST_CAP
     raise AssertionError("per_page_steps must not be empty")
 
 
-def _all_pages(season, year, per_page, requests_at_start, request_cap):
+def _all_pages(season, year, per_page, requests_at_start, request_cap, query=SEASON_QUERY):
     def check_budget():
         if anilist.stats["requests"] - requests_at_start >= request_cap:
             raise RequestBudgetExceeded(f"stopping before a {season} {year} request: "
                                         f"the cap of {request_cap} requests would be exceeded")
 
     return anilist.collect_pages(
-        SEASON_QUERY, {"season": season, "seasonYear": year, "perPage": per_page},
+        query, {"season": season, "seasonYear": year, "perPage": per_page},
         lambda data: data["Page"]["media"], per_page, max_pages=MAX_PAGES, before_request=check_budget)
 
 

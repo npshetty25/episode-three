@@ -15,6 +15,7 @@ JST = timezone(timedelta(hours=9))
 DAY = timedelta(days=1)
 
 BATCH_SIZE = 10            # shows per query; they share the same episode count N
+AIRING_BATCH_SIZE = 12     # forecast mode, airing shows: episodes 1-4 only, 12 x 4 = 48 rows = one page
 FALLBACK_W1_DAYS = 35      # w1 fallback: [start - 1, start + 35]
 W2_DAYS_AFTER_FINALE = 10  # w2: [finale - 1, finale + 10]
 PENDING_DAYS = 9           # a show is pending until finale + 9 days <= today (JST)
@@ -76,6 +77,21 @@ def make_batches(candidates, size=BATCH_SIZE):
     return batches
 
 
+def batch_episodes(n_episodes):
+    """The episodes a marker query asks for: 1-4, plus the finale N when one is wanted (None = no finale)."""
+    return [1, 2, 3, 4] + ([n_episodes] if n_episodes else [])
+
+
+def make_forecast_batches(candidates):
+    """Forecast mode (TASK 022). FINISHED shows need their finale day (for the label), so they are batched by N
+    exactly like make_batches. Airing shows only need episodes 1-4, so they share batches of up to
+    AIRING_BATCH_SIZE whatever their N, returned as (None, [docs]): None means "do not ask for a finale"."""
+    finished = [d for d in candidates if d.get("status") == "FINISHED"]
+    airing = sorted((d for d in candidates if d.get("status") != "FINISHED"), key=_start_key)
+    return make_batches(finished) + [(None, airing[i:i + AIRING_BATCH_SIZE])
+                                     for i in range(0, len(airing), AIRING_BATCH_SIZE)]
+
+
 # --- Markers ----------------------------------------------------------------
 
 def markers_from_schedule(rows, n_episodes):
@@ -86,7 +102,7 @@ def markers_from_schedule(rows, n_episodes):
         if episode not in earliest or at < earliest[episode]:
             earliest[episode] = at
     markers = {f"ep{k}": jst_day(earliest[k]) if k in earliest else None for k in (1, 2, 3, 4)}
-    markers["final"] = jst_day(earliest[n_episodes]) if n_episodes in earliest else None
+    markers["final"] = jst_day(earliest[n_episodes]) if n_episodes is not None and n_episodes in earliest else None
     return markers
 
 
