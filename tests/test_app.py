@@ -74,11 +74,13 @@ def test_about_states_that_the_project_is_not_affiliated(snapshot):
     assert "mild look-ahead" in text and "read from finished shows" in text          # TASK 023 disclosure
 
 
-def test_streamlit_config_is_local_and_hides_the_deploy_button():
+def test_streamlit_config_works_on_cloud_and_hides_the_deploy_button():
+    """TASK 024 fix-up: no server.address in the project config (Cloud reads it; localhost could stop the deployed app
+    loading). Local privacy comes from the user-level config instead."""
     import tomllib
     config = tomllib.loads((APP.parent / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
-    assert config["client"]["toolbarMode"] == "viewer"
-    assert config["server"]["address"] == "localhost" and config["browser"]["gatherUsageStats"] is False
+    assert config["client"]["toolbarMode"] == "viewer" and config["browser"]["gatherUsageStats"] is False
+    assert "address" not in config.get("server", {})
 
 
 @pytest.mark.parametrize("page", PAGES)

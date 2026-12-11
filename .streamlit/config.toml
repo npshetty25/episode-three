@@ -1,13 +1,11 @@
-# Streamlit settings for the dashboard (read when "streamlit run" is started from the episode-three folder).
+# Streamlit settings for the dashboard (read from the repo root, locally and on Streamlit Community Cloud).
+# No server.address here: on Cloud, binding to localhost could stop the deployed app loading. Locally, keep the app
+# private with a user-level %USERPROFILE%\.streamlit\config.toml containing [server] address = "localhost" (devlog 024).
 
 [browser]
-# Do not send Streamlit usage statistics.
+# Do not send Streamlit usage statistics (Community Cloud overrides this and forces it on).
 gatherUsageStats = false
 
-[server]
-# Serve the app to this computer only, not to other devices on the same network.
-address = "localhost"
-
 [client]
-# Viewer toolbar: hides the Deploy button and developer options; this dashboard is only run locally.
+# Viewer toolbar: hides the Deploy button and developer options.
 toolbarMode = "viewer"
