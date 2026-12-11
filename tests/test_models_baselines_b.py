@@ -75,3 +75,33 @@ def test_report_is_deterministic_and_has_no_test_split():
         s = report["metrics"]["validation"][m]
         assert s["roc_auc_ci95"][0] <= s["roc_auc"] <= s["roc_auc_ci95"][1]
     assert set(report["paired_validation"]) == {"B3-B1 roc_auc", "B3-B1 pr_auc", "B3-B2 roc_auc", "B3-B2 pr_auc"}
+
+
+def test_blanking_touches_only_the_show_features():
+    blanked = report_b.blank_show_features(VALIDATION, 0.08)
+    user_columns = [c for c in VALIDATION.columns if c.startswith("user_")] + ["user_key", "anime_id", "label", "split"]
+    pd.testing.assert_frame_equal(blanked[user_columns], VALIDATION[user_columns])
+    assert (blanked["show_drop_rate_train"] == 0.08).all()
+    assert blanked[["average_score", "episodes", "drop_share"]].isna().all().all()
+    assert not VALIDATION["average_score"].isna().any()                     # the original is not modified
+
+
+def test_robustness_b1_collapses_and_b2_is_unchanged():
+    report, _, _ = report_b.build_report(TRAIN, VALIDATION, META, "c", "f", {}, n_boot=20)
+    r = report["robustness_validation"]
+    assert r["B1"]["blanked"]["roc_auc"] == 0.5                                   # one constant score for every row
+    assert r["B1"]["blanked"]["pr_auc"] == pytest.approx(VALIDATION["label"].mean(), abs=1e-6)
+    assert r["B2"]["blanked"] == r["B2"]["normal"]
+    assert r["B3"]["blanked"]["roc_auc"] == r["B2"]["normal"]["roc_auc"]         # B3 then ranks by the user rate alone
+
+
+def test_breakdowns_cover_every_validation_row_once():
+    with_prior = VALIDATION.copy()
+    with_prior.loc[with_prior.index[:60], "show_drop_rate_train"] = 0.08          # 60 rows with no training history
+    report, _, _ = report_b.build_report(TRAIN, with_prior, META, "c", "f", {}, n_boot=20)
+    b = report["breakdowns_validation"]
+    assert sum(b["by_user_volume"][q]["rows"] for q in ("Q1", "Q2", "Q3", "Q4")) == len(VALIDATION)
+    assert sum(b["by_user_volume"][q]["users"] for q in ("Q1", "Q2", "Q3", "Q4")) == VALIDATION["user_key"].nunique()
+    assert b["by_user_volume"]["top_1pct_users"]["users"] == 1                    # ceil(1% of 30)
+    assert b["top_10pct_users"]["users"] == 3
+    assert b["no_training_history"]["rows"] == 60 and b["no_training_history"]["B1"] is not None
