@@ -1,8 +1,20 @@
-# Episode Three: Project Spec v1.15 (2026-12-11)
+# Episode Three: Project Spec v1.16 (2026-12-11)
 
 > Written by the instructor; saved here verbatim by TASK 002. Changes to the plan go into a new spec version with a changelog entry, not silent edits.
 
 ## Changelog
+
+**v1.16 (2026-12-11)**, TASK 017 (Model B features to Parquet, plus Nirav's rows; 0 AniList requests):
+1. **Ruling a: `show_drop_rate_train`** (also baseline B1 in Phase 8) = `(drops + 10 x global) / (n + 10)` from **training users' history entries only**; global = the drop rate over those entries = **0.0810**. Target entries and validation/test users are never counted. A show with no training history gets the global rate. 3,438 shows have training history (§7).
+2. **Ruling b: user features from history only.** `user_drop_rate`; `user_n_history_log = log1p(n_history)` **clipped at the training maximum, log1p(2,750) = 7.9197**; `user_genre_drop_rate` = mean over the target show's genres of `(drops in g + 10 x user_drop_rate) / (entries in g + 10)` (no genres -> user_drop_rate); `user_avg_episodes_completed` (§7).
+3. **Ruling c: show features:** episodes, source_material, genres (a list; encoded in Phase 8), average_score, popularity_log = log1p(popularity), drop_share, drop_share_n = COMPLETED + DROPPED, show_drop_rate_train. **format is not a feature** (always TV) (§7).
+4. **Ruling d: storage in Parquet, not Atlas.** `data/processed/model_b_features_v1.parquet` (git-ignored; columns user_key, anime_id, split, label (dropped = 1), the 12 features): **112,193 / 24,501 / 24,078 rows** (train / validation / test), `data_fingerprint` 3b0669ab4cc2... (§5).
+5. **Ruling e: aggregations.** Per-user history counts and the training-only show counts are MongoDB pipelines (`$unwind -> $match -> $group`) on `mal_user_lists`; the builder recomputes both in pandas on the real data and stops if they differ (they are equal: 4,987 users, 3,438 shows). Per-genre user stats are computed in pandas. Offline test: a minimal evaluator for those stages (mongomock is not in the stack) (§5).
+6. **Ruling f: Nirav.** History = his `my_entries` that are AniList TV and non-adult (COMPLETED / REPEATING = completed, DROPPED = dropped): **4,181 entries, 126 dropped**. Prediction rows = PLANNING / CURRENT AniList TV non-adult: **252 (200 planning, 52 current), 59 airing** (AniList RELEASING). Columns add `anilist_status`, `is_airing`, `outside_training_range`. Missing from `model_b_anime`: 0 prediction shows, 0 history shows. File `data/processed/nirav_features_v1.parquet` (git-ignored) (§7).
+7. **Ruling g: test split.** Its features are built; only row counts and null rates are reported, no statistic of test labels. Phase 8 locks test as Model A did (§7).
+8. **Ruling h: the sklearn warnings (2,541).** Cause: Model A's test fixtures set `prequel_finale_score` to None on every row, so `SimpleImputer(median)` had nothing to learn and skipped the column. Real data always has known prequel scores in every fold (5 to 66 per fit set). Fixed in the fixtures; the locked Model A code is unchanged. Now 0 warnings (§12).
+9. **Nirav is outside the training range (confirms v1.15 item 10).** His 4,181 history entries exceed the largest training user's 2,750 history entries; `user_n_history_log` is clipped from 8.3385 to 7.9197 and every row has `outside_training_range = true` (§7).
+10. **Finding: his prediction rows are unlike training rows.** All 252 shows have no training history (they are 2026-27 shows, plus two long-running ones that cannot be "completed"), so `show_drop_rate_train` is the prior 0.0810 on every row; `episodes` is missing on 86.1% (training 0%), `average_score` on 76.6% (training 0.03%); `drop_share_n` median 43.5 (training 66,003), 160 of 252 below 100. For him the show features carry little information; Phase 8/9 must say so next to his predictions (§7).
 
 **v1.15 (2026-12-11)**, TASK 016 (Kaggle sample imported as Model B training data; 0 AniList requests):
 1. **Ruling a: the TV filter.** A sample row is kept only if its MAL id maps to **exactly one** `model_b_anime` document with format TV and is_adult false. Exclusion reasons, counted at the first one a row fails: bad_status_code (0/5/33/55), duplicate_pair, unmapped, ambiguous_mapping, format_unknown, format_not_tv (sub-reason = the AniList format), adult. No country filter. Result on 850,801 rows: bad status 0, duplicates 0, unmapped 401, ambiguous 1 (MAL 32136), format unknown 0, **not TV 35,105 (TV_SHORT 31,698, ONA 3,302, SPECIAL 98, OVA 7)**, **adult 1,318** -> 813,976 rows (§7).
@@ -506,7 +518,7 @@ The sample dataset was measured (143 MB) and dropped in TASK 002.
   - **Flag:** the drop share of currently airing shows is immature (few people have finished or dropped yet).
   - **Phase 8 experiment:** a training-user smoothed drop rate `(drops + k × global) / (n + k)`, k ≈ 10, computed from training users only.
   - `statusDistribution` shape (TASK 005): a list of `{status, amount}` for CURRENT, PLANNING, COMPLETED, DROPPED and PAUSED. It can be selected inside `MediaListCollection` without a complexity error.
-- **Leakage rules:** user features never see that user's target entries; global drop rates use training users only. Same-row `rating`/`watched_episodes` are never features.
+- **Leakage rules:** user features never see that user's target entries; global drop rates use training users only. Same-row `rating`/`watched_episodes` are never features. **v1.16:** the show drop rate uses training users' HISTORY entries only (k = 10), the history count is clipped at the training maximum, and features are stored in Parquet (`model_b_features_v1.parquet`), not Atlas.
 - **Split:** by user, 70/15/15 train/validation/test. No user appears in two splits. **v1.15:** sorted user ids permuted with `default_rng(42)` and sliced (not GroupShuffleSplit): 3,491 / 748 / 748 users.
 - **Baselines:** B1 the anime's global drop rate; B2 the user's history drop rate; B3 logistic regression on both.
 - **Models:** LogisticRegression, RandomForestClassifier, HistGradientBoostingClassifier.
