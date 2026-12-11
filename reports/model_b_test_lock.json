@@ -1,0 +1,122 @@
+{
+  "code_commit": "275e04a65b1478bfa131d4e68b91861419077c78",
+  "criterion": "PASS if test ROC-AUC(rf) - test ROC-AUC(B3) >= 0.03 (point estimates), else FAIL; also state whether the paired CI vs B3 lies entirely above 0",
+  "family": "rf",
+  "features": [
+    "user_drop_rate",
+    "user_genre_drop_rate",
+    "user_n_history_log",
+    "user_avg_episodes_completed",
+    "episodes",
+    "average_score",
+    "popularity_log",
+    "drop_share",
+    "drop_share_n",
+    "show_drop_rate_train",
+    "source_material",
+    "genres"
+  ],
+  "final_fit": {
+    "refit": "RF pipeline and B3 on train + validation; B1 = show_drop_rate_train as built (training users' history only, not recomputed); B2 needs no fit",
+    "rows": {
+      "total": 136694,
+      "train": 112193,
+      "validation": 24501
+    },
+    "users": {
+      "total": 4239,
+      "train": 3491,
+      "validation": 748
+    }
+  },
+  "leaf_selection": {
+    "chosen_at_boundary": false,
+    "chosen_leaf": 200,
+    "cv_curve": {
+      "100": {
+        "mean_roc_auc": 0.872069,
+        "std_roc_auc": 0.008091
+      },
+      "20": {
+        "mean_roc_auc": 0.870326,
+        "std_roc_auc": 0.008309
+      },
+      "200": {
+        "mean_roc_auc": 0.87211,
+        "std_roc_auc": 0.008603
+      },
+      "400": {
+        "mean_roc_auc": 0.871051,
+        "std_roc_auc": 0.008716
+      },
+      "50": {
+        "mean_roc_auc": 0.871658,
+        "std_roc_auc": 0.007979
+      }
+    },
+    "grid": [
+      20,
+      50,
+      100,
+      200,
+      400
+    ],
+    "rule": "highest mean GroupKFold(5) ROC-AUC inside train; RF and max_features not reopened",
+    "source": "reports/model_b_selection_v1.json (rf_leaf_extension)"
+  },
+  "params": {
+    "class_weight": null,
+    "model__max_features": 0.33,
+    "model__min_samples_leaf": 200,
+    "n_estimators": 300,
+    "random_state": 42
+  },
+  "planned_metrics": {
+    "bootstrap": {
+      "level": 95,
+      "resamples": 1000,
+      "seed": 42,
+      "unit": "user"
+    },
+    "metrics": [
+      "ROC-AUC with user-bootstrap 95% CI",
+      "PR-AUC with CI",
+      "Brier",
+      "P/R/F1 at the locked threshold"
+    ],
+    "models": [
+      "B1",
+      "B2",
+      "B3",
+      "rf"
+    ],
+    "paired": [
+      "rf - B3",
+      "rf - B2"
+    ]
+  },
+  "planned_sensitivity": {
+    "by_user_volume": "n_history quartiles (test edges) and the top 1% of users: rf vs B3",
+    "calibration": "10 equal-count bins on test: mean predicted vs observed (rf)",
+    "robustness": "show features blanked as on Nirav's unaired shows: rf vs B2",
+    "top_10pct_share": "share of test rows from the top 10% of users"
+  },
+  "preprocessing": [
+    "derive: episodes_log = log1p(episodes); episodes_vs_user = log1p(episodes) - log1p(user_avg_episodes_completed); drop_share_n_log = log1p(drop_share_n)",
+    "numeric: SimpleImputer(median, add_indicator=True), no scaling (RandomForest)",
+    "source_material: OneHotEncoder(handle_unknown=ignore)",
+    "genres: multi-hot, vocabulary from the fitting rows, unseen genres ignored",
+    "everything fitted on train + validation rows only"
+  ],
+  "purpose": "Pre-registration of the Model B final evaluation. Committed BEFORE any test row is loaded.",
+  "run_once": "reports/model_b_v1.json is written once; a rerun needs --rerun-reason and is stored in the report",
+  "test_split": "not loaded when this lock was written",
+  "threshold_source": "best F1 on validation, models fitted on train: RF from rf_leaf_extension, B1-B3 from reports/model_b_baselines_v1.json",
+  "thresholds": {
+    "B1": 0.14192,
+    "B2": 0.156164,
+    "B3": 0.137201,
+    "rf": 0.200832
+  },
+  "trainval_data_fingerprint": "a22d29cb77f00cce299bf3c3be93f5fe9689ee1794b98f73c58aa852421f1e1a"
+}
