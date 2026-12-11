@@ -7,7 +7,9 @@ import json
 import re
 from pathlib import Path
 
-SNAPSHOT_FILES = ("home.json", "model_a_report.json", "model_b_report.json")
+from episode_three.collect.season_forecast import exclusion_counts
+
+SNAPSHOT_FILES = ("home.json", "model_a_report.json", "model_b_report.json", "forecast.json")
 STATUS_ORDER = ("CURRENT", "PLANNING", "COMPLETED", "DROPPED", "PAUSED", "REPEATING")
 
 
@@ -104,6 +106,41 @@ def model_b_view(report, funnel_md, nirav, train_max_n_history, lock_commit):
                   "b2_roc_auc": s["robustness"]["B2"]["normal"]["roc_auc"],
                   "rf_blanked_minus_b2": s["robustness"]["rf_blanked_minus_B2"]["roc_auc"]},
     }
+
+
+# --- Season forecast (TASK 022) ------------------------------------------------------------------------------------------
+
+def utc_text(value):
+    return value.strftime("%Y-%m-%d %H:%M UTC") if value else None
+
+
+def forecast_view(run, docs):
+    """forecast.json: the latest season forecast, one row per forecast show, sorted by predicted finale.
+
+    Per-show values only. The actual finale of a finished show is copied next to its prediction when the label is
+    settled; nothing is computed across shows (ruling e: no aggregate metric on forecast shows).
+    """
+    if run is None:
+        return {"season": None, "season_year": None, "counts": {}, "exclusions": {}, "rows": []}
+    rows = []
+    for doc in docs:
+        if doc.get("forecast_status") != "forecast":
+            continue
+        actual = doc.get("actual_finale")
+        title = doc.get("title") or {}
+        rows.append({"title_id": doc["_id"], "title_romaji": title.get("romaji"), "title_english": title.get("english"),
+                     "cover_url": doc.get("cover_url"), "status": doc["status"], "episodes": doc.get("episodes"),
+                     "episodes_aired": doc.get("episodes_aired"), "ep3_score": doc["ep3"]["score"],
+                     "predicted_finale": round(doc["predicted_finale"], 1),
+                     "actual_finale": actual["score"] if actual and actual["settled"] else None,
+                     "actual_not_settled": doc["status"] == "FINISHED" and not (actual and actual["settled"])})
+    rows.sort(key=lambda r: (-r["predicted_finale"], r["title_id"]))
+    return {"season": run["season"], "season_year": run["season_year"], "model_version": run.get("model_version"),
+            "model_sha256": (run.get("model_sha256") or "")[:12], "listed_at": utc_text(run.get("listing_done_at")),
+            "predicted_at": utc_text(run.get("predicted_at")),
+            "counts": {"listed": len(docs), "eligible": sum(1 for d in docs if d.get("eligible")), "forecast": len(rows),
+                       "finished": sum(1 for r in rows if r["status"] == "FINISHED")},
+            "exclusions": exclusion_counts(docs), "rows": rows}
 
 
 # --- writing ---------------------------------------------------------------------------------------------------------

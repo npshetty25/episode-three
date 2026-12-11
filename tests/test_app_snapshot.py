@@ -1,5 +1,6 @@
 """Offline tests for episode_three/app_snapshot.py (built from the committed reports; no database)."""
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -11,13 +12,41 @@ REPORTS = ROOT / "reports"
 NIRAV = {"history_entries": 4181, "history_dropped": 126, "prediction_rows": 252, "airing": 59}
 
 
+FORECAST_RUN = {"season": "FALL", "season_year": 2026, "model_version": "model_a_v1", "model_sha256": "ab" * 32,
+                "listing_done_at": datetime(2026, 12, 11, 8, 0, tzinfo=timezone.utc),
+                "predicted_at": datetime(2026, 12, 11, 8, 5, tzinfo=timezone.utc)}
+
+
+def forecast_doc(show_id, status, predicted, ep3, actual=None, reasons=(), eligible=True):
+    title = {"romaji": f"Show {show_id}", "english": None if show_id == 3 else f"English {show_id}"}
+    doc = {"_id": f"anilist:{show_id}", "title": title, "status": status, "episodes": 12, "episodes_aired": 12 if status == "FINISHED" else 9,
+           "cover_url": f"https://img.example/{show_id}.jpg", "eligible": eligible,
+           "exclusion_reasons": [] if eligible else list(reasons), "forecast_reasons": list(reasons) if eligible else []}
+    if predicted is not None:
+        doc.update(forecast_status="forecast", predicted_finale=predicted, ep3={"score": ep3}, actual_finale=actual)
+    return doc
+
+
+FORECAST_DOCS = [
+    forecast_doc(1, "RELEASING", 81.04, 80),
+    forecast_doc(2, "FINISHED", 74.46, 73, actual={"score": 77, "settled": True}),
+    forecast_doc(3, "FINISHED", 66.0, 66, actual={"score": 70, "settled": False}),
+    forecast_doc(4, "RELEASING", 90.2, 89),
+    forecast_doc(5, "RELEASING", None, None, reasons=["episodes_unknown"], eligible=False),
+    forecast_doc(6, "RELEASING", None, None, reasons=["episodes_unknown", "duration_unknown"], eligible=False),
+    forecast_doc(7, "RELEASING", None, None, reasons=["ep3_popularity_low"]),
+]
+
+
 def build_files():
     read = lambda name: (REPORTS / name).read_text(encoding="utf-8")
     home = snap.home_view([{"anilist_status": "COMPLETED", "username": "demo"}] * 3 + [{"anilist_status": "DROPPED", "username": "demo"},
                           {"anilist_status": "PLANNING", "username": "demo"}], "2026-10-10 14:09 UTC")
     a = snap.model_a_view(json.loads(read("model_a_v1.json")), read("model_a_data_funnel.md"), "c3067c0")
     b = snap.model_b_view(json.loads(read("model_b_v1.json")), read("model_b_data_funnel.md"), NIRAV, 2750, "1ea8cd8")
-    return {"home.json": (home, "fixture"), "model_a_report.json": (a, "fixture"), "model_b_report.json": (b, "fixture")}
+    forecast = snap.forecast_view(FORECAST_RUN, FORECAST_DOCS)
+    return {"home.json": (home, "fixture"), "model_a_report.json": (a, "fixture"), "model_b_report.json": (b, "fixture"),
+            "forecast.json": (forecast, "fixture")}
 
 
 def write_fixture(directory, exported_at="2026-12-11 00:00 UTC"):
@@ -49,10 +78,24 @@ def test_model_views_copy_the_committed_results():
     assert len(b["calibration"]) == 10 and b["run_count"] == 1 and a["run_count"] == 1
 
 
+def test_forecast_view_lists_each_show_and_counts_exclusions():
+    view = build_files()["forecast.json"][0]
+    assert [r["title_id"] for r in view["rows"]] == ["anilist:4", "anilist:1", "anilist:2", "anilist:3"]   # by predicted finale
+    assert [r["predicted_finale"] for r in view["rows"]] == [90.2, 81.0, 74.5, 66.0]
+    finished = {r["title_id"]: (r["actual_finale"], r["actual_not_settled"]) for r in view["rows"] if r["status"] == "FINISHED"}
+    assert finished == {"anilist:2": (77, False), "anilist:3": (None, True)}   # an unsettled label is not shown as a score
+    assert view["counts"] == {"listed": 7, "eligible": 5, "forecast": 4, "finished": 2}
+    assert view["exclusions"] == {"episodes_unknown": 2, "ep3_popularity_low": 1}
+    assert view["listed_at"] == "2026-12-11 08:00 UTC" and view["model_sha256"] == "ab" * 6
+    assert set(view) == {"season", "season_year", "model_version", "model_sha256", "listed_at", "predicted_at", "counts",
+                         "exclusions", "rows"}   # per-show values and counts only: no metric over the forecast shows
+    assert snap.forecast_view(None, [])["season"] is None
+
+
 def test_snapshot_is_deterministic_apart_from_the_export_time(tmp_path):
     write_fixture(tmp_path / "one", "2026-12-11 00:00 UTC")
     write_fixture(tmp_path / "two", "2026-12-12 09:30 UTC")
-    for name in ("home.json", "model_a_report.json", "model_b_report.json"):
+    for name in snap.SNAPSHOT_FILES:
         one, two = (json.loads((tmp_path / d / name).read_text(encoding="utf-8")) for d in ("one", "two"))
         assert one.pop("_meta")["exported_at"] != two.pop("_meta")["exported_at"]
         assert one == two

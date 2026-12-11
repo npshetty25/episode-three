@@ -62,16 +62,26 @@ def main():
     model_b = app_snapshot.model_b_view(json.loads(read("model_b_v1.json")), read("model_b_data_funnel.md"), nirav_counts(database),
                                         meta["train_max_n_history"], last_commit("reports/model_b_test_lock.json"))
 
+    run = database["sync_runs"].find_one({"job": "season_forecast", "predicted_at": {"$exists": True}},
+                                         sort=[("predicted_at", -1)])   # the most recent forecast
+    docs = list(database["forecast_candidates"].find({"season": run["season"], "season_year": run["season_year"]})) if run else []
+    forecast = app_snapshot.forecast_view(run, docs)
+
     manifest = app_snapshot.write_snapshot(APP_DATA, {
         "home.json": (home, "MongoDB my_entries + sync_runs (read-only copy of Nirav's AniList list)"),
         "model_a_report.json": (model_a, "reports/model_a_v1.json, reports/model_a_data_funnel.md (committed)"),
         "model_b_report.json": (model_b, "reports/model_b_v1.json, reports/model_b_data_funnel.md (committed); Nirav's counts from MongoDB"),
+        "forecast.json": (forecast, "MongoDB forecast_candidates + sync_runs (scripts/forecast_season.py, model_a_v1)"),
     }, exported_at)
     print(f"\nWrote {APP_DATA.relative_to(PROJECT_ROOT)}/ (data as of {exported_at}):")
     for f in manifest["files"]:
         print(f"  {f['name']:<22}{f['bytes']:>8,} bytes   source: {f['source']}")
     print(f"  {'manifest.json':<22}{(APP_DATA / 'manifest.json').stat().st_size:>8,} bytes")
     print(f"\nNirav: {home['total']:,} entries {json.dumps(home['status_counts'])}; last synced {home['last_synced_at']}.")
+    if forecast["season"]:
+        print(f"Forecast: {forecast['season']} {forecast['season_year']}, {forecast['counts']['forecast']} shows.")
+    else:
+        print("Forecast: none yet (run python -m scripts.forecast_season first).")
     print("0 AniList requests used.")
 
 

@@ -1,6 +1,7 @@
 """Offline tests for the Streamlit dashboard (app/). Each page is run with Streamlit's AppTest against a small fixture
 snapshot written into a temporary folder, so no database, network or real app_data/ is needed."""
 import ast
+import json
 import re
 from pathlib import Path
 
@@ -10,7 +11,8 @@ from streamlit.testing.v1 import AppTest
 from tests.test_app_snapshot import write_fixture
 
 APP = Path(__file__).resolve().parent.parent / "app"
-PAGES = ["Home.py", "pages/1_Model_Report.py", "pages/9_About_and_Credits.py"]
+PAGES = ["Home.py", "pages/1_Model_Report.py", "pages/2_Season_Forecast.py", "pages/9_About_and_Credits.py"]
+FORECAST_PAGE = "pages/2_Season_Forecast.py"
 NOT_AFFILIATED = "Not affiliated with or endorsed by AniList or MyAnimeList."
 
 
@@ -97,6 +99,51 @@ def test_no_app_module_touches_the_database():
             for name in names:
                 assert not name.startswith(("pymongo", "episode_three.db", "dotenv")), f"{path.name} imports {name}"
         assert "MONGODB_URI" not in source, f"{path.name} reads the database connection string"
+
+
+def test_season_forecast_shows_one_row_per_show_sorted_by_prediction(snapshot):
+    at = run(FORECAST_PAGE)
+    table = at.dataframe[0].value
+    assert list(table.columns) == ["Title", "Status", "Episodes aired", "Episode-3 score", "Predicted finale", "Actual finale"]
+    assert list(table["Title"]) == ["English 4", "English 1", "English 2", "Show 3"]
+    assert list(table["Predicted finale"]) == [90.2, 81.0, 74.5, 66.0]
+    assert list(table["Actual finale"]) == ["", "", "77", "not settled yet"]
+    assert list(table["Episodes aired"]) == ["9 of 12", "9 of 12", "12 of 12", "12 of 12"]
+    text = visible_text(at)
+    assert "AniList lists no planned episode count yet" in text and "Fall 2026" in text
+    reasons = at.table[0].value
+    assert list(reasons.index) == ["AniList lists no planned episode count yet",
+                                   "fewer than 2,000 AniList users had it on their list at episode 3"]   # largest first
+    assert list(reasons["Shows"]) == [2, 1]
+
+    at.radio[0].set_value("Finished").run()
+    assert list(at.dataframe[0].value["Title"]) == ["English 2", "Show 3"]
+
+
+def test_forecast_uncertainty_comes_from_the_test_report(snapshot):
+    at = run(FORECAST_PAGE)
+    assert any("typical error ±1.5 points (MAE); about 9 in 10 test shows finished within 3 points" in i.value for i in at.info)
+
+    report = json.loads((snapshot / "model_a_report.json").read_text(encoding="utf-8"))
+    report["primary"]["ridge"].update(mae=2.04, within_3=71.0)
+    (snapshot / "model_a_report.json").write_text(json.dumps(report), encoding="utf-8")
+    at = run(FORECAST_PAGE)
+    assert any("typical error ±2.0 points (MAE); about 7 in 10 test shows" in i.value for i in at.info)
+
+
+def test_forecast_page_without_a_forecast_says_how_to_make_one(snapshot):
+    (snapshot / "forecast.json").write_text(json.dumps({"season": None, "season_year": None, "counts": {},
+                                                         "exclusions": {}, "rows": []}), encoding="utf-8")
+    at = run(FORECAST_PAGE)
+    assert not at.exception and "python -m scripts.forecast_season" in at.info[0].value and not at.dataframe
+
+
+def test_forecast_page_computes_no_metric_across_shows():
+    """Ruling e: the page shows each show on its own. No averaging, error or score function and no numeric library."""
+    source = (APP / FORECAST_PAGE).read_text(encoding="utf-8")
+    assert not re.search(r"\b(mean|median|std|var|average|corr|sum|abs|mae|rmse|brier|roc_auc)\s*\(", source, re.IGNORECASE)
+    assert not re.search(r"^\s*(import|from)\s+(numpy|sklearn|scipy|statistics)", source, re.MULTILINE)
+    assert ".agg(" not in source and ".describe(" not in source
 
 
 # Wording rules (spec section 1). Each pattern is searched in the lower-cased text a visitor can read.
