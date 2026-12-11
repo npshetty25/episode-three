@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from episode_three.models import baselines_b, data_b, features_b, final_a, metrics, report_b, select_b, train_b
-from episode_three.models.final_a import AlreadyEvaluated, LockError, lock_sha256   # shared with Model A
+from episode_three.models.final_a import AlreadyEvaluated, LockError   # shared with Model A
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 LOCK_PATH = PROJECT_ROOT / "reports" / "model_b_test_lock.json"
@@ -26,6 +26,12 @@ __all__ = ["AlreadyEvaluated", "LockError", "lock_sha256", "build_lock", "check_
 
 
 # --- the lock ---------------------------------------------------------------------------------------------------
+
+def lock_sha256(path=None):
+    """sha256 of the MODEL B lock file (line endings normalised). Its own default: final_a.lock_sha256's default is
+    Model A's lock, which TASK 020's first run recorded by mistake."""
+    return final_a.lock_sha256(LOCK_PATH if path is None else path)
+
 
 def build_lock(selection, baselines, trainval_fingerprint, rows, users, code_commit):
     """The pre-registration document (deterministic: no timestamps; git records when it was committed)."""

@@ -105,3 +105,11 @@ def test_the_script_refuses_a_second_run_without_a_reason(monkeypatch, tmp_path)
     with pytest.raises(final_b.AlreadyEvaluated, match="--rerun-reason"):
         script.main()
     assert loaded == []                                                       # refused BEFORE the test split is loaded
+
+
+def test_lock_hash_is_of_the_model_b_lock_not_model_a():
+    from episode_three.models import final_a
+    if not final_b.LOCK_PATH.exists():
+        pytest.skip("the real lock is not written yet")
+    assert final_b.lock_sha256() == final_a.lock_sha256(final_b.LOCK_PATH)
+    assert final_b.lock_sha256() != final_a.lock_sha256()                 # Model A's default path is a different file
