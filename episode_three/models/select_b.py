@@ -183,3 +183,45 @@ def lines(report):
     for r in report["importance_chosen_validation"]:
         out.append(f"  {r['feature']:<30}{r['mean_drop_roc_auc']:>8.4f} +- {r['std']:.4f}")
     return out
+
+
+# --- TASK 020 ruling a: RandomForest leaf-size boundary extension (before the test lock) -----------------------------
+
+LEAF_GRID = [20, 50, 100, 200, 400]
+
+
+def extend_rf_leaf(train, validation, code_commit, n_boot=1000, progress=print):
+    """RF-only user-grouped CV on train over min_samples_leaf (max_features 0.33 fixed; family not reopened), then the
+    CV-best leaf size fitted on train and re-reported on validation (threshold re-chosen there by best F1), with the
+    paired CI vs B3."""
+    progress(f"RF leaf extension: {len(LEAF_GRID)} leaf sizes x {train_b.N_FOLDS} folds ...")
+    cv = train_b.tune_family("rf", train, grid={"model__max_features": [0.33], "model__min_samples_leaf": LEAF_GRID})
+    curve = {int(r["params"]["model__min_samples_leaf"]): {"mean_roc_auc": _r(r["mean_roc_auc"]), "std_roc_auc": _r(r["std_roc_auc"])}
+             for r in cv["results"]}
+    best_leaf = int(cv["best_params"]["model__min_samples_leaf"])
+    model = train_b.fit_family("rf", cv["best_params"], train)
+    y, groups = validation["label"].to_numpy(dtype=float), validation["user_key"].to_numpy()
+    X_val, _ = features_b.build_xy(validation)
+    score = train_b.predict_proba_drop(model, X_val)
+    b3 = baselines_b.b3(baselines_b.fit_b3(train), validation)
+    return {"grid": LEAF_GRID, "max_features": 0.33, "cv_curve": {str(k): v for k, v in sorted(curve.items())},
+            "chosen_leaf": best_leaf, "chosen_at_boundary": best_leaf in (LEAF_GRID[0], LEAF_GRID[-1]),
+            "rule": "highest mean GroupKFold(5) ROC-AUC inside train; RF and max_features not reopened",
+            "validation": validation_row(y, score, groups, n_boot), "paired_vs_B3_validation": paired_vs(y, score, b3, groups, n_boot),
+            "fits": cv["fits"] + 2, "code_commit": code_commit}
+
+
+def extension_lines(ext):
+    out = [f"RF leaf extension (max_features 0.33), GroupKFold(5) ROC-AUC inside train:"]
+    for leaf, c in ext["cv_curve"].items():
+        mark = "  <- CV best" if int(leaf) == ext["chosen_leaf"] else ""
+        out.append(f"  min_samples_leaf {leaf:>4}: {c['mean_roc_auc']:.4f} +- {c['std_roc_auc']:.4f}{mark}")
+    where = f"boundary: {ext['chosen_leaf']}" if ext["chosen_at_boundary"] else "interior"
+    v, p = ext["validation"], ext["paired_vs_B3_validation"]
+    out += [f"Chosen leaf size: {ext['chosen_leaf']} ({where}).",
+            f"Validation: ROC-AUC {v['roc_auc']:.4f} [{v['roc_auc_ci95'][0]:.4f}, {v['roc_auc_ci95'][1]:.4f}], PR-AUC {v['pr_auc']:.4f} "
+            f"[{v['pr_auc_ci95'][0]:.4f}, {v['pr_auc_ci95'][1]:.4f}], Brier {v['brier']:.4f}, threshold {v['threshold']:.4f} "
+            f"(P {v['precision']:.3f}, R {v['recall']:.3f}, F1 {v['f1']:.3f})",
+            f"Paired vs B3: ROC-AUC {p['roc_auc']['difference']:+.4f} [{p['roc_auc']['ci95'][0]:+.4f}, {p['roc_auc']['ci95'][1]:+.4f}], "
+            f"PR-AUC {p['pr_auc']['difference']:+.4f} [{p['pr_auc']['ci95'][0]:+.4f}, {p['pr_auc']['ci95'][1]:+.4f}]"]
+    return out

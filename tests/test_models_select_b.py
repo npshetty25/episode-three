@@ -66,3 +66,15 @@ def test_importance_shuffles_genres_and_source_as_whole_columns():
     from episode_three.models import features_b
     assert set(names) <= set(features_b.INPUT_COLUMNS)                           # raw inputs: genres is one group
     assert len(report["calibration_chosen_validation"]) == 10
+
+
+def test_rf_leaf_extension_reports_the_curve_and_the_boundary(monkeypatch):
+    from episode_three.models import select_b as sb
+    monkeypatch.setattr(sb, "LEAF_GRID", [20, 50])
+    monkeypatch.setattr(sb.train_b, "make_estimator",
+                        lambda family: sb.train_b.RandomForestClassifier(n_estimators=10, n_jobs=1, random_state=42))
+    ext = sb.extend_rf_leaf(TRAIN, VALIDATION, "abc", n_boot=20, progress=lambda _: None)
+    assert list(ext["cv_curve"]) == ["20", "50"] and ext["chosen_leaf"] in (20, 50)
+    assert ext["chosen_at_boundary"] is True                                   # with two values, either is a boundary
+    assert ext["max_features"] == 0.33 and set(ext["paired_vs_B3_validation"]) == {"roc_auc", "pr_auc"}
+    assert ext == sb.extend_rf_leaf(TRAIN, VALIDATION, "abc", n_boot=20, progress=lambda _: None)   # deterministic
