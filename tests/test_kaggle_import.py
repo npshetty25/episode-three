@@ -141,3 +141,52 @@ def test_funnel_markdown_is_deterministic_and_adds_up():
     assert text == ki.funnel_markdown(len(kept), 5, funnel, 0, 0, docs, nirav)
     assert "4,181" in text and "3.0%" in text and "not** redrawn" in text
     assert "| train |" in text and "Disclosures" in text
+
+
+# --- writing (a fake collection: no database, no network) ----------------------------------------------------------------
+
+class FakeCollection:
+    """Just enough of a pymongo collection for write_documents: bulk_write of ReplaceOne, delete_many($nin), create_index."""
+
+    def __init__(self):
+        self.docs, self.indexes, self.batch_sizes = {}, [], []
+
+    def bulk_write(self, ops, ordered=False):
+        self.batch_sizes.append(len(ops))
+        for op in ops:
+            self.docs[op._filter["_id"]] = op._doc
+
+    def delete_many(self, query):
+        keep = set(query["_id"]["$nin"])
+        for key in [k for k in self.docs if k not in keep]:
+            del self.docs[key]
+
+    def create_index(self, keys):
+        self.indexes.append(keys)
+
+
+def test_writing_twice_is_idempotent_and_removes_users_no_longer_in_the_set():
+    from scripts import import_kaggle_users as imp
+    many = pd.DataFrame([(u, m, 100 + m, "completed") for u in range(1201) for m in range(20)],
+                        columns=["user_id", "mal_id", "anilist_id", "status"])
+    docs = ki.build_documents(many)
+    collection = FakeCollection()
+    collection.docs["mal_user:999999"] = {"_id": "mal_user:999999"}          # a stale user from an earlier run
+    imp.write_documents(collection, docs)
+    assert collection.batch_sizes == [500, 500, 201]                          # batches of at most 500
+    first = dict(collection.docs)
+    assert set(first) == {d["_id"] for d in docs}                             # the stale user is gone
+    imp.write_documents(collection, ki.build_documents(many.sample(frac=1, random_state=3)))
+    assert collection.docs == first                                           # identical content on a re-run
+    assert collection.indexes[-1] == [("split", 1)]
+
+
+def test_writing_stops_as_soon_as_the_database_passes_the_limit():
+    from episode_three import config
+    from scripts import import_kaggle_users as imp
+    docs = ki.build_documents(pd.DataFrame([(u, m, m, "completed") for u in range(1200) for m in range(20)],
+                                           columns=["user_id", "mal_id", "anilist_id", "status"]))
+    collection, sizes = FakeCollection(), iter([100.0, 351.0, 400.0])
+    with pytest.raises(config.ConfigError, match="over 350 MB"):
+        imp.write_documents(collection, docs, total_mb=lambda: next(sizes))
+    assert collection.batch_sizes == [500, 500]                               # the third batch was never written

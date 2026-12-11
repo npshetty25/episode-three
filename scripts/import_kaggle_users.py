@@ -38,11 +38,18 @@ def db_stats(database):
     return {key: stats[key] for key in ("dataSize", "storageSize", "indexSize", "totalSize") if key in stats}
 
 
-def write_documents(database, docs):
-    collection = database[COLLECTION]
+def write_documents(collection, docs, total_mb=None):
+    """Upsert the documents in batches of BATCH, then delete documents of users no longer in the set.
+
+    total_mb (optional) returns the database size in MB; it is checked after every batch, and the import stops
+    (ConfigError) as soon as the database passes STOP_MB, before the next batch is written (ruling g).
+    """
     for start in range(0, len(docs), BATCH):
         batch = docs[start:start + BATCH]
         collection.bulk_write([ReplaceOne({"_id": d["_id"]}, d, upsert=True) for d in batch], ordered=False)
+        if total_mb is not None and (size := total_mb()) > STOP_MB:
+            raise config.ConfigError(f"the database is {size:.0f} MB after {start + len(batch):,} of {len(docs):,} users, "
+                                     f"over {STOP_MB} MB: stopped (spec section 5 fallback list)")
     collection.delete_many({"_id": {"$nin": [d["_id"] for d in docs]}})     # this job's own collection only
     collection.create_index([("split", ASCENDING)])
 
@@ -86,7 +93,7 @@ def main():
     assert len(splits) == len(docs), "a user is in two splits"
     print_funnel(len(sample), funnel, users_removed, rows_removed, docs)
 
-    write_documents(database, docs)
+    write_documents(database[COLLECTION], docs, total_mb=lambda: db_stats(database)["totalSize"])
     after = db_stats(database)
     stored = database.command("collStats", COLLECTION)
     entries = sum(d["n_entries"] for d in docs)
