@@ -1,0 +1,31 @@
+{
+  "exported_at": "2026-12-11 17:13 UTC",
+  "files": [
+    {
+      "bytes": 370,
+      "name": "home.json",
+      "source": "MongoDB my_entries + sync_runs (read-only copy of Nirav's AniList list)"
+    },
+    {
+      "bytes": 3520,
+      "name": "model_a_report.json",
+      "source": "reports/model_a_v1.json, reports/model_a_data_funnel.md (committed)"
+    },
+    {
+      "bytes": 8705,
+      "name": "model_b_report.json",
+      "source": "reports/model_b_v1.json, reports/model_b_data_funnel.md (committed); Nirav's counts from MongoDB"
+    },
+    {
+      "bytes": 19172,
+      "name": "forecast.json",
+      "source": "MongoDB forecast_candidates + sync_runs (scripts/forecast_season.py, model_a_v1)"
+    },
+    {
+      "bytes": 174022,
+      "name": "dropped_demo.json",
+      "source": "app_data/dropped_demo.json (exported 2026-12-11 12:05 UTC) without the Kaggle test users: the author's hold-out and planning & watching list, and the importance chart"
+    }
+  ],
+  "public": true
+}

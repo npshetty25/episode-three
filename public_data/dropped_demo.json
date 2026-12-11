@@ -1,0 +1,7365 @@
+{
+  "_meta": {
+    "exported_at": "2026-12-11 17:13 UTC",
+    "source": "app_data/dropped_demo.json (exported 2026-12-11 12:05 UTC) without the Kaggle test users: the author's hold-out and planning & watching list, and the importance chart"
+  },
+  "author": {
+    "airing": 58,
+    "history_entries": 4181,
+    "holdout_history": 3345,
+    "holdout_targets": 836,
+    "list_rows": 253,
+    "missing_history_shows": 3,
+    "missing_prediction_shows": 0,
+    "outside_training_range": true,
+    "train_max_n_history": 2750,
+    "unaired": 192
+  },
+  "holdout": [
+    {
+      "flagged": true,
+      "happened": "completed",
+      "probability": 0.2205,
+      "title": "Pastel Memories"
+    },
+    {
+      "flagged": true,
+      "happened": "dropped",
+      "probability": 0.2203,
+      "title": "KING's RAID: Successors of the Will"
+    },
+    {
+      "flagged": true,
+      "happened": "completed",
+      "probability": 0.2102,
+      "title": "Sengoku Collection"
+    },
+    {
+      "flagged": true,
+      "happened": "completed",
+      "probability": 0.2096,
+      "title": "Monster Hunter Stories: Ride On"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1864,
+      "title": "Black Clover"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.1859,
+      "title": "Marvel Disk Wars: The Avengers"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.1846,
+      "title": "Scar on the Praeter"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.1793,
+      "title": "Cutie Honey Universe"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1759,
+      "title": "BAKUMATSU"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1752,
+      "title": "Bleach"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.1747,
+      "title": "Dimension High School"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1723,
+      "title": "Circlet Princess"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1654,
+      "title": "MUSASHI: GUN-dou"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.1621,
+      "title": "M3: Sono Kuroki Hagane"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1567,
+      "title": "SHONEN HOLLYWOOD -HOLLY STAGE FOR 49-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1564,
+      "title": "Touken Ranbu - Hanamaru"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1535,
+      "title": "Ace Attorney"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1518,
+      "title": "Girl Friend BETA"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.15,
+      "title": "Gal & Dino"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1478,
+      "title": "Vatican Miracle Examiner"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1438,
+      "title": "Heaven\u2019s Design Team"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1413,
+      "title": "ARGEVOLLEN"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1399,
+      "title": "SENGOKU NIGHT BLOOD"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1304,
+      "title": "Ange Vierge"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1284,
+      "title": "TSUKIPRO THE ANIMATION"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1282,
+      "title": "Magical Girl Ore"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1263,
+      "title": "Layton Mystery Tanteisha: Katri no Nazotoki File"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1238,
+      "title": "Luck & Logic"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1234,
+      "title": "Z/X: Code Reunion"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.1225,
+      "title": "The Journey Home"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1201,
+      "title": "Deltora Quest"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1187,
+      "title": "The Hidden Dungeon Only I Can Enter"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1179,
+      "title": "Val x Love"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1177,
+      "title": "RD Sennou Chousashitsu"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1161,
+      "title": "Sakura Wars the Animation"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1133,
+      "title": "Chain Chronicle - The Light of Haecceitas -"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1132,
+      "title": "First Love Monster"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.112,
+      "title": "The Girl in Twilight"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1101,
+      "title": "Maesetsu! Opening Act"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1071,
+      "title": "Busou Shinki: Armored War Goddess"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1049,
+      "title": "SK8 the Infinity"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1047,
+      "title": "Seven Senses of the Re'Union"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1045,
+      "title": "Chronicles of the Going Home Club"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.1043,
+      "title": "Actors: Songs Connection"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1037,
+      "title": "King's Game"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.1015,
+      "title": "Promise of Wizard"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1012,
+      "title": "CUE!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1007,
+      "title": "Fighting Beauty Wulong"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1006,
+      "title": "Love Get CHU: Miracle Seiyuu Hakusho"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1005,
+      "title": "JUJUTSU KAISEN"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1003,
+      "title": "Miracle Train: Welcome to the Oedo Line"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.1,
+      "title": "Fantastic Detective Labyrinth"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0993,
+      "title": "Cells at Work! CODE BLACK"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0986,
+      "title": "My Sister, My Writer"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0983,
+      "title": "The Many Dream Journeys of Meme"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0964,
+      "title": "Zoids Wild ZERO"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.095,
+      "title": "Battle Spirits [Re] Zekkai No Ku"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.095,
+      "title": "Marine Boy"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0948,
+      "title": "ISLAND"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0946,
+      "title": "Devils' Line"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0943,
+      "title": "JINSEI - Life Consulting"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0942,
+      "title": "Horimiya"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.094,
+      "title": "Yurikuma Arashi"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0939,
+      "title": "Battle Spirits: Burning Soul"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0939,
+      "title": "Powerpuff Girls Z"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0922,
+      "title": "Asteroid in Love"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0917,
+      "title": "THE IDOLM@STER Side M"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0913,
+      "title": "Tousouchuu: The Great Mission"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0905,
+      "title": "Technoroid OVERMIND"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0893,
+      "title": "Shinkai Densetsu MEREMANOID"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0888,
+      "title": "Kira Kira Happy \u2605 Hirake! Cocotama"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0885,
+      "title": "Dropout Idol Fruit Tart"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0876,
+      "title": "Return of the Dinosaurs"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0874,
+      "title": "WONDER EGG PRIORITY"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0872,
+      "title": "Puzzle & Dragon"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0864,
+      "title": "ASSASSINS PRIDE"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0862,
+      "title": "GHOST CONCERT : missing Songs"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0861,
+      "title": "Frame Arms Girl"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.086,
+      "title": "Yu-Gi-Oh! 5D's"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0858,
+      "title": "Digimon Universe App Monsters"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0849,
+      "title": "Wolverine"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0846,
+      "title": "D_CIDE TRAUMEREI THE ANIMATION"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0846,
+      "title": "Tomica Kizuna Mode Combine Earth Granner"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0845,
+      "title": "BASToF Syndrome"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0842,
+      "title": "Nurse Witch KOMUGI R"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0841,
+      "title": "Battle Athletes Victory ReSTART!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0834,
+      "title": "Wanpaku Tanteidan"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0831,
+      "title": "Lucifer and the Biscuit Hammer"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.083,
+      "title": "Infinity Nado 3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0829,
+      "title": "Manga Nippon Mukashibanashi (1976)"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0828,
+      "title": "Shining Star"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0826,
+      "title": "The Adventures of the Little Prince"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0821,
+      "title": "Motto! Majime ni Fumajime Kaiketsu Zorori"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0818,
+      "title": "Bikkuri-men"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0815,
+      "title": "Christopher Columbus"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0811,
+      "title": "Dorei-ku The Animation"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0798,
+      "title": "Smile of the Arsnotoria the Animation"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0796,
+      "title": "MASHIN CREATOR WATARU"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0796,
+      "title": "Shikizakura"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0791,
+      "title": "Blue Dragon"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0788,
+      "title": "Momentary Lily"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0783,
+      "title": "SKET Dance"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0782,
+      "title": "A Girl & Her Guard Dog"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.078,
+      "title": "Live On CARDLIVER Kakeru"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0779,
+      "title": "Necronomico and the Cosmic Horror Show"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0778,
+      "title": "Key Princess Story Eternal Alice Rondo"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0777,
+      "title": "Coji-Coji"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0777,
+      "title": "YUREI DECO"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0771,
+      "title": "Infinity Nado"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0757,
+      "title": "Komekami! Girls"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0757,
+      "title": "Pururun! Shizuku-chan"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0756,
+      "title": "Gilgamesh"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0752,
+      "title": "Bakugan: Battle Planet"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0748,
+      "title": "Norakuro"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0743,
+      "title": "Duel Masters (2017)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0743,
+      "title": "Schwarzes Marken"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0735,
+      "title": "SI-VIS: The Sound of Heroes"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0734,
+      "title": "The Drops of God"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0733,
+      "title": "Ganso Tensai Bakabon"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0729,
+      "title": "Mushibugyo"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0728,
+      "title": "Tai Chi Chasers"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0721,
+      "title": "Himitsu: Top Secret - The Revelation"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0721,
+      "title": "Red River"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0721,
+      "title": "X-Men"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0716,
+      "title": "Our Last Crusade or the Rise of a New World"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0712,
+      "title": "AYAKA"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0711,
+      "title": "Blassreiter"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.071,
+      "title": "ENDRO!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0705,
+      "title": "Kum Kum"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0704,
+      "title": "Leviathan: The Last Defense"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0703,
+      "title": "The Flying House"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0699,
+      "title": "BLACK ROCK SHOOTER DAWN FALL"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0698,
+      "title": "The Fire Hunter"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0693,
+      "title": "Psycho Armor Govarian"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0692,
+      "title": "The Gymnastics Samurai"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0691,
+      "title": "Karasu Tengu Kabuto"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0688,
+      "title": "Persona4 the Golden ANIMATION"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0686,
+      "title": "Anyway, I'm Falling in Love with You."
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0685,
+      "title": "Kinokoinu Mushroom Pup"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0684,
+      "title": "Genma Wars: Eve of Mythology"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0682,
+      "title": "Pok\u00e9mon Journeys: The Series"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0681,
+      "title": "BABYLON"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0681,
+      "title": "Gonna be the Twin-Tail!!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0681,
+      "title": "The Gene of AI"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0678,
+      "title": "Babel Nisei (1973)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0677,
+      "title": "Maeterlinck no Aoi Tori"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0676,
+      "title": "Fairy Tail Series 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0672,
+      "title": "Sakuna: Of Rice and Ruin"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0671,
+      "title": "The Classroom of the Black Cat and a Witch"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0668,
+      "title": "Hyouga Senshi Gaislugger"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0668,
+      "title": "Snack Basue"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0665,
+      "title": "Ghastly Prince Enma Burning Up"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0657,
+      "title": "Terra Formars: Revenge"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0656,
+      "title": "Muv-Luv Alternative"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0653,
+      "title": "Combining Squadron Mechander Robo"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0653,
+      "title": "Oishinbo"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0651,
+      "title": "Duel Masters Victory V3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.065,
+      "title": "Samurai Girl Real Bout High School"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0646,
+      "title": "La Seine no Hoshi"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0643,
+      "title": "Youkai Watch \u266a"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0641,
+      "title": "Kinnikuman"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0637,
+      "title": "APPARE-RANMAN!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0635,
+      "title": "Aria the Scarlet Ammo AA"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0629,
+      "title": "Yu-Gi-Oh! GX"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0626,
+      "title": "Paul's Miracle Strategy Plan"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0625,
+      "title": "Amanchu!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0625,
+      "title": "Gourmet Girl Graffiti"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0621,
+      "title": "Time Bokan Series: Yatterman"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.062,
+      "title": "AMAIM Warrior at the Borderline"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.062,
+      "title": "Duel Masters VS"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0613,
+      "title": "Spooky Kitaro"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0613,
+      "title": "The Disappearance of Nagato Yuki-chan"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.061,
+      "title": "TAMA of the 3rd District -Have You Seen My TAMA?"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0608,
+      "title": "Sarutobi Ecchan"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0607,
+      "title": "Juusou Kikou Dancougar Nova"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0604,
+      "title": "Tokyo ESP"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0603,
+      "title": "The Eccentric Family"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0602,
+      "title": "Frankenstein Family"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0602,
+      "title": "The Mononoke Lecture Logs of Chuzenji-sensei: He Just Solves All the Mysteries"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0598,
+      "title": "Sword of the Demon Hunter: Kijin Gentosho"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0596,
+      "title": "Animation Kikou: Marco Polo no Bouken"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0596,
+      "title": "Princess Connect! Re:Dive"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0593,
+      "title": "Heat Guy J"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0593,
+      "title": "Natsuiro Kiseki"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0586,
+      "title": "Stella of the Theater: World Dai Star"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0585,
+      "title": "Beast Fighter: The Apocalypse"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0585,
+      "title": "Yumeiro Patissiere"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0584,
+      "title": "How to Keep a Mummy"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0584,
+      "title": "Osomatsu-kun (1988)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0584,
+      "title": "Quality Assurance in Another World"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0583,
+      "title": "Groizer X"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0583,
+      "title": "Le Chevalier D'Eon"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0583,
+      "title": "Touring After the Apocalypse"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0574,
+      "title": "Jungle Taitei: Susume Leo!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0574,
+      "title": "Mitsume ga Tooru"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0571,
+      "title": "The\u2665Kabocha Wine"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0569,
+      "title": "Atashinchi"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0566,
+      "title": "WITCH WATCH"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0565,
+      "title": "Apache Baseball Team"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0564,
+      "title": "Juushin Liger"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0563,
+      "title": "I'm Standing on a Million Lives"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.056,
+      "title": "KING OF PRISM -Shiny Seven Stars-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0558,
+      "title": "Astro Note"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0556,
+      "title": "Mahoutsukai Sally 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0555,
+      "title": "Pretty Boy Detective Club"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.055,
+      "title": "Popolocrois"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0549,
+      "title": "Dragon Pilot: Hisone & Masotan"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0549,
+      "title": "Unlimited Fafnir"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0548,
+      "title": "UniteUp!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0547,
+      "title": "Drug Store in Another World - The Slow Life of a Cheat Pharmacist"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0545,
+      "title": "Carole & Tuesday"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0543,
+      "title": "Onmyo Kaiten Re:Birth Verse"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0542,
+      "title": "009-1"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0542,
+      "title": "22/7 (nanabun no nijyuuni)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0541,
+      "title": "GALACTIC PATROL Lensman"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0541,
+      "title": "Karakuri Kengou Den Musashi Lord"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.054,
+      "title": "She Professed Herself Pupil of the Wise Man"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0539,
+      "title": "Chaos;Child"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0539,
+      "title": "Tokyo Mew Mew"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0539,
+      "title": "VTuber Legend: How I Went Viral after Forgetting to Turn Off My Stream"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0539,
+      "title": "Video Warrior Laserion"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0538,
+      "title": "Gegege no Kitarou (1971)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0538,
+      "title": "Saint Beast: Seijuu Kourin-hen"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0537,
+      "title": "Sonic X"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0536,
+      "title": "Cybuster"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0534,
+      "title": "Dr. Rin ni Kiitemite!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0534,
+      "title": "The Kingdoms of Ruin"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0533,
+      "title": "Magne Robo Gakeen"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0533,
+      "title": "Mazinger Edition Z: The Impact!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0532,
+      "title": "Papuwa"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0531,
+      "title": "Rilu Rilu Fairilu: Mahou no Kagami"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0528,
+      "title": "Yakitate!! Japan"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0526,
+      "title": "Clean Freak! Aoyama kun"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0522,
+      "title": "Chou Seimeitai Transformers Beast Wars Neo"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0521,
+      "title": "The Day I Became a God"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0519,
+      "title": "Fly High"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0517,
+      "title": "Demon Lord, Retry! R"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0517,
+      "title": "KamiKatsu: Working for God in a Godless World"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0517,
+      "title": "Zetman"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0514,
+      "title": "Yu-Gi-Oh! ZEXAL II"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0512,
+      "title": "SHONEN HOLLYWOOD -HOLLY STAGE FOR 50-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0506,
+      "title": "Mister Ajikko"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0505,
+      "title": "Super Doll\u2605Licca-chan"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0504,
+      "title": "Gleipnir"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0504,
+      "title": "Tsuyoshi Shikkari Shinasai"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0502,
+      "title": "Grandpa and Grandma Turn Young Again"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0501,
+      "title": "Brain Adventure Record Webdiver"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0501,
+      "title": "My Stepmother and Stepsisters Aren\u2019t Wicked"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0497,
+      "title": "Sci-fi Harry"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0496,
+      "title": "Machine Robo Battle Hackers"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0496,
+      "title": "ZatsuTabi -That's Journey-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0495,
+      "title": "Persona -trinity soul-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0493,
+      "title": "Restaurant to Another World"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0493,
+      "title": "Undead Unluck"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0491,
+      "title": "Yakyuukyou no Uta"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0489,
+      "title": "Duel Masters"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0488,
+      "title": "My Home Hero"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0488,
+      "title": "The Fruit of Evolution: Before I Knew It, My Life Had It Made Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0487,
+      "title": "I May Be a Guild Receptionist, but I\u2019ll Solo Any Boss to Clock Out on Time"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0487,
+      "title": "The Everyday Tales of a Cat God"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0486,
+      "title": "Dragon Warrior"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0486,
+      "title": "Phantom of the Idol"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0484,
+      "title": "Gingitsune: Messenger Fox of the Gods"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0484,
+      "title": "Pumpkin Scissors"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0483,
+      "title": "Densetsu no Yuusha Da-Garn"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0483,
+      "title": "SAIYUKI RELOAD BLAST"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0482,
+      "title": "CARDFIGHT!! VANGUARD Divinez Parallactic Clash"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0482,
+      "title": "Future Card Buddyfight"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0481,
+      "title": "Gurazeni: Money Pitch 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0481,
+      "title": "The Executioner and Her Way of Life"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.048,
+      "title": "Mado King Granzort"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0479,
+      "title": "Gunparade Orchestra"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0478,
+      "title": "Just Because!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0478,
+      "title": "Kakuriyo -Bed & Breakfast for Spirits-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0478,
+      "title": "Mysterious Disappearances"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0477,
+      "title": "Attacker You!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0477,
+      "title": "Hell Girl"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0476,
+      "title": "Acrobunch"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0476,
+      "title": "Kishin Taisen Gigantic Formula"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0476,
+      "title": "Uchuu Majin Daikengou"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0475,
+      "title": "SHINEPOST"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0474,
+      "title": "B-PROJECT-Zeccho\uff0aEmotion-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0474,
+      "title": "Gundam Build Divers"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0473,
+      "title": "Fighting Beauty Wulong Rebirth"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0473,
+      "title": "Shin Kyojin no Hoshi"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0472,
+      "title": "Rurouni Kenshin (2023)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0471,
+      "title": "Fate/EXTRA Last Encore"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0471,
+      "title": "Fushigi Yugi: The Mysterious Play"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0471,
+      "title": "Inazuma Eleven"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0471,
+      "title": "Ninja the Wonder Boy"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.047,
+      "title": "Kaibutsu-kun (1980)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0469,
+      "title": "Hamelin no Violin Hiki"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0469,
+      "title": "The 8th Son? Are You Kidding Me?"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0467,
+      "title": "A Gentle Noble's Vacation Recommendation"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0467,
+      "title": "Otogi Zoshi: The Legend of Magatama"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0467,
+      "title": "Puniru is a Kawaii Slime"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0466,
+      "title": "Kino's Journey -the Beautiful World- the Animated Series"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0464,
+      "title": "Legend of Himiko"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0464,
+      "title": "Marmalade Boy"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0464,
+      "title": "Stitch!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0463,
+      "title": "Shonen Maid"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0463,
+      "title": "TRILLION GAME"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0462,
+      "title": "There was a Cute Girl in the Hero\u2019s Party, so I Tried Confessing to Her"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.046,
+      "title": "A Misanthrope Teaches a Class for Demi-Humans"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0459,
+      "title": "Arifureta: From Commonplace to World's Strongest"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0459,
+      "title": "Ushio and Tora (TV)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0457,
+      "title": "BLACK TORCH"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0457,
+      "title": "The Heroic Legend of Arslan"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0456,
+      "title": "The Witch and the Beast"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0454,
+      "title": "Shippuu! Iron Leaguer"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0452,
+      "title": "Cyber Team in Akihabara"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.045,
+      "title": "Ameku M.D.: Doctor Detective"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0449,
+      "title": "Dragon Ball Z Kai"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0449,
+      "title": "Sorcerous Stabber Orphen: Chaos in Urbanrama"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0449,
+      "title": "Tales of the Abyss"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0446,
+      "title": "Hyperdimension Neptunia"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0443,
+      "title": "Akiba Maid War"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0443,
+      "title": "Ramen Akaneko"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0443,
+      "title": "The Betrayal Knows My Name"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0442,
+      "title": "The Quintessential Quintuplets 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0439,
+      "title": "Tenshi na Konamaiki"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0438,
+      "title": "Bakuon!!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0437,
+      "title": "Har\u00e9+Guu"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0437,
+      "title": "Sands of Destruction"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0437,
+      "title": "Startling Doctor"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0436,
+      "title": "Kaina of the Great Snow Sea"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0436,
+      "title": "SHOSHIMIN: How to Become Ordinary"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0436,
+      "title": "The Ping-Pong Club"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0435,
+      "title": "Kurau Phantom Memory"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0434,
+      "title": "Battle Spirits: Sword Eyes"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0433,
+      "title": "Magilumiere Magical Girls Inc."
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0433,
+      "title": "Super Robot Wars OG: The Inspector"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0431,
+      "title": "Miss Caretaker of Sunohara-sou"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0431,
+      "title": "Vicky the Viking"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.043,
+      "title": "BARTENDER Glass of God"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.043,
+      "title": "Burning Kabaddi"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0429,
+      "title": "G-on Riders"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0429,
+      "title": "Shin Kyojin no Hoshi II"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0428,
+      "title": "ATRI -My Dear Moments-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0427,
+      "title": "Wise Man\u2019s Grandchild"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0426,
+      "title": "Let\u2019s Play"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0426,
+      "title": "Utawarerumono Mask of Truth"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0425,
+      "title": "Glitter Force Doki Doki"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0424,
+      "title": "Anne Shirley"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0424,
+      "title": "MOBILE SUIT GUNDAM UNICORN RE:0096"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0422,
+      "title": "The Super Milk-Chan Show"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0421,
+      "title": "Dr. Slump"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0421,
+      "title": "Otaku Elf"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0421,
+      "title": "YAMIBO: Darkness, the Hat, and Travelers of the Books"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0419,
+      "title": "The Irregular at Magic High School"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0418,
+      "title": "Akikan!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0418,
+      "title": "Ragna Crimson"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0417,
+      "title": "Magical Circle Guru Guru"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0417,
+      "title": "The Three Musketeers"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0416,
+      "title": "Red Baron"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0415,
+      "title": "Agents of the Four Seasons: Dance of Spring"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0415,
+      "title": "Can a Boy-Girl Friendship Survive?"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0414,
+      "title": "Betterman"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0414,
+      "title": "Erin"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0412,
+      "title": "Ippon! again"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0412,
+      "title": "My Unique Skill Makes Me OP even at Level 1"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0412,
+      "title": "OKITSURA: Fell in Love with an Okinawan Girl, but I Just Wish I Know What She's Saying"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0411,
+      "title": "Akebi\u2019s Sailor Uniform"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0409,
+      "title": "Guilty Crown"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0409,
+      "title": "Legend of the Galactic Heroes: Die Neue These"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0409,
+      "title": "Zenki"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0408,
+      "title": "Killing Bites"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0408,
+      "title": "Popolocrois Monogatari"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0408,
+      "title": "Xenosaga: The Animation"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0405,
+      "title": "A Town Where You Live"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0405,
+      "title": "Cutey Honey F"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0405,
+      "title": "Miyuki"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0404,
+      "title": "Brave of the Sun Fighbird"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0404,
+      "title": "Burn-Up Scramble"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0404,
+      "title": "Umineko: When They Cry"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0402,
+      "title": "Galaxy Cyclone Braiger"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0401,
+      "title": "Aquarion EVOL"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0401,
+      "title": "Cardfight!! Vanguard Shinemon Arc"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.04,
+      "title": "Gargoyle of Yoshinaga House"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0398,
+      "title": "Looking for the Full Moon"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0397,
+      "title": "Monster"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0397,
+      "title": "The Vexations of a Shut-In Vampire Princess"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0396,
+      "title": "Captain Harlock Space Pirate"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0396,
+      "title": "GGO Football"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0396,
+      "title": "If Her Flag Breaks"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0396,
+      "title": "Rock is a Lady\u2019s Modesty"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0396,
+      "title": "Tokyo Revengers"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0395,
+      "title": "MOONLIGHT MILE 1st Season -Lift off-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0395,
+      "title": "Wild Arms: Twilight Venom"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0394,
+      "title": "Devil Survivor 2: The Animation"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0394,
+      "title": "Pseudo Harem"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0393,
+      "title": "F"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0393,
+      "title": "Slam Dunk"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0393,
+      "title": "Venus Versus Virus"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0391,
+      "title": "Mashin Eiyuuden Wataru 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.039,
+      "title": "I Shall Survive Using Potions!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.039,
+      "title": "Project ARMS"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0387,
+      "title": "Heavy Metal L-Gaim"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0387,
+      "title": "Spider Riders"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0385,
+      "title": "Saiyuki"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0384,
+      "title": "Idol Time Pripara"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0384,
+      "title": "Prince of Stride: Alternative"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0384,
+      "title": "Sky Girls"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0384,
+      "title": "The Many Sides of Voice Actor Radio"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0383,
+      "title": "IRODUKU: The World in Colors"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0383,
+      "title": "The Mystic Archives of Dantalian"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0382,
+      "title": "I'm Giving the Disgraced Noble Lady I Rescued a Crash Course in Naughtiness"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0382,
+      "title": "Love After World Domination"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0381,
+      "title": "EAT-MAN"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0381,
+      "title": "Sengoku Youko: The Thousandfold Chaos Arc"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.038,
+      "title": "Kimagure Orange Road"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0379,
+      "title": "Cardfight!! Vanguard will+Dress Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0378,
+      "title": "Kamigami no Asobi"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0378,
+      "title": "Sakigake!! Otokojuku"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0377,
+      "title": "Pass the Monster Meat, Milady!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0376,
+      "title": "Cosmic Baton Girl Comet-san\u2606"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0376,
+      "title": "Dad is a Hero, Mom is a Spirit, I'm a Reincarnator"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0376,
+      "title": "Fantastic Children"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0375,
+      "title": "Jing: King of Bandits"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0375,
+      "title": "KamiErabi GOD.app Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0375,
+      "title": "Lupin the 3rd"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0375,
+      "title": "Those Who Hunt Elves"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0374,
+      "title": "Teogonia"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0373,
+      "title": "Blue Gender"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0373,
+      "title": "Virtua Fighter"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0372,
+      "title": "Am I Actually the Strongest?"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0372,
+      "title": "Non Non Biyori Nonstop"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0371,
+      "title": "Persona 4 the Animation"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0371,
+      "title": "STARMYU 3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0369,
+      "title": "Tying the Knot with an Amagami Sister"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0368,
+      "title": "Banished from the Hero\u2019s Party, I Decided to Live a Quiet Life in the Countryside Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0368,
+      "title": "Phantom: Requiem for the Phantom"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0368,
+      "title": "SSSS.GRIDMAN"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0367,
+      "title": "Silent M\u00f6bius"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0366,
+      "title": "Fancy Lala"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0366,
+      "title": "Sherlock Hound"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0366,
+      "title": "Young Ladies Don't Play Fighting Games"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0366,
+      "title": "Zaion: I Wish You Were Here"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0365,
+      "title": "Tiger & Bunny"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0363,
+      "title": "Catch Me at the Ballpark!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0363,
+      "title": "Loving Angel Angelique: When Hearts Awaken"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0362,
+      "title": "Bartender"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0362,
+      "title": "KONOHANA KITAN"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0362,
+      "title": "The Third: The Girl with the Blue Eye"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0362,
+      "title": "Z.O.E Dolores, i"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0362,
+      "title": "Zipang"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0361,
+      "title": "Mysterious Thief Saint Tail"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0361,
+      "title": "SHAMAN KING FLOWERS"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0361,
+      "title": "Sorairo Utility (TV)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0358,
+      "title": "Star Musketeer Bismark"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0355,
+      "title": "Giant Gorg"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0355,
+      "title": "MoonPhase"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0354,
+      "title": "Kurozuka"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0354,
+      "title": "The Daily Life of a Middle-Aged Online Shopper in Another World"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0353,
+      "title": "Solty Rei"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0351,
+      "title": "I Have a Crush at Work"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0351,
+      "title": "xxxHOLiC"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.035,
+      "title": "Daigunder"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.035,
+      "title": "MARRIAGETOXIN"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.035,
+      "title": "Marriage of God & Soul Godannar!!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0349,
+      "title": "Gushing Over Magical Girls"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0349,
+      "title": "Kujibiki\u2665Unbalance (TV)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0349,
+      "title": "Pilot Candidate"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0349,
+      "title": "Someday's Dreamers"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0348,
+      "title": "Backflip!!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0348,
+      "title": "Hatenkou Yugi"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0348,
+      "title": "Ninja Scroll: The Series"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0348,
+      "title": "The Daughter of 20 Faces"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0347,
+      "title": "April Showers Bring May Flowers"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0347,
+      "title": "CODE-E"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0347,
+      "title": "Dash Kappei"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0347,
+      "title": "The Invisible Man and His Soon-to-Be Wife"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0346,
+      "title": "Aoi & Mutsuki: A Pair of Queens"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0346,
+      "title": "BIRDIE WING -Golf Girls' Story-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0345,
+      "title": "Blue Gale Xabungle"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0345,
+      "title": "Flying Witch"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0344,
+      "title": "Legendary Brave Swordsman Yaiba"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0344,
+      "title": "Mermaid Melody: Pichi Pichi Pitch"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0344,
+      "title": "Yano-kun's Ordinary Days"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0343,
+      "title": "Human Crossing"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0343,
+      "title": "Sasami Magical Girls Club"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0341,
+      "title": "Kusunoki's Garden of Gods"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0341,
+      "title": "The Qwaser of Stigmata II"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.034,
+      "title": "Starship Operators"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0337,
+      "title": "Blue Dragon: The Seven Dragons of the Heavens"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0337,
+      "title": "Migi&Dali"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0336,
+      "title": "Requiem from the Darkness"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0335,
+      "title": "A Certain Scientific Accelerator"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0334,
+      "title": "MegaMan NT Warrior"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0333,
+      "title": "Yuki Yuna is a Hero"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0332,
+      "title": "Cyborg 009"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0332,
+      "title": "From Bureaucrat to Villainess: Dad's Been Reincarnated!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0332,
+      "title": "Reikenzan: Hoshikuzu-tachi no Utage"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0332,
+      "title": "Tekkaman Blade"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.033,
+      "title": "Rage of Bahamut: Virgin Soul"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.033,
+      "title": "YATAGARASU: The Raven Does Not Choose Its Master"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0328,
+      "title": "Kanokon: The Girl Who Cried Fox"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0328,
+      "title": "OSHI NO KO"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0326,
+      "title": "Twilight Out of Focus"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0325,
+      "title": "From Old Country Bumpkin to Master Swordsman"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0324,
+      "title": "My Clueless First Friend"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0323,
+      "title": "Bakugan: New Vestroia"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0323,
+      "title": "Handa-kun"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0322,
+      "title": "The Pilot's Love Song"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0319,
+      "title": "I'm Quitting Heroing"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0318,
+      "title": "D.N.Angel"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0318,
+      "title": "Girls Bravo"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0318,
+      "title": "Miami\u2606Guns"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0318,
+      "title": "SHUFFLE!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0316,
+      "title": "Inukami!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0316,
+      "title": "My Hero Academia Season 5"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0314,
+      "title": "Binbou Shimai Monogatari"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0314,
+      "title": "Madam is a Magical Girl"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0314,
+      "title": "Mobile Suit Gundam"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0313,
+      "title": "365 Days to the Wedding"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0311,
+      "title": "True Cooking Master Boy Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.031,
+      "title": "I'm in Love with the Villainess"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.031,
+      "title": "KINMOZA!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0309,
+      "title": "A-Channel"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0309,
+      "title": "Library War"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0307,
+      "title": "Tokko"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0306,
+      "title": "Cooking Master Boy"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0306,
+      "title": "Oblivion Battery"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0306,
+      "title": "The World of Narue"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0305,
+      "title": "Antique Bakery"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0305,
+      "title": "Muhyo & Roji\u2019s Bureau of Supernatural Investigation Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0304,
+      "title": "Ergo Proxy"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0303,
+      "title": "LOVE and LIES"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0303,
+      "title": "Nanaka 6/17"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0303,
+      "title": "The Prince of Tennis II U-17 World Cup Semifinal"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0302,
+      "title": "Ashita no Nadja"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0301,
+      "title": "I Parry Everything"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0301,
+      "title": "Patapata Hikousen no Bouken"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0301,
+      "title": "Wandering Son"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.03,
+      "title": "Peacemaker"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.03,
+      "title": "Penguindrum"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.03,
+      "title": "Possibly the Greatest Alchemist of All Time"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0299,
+      "title": "Inazuma Eleven GO: Chrono Stone"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0299,
+      "title": "Ristorante Paradiso"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0299,
+      "title": "Smile Down the Runway"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0297,
+      "title": "DEMON LORD 2099"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0297,
+      "title": "Macross 7"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0296,
+      "title": "Tada Never Falls In Love"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0295,
+      "title": "See You Tomorrow at the Food Court"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0294,
+      "title": "Ultramaniac - Magical Girl"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0292,
+      "title": "Fafner Exodus"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0292,
+      "title": "Gunparade March"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0291,
+      "title": "Ch\u00e4oS;HEAd"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0291,
+      "title": "Saki"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.029,
+      "title": "BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense. Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.029,
+      "title": "Futakoi Alternative"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0289,
+      "title": "Anti-Magic Academy: The 35th Test Platoon"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0289,
+      "title": "In the Land of Leadale"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0288,
+      "title": "Nobunaga Concerto"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0288,
+      "title": "Peach Girl: Super Pop Love Hurricane"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0288,
+      "title": "Queen Millennia"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0288,
+      "title": "The New Adventures of Maya the Honey Bee"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0288,
+      "title": "The Rising of the Shield Hero Season 3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0287,
+      "title": "Knight's & Magic"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0287,
+      "title": "Perrine Monogatari"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0286,
+      "title": "Dragon Ball DAIMA"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0286,
+      "title": "Uzaki-chan Wants to Hang Out!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0283,
+      "title": "Dragon Quest: Dai no Daibouken"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0283,
+      "title": "Generator Gawl"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0283,
+      "title": "Suite Precure\u266a"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.028,
+      "title": "GOBLIN SLAYER II"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0279,
+      "title": "Gantz"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0279,
+      "title": "The Elusive Samurai Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0279,
+      "title": "Tune In to the Midnight Heart"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0277,
+      "title": "Baki the Grappler"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0277,
+      "title": "STARMYU 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0276,
+      "title": "The Brilliant Healer's New Life in the Shadows"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0275,
+      "title": "Gachiakuta"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0275,
+      "title": "The Caf\u00e9 Terrace and Its Goddesses"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0274,
+      "title": "Brighter Than the Dawning Blue"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0274,
+      "title": "Cross Game"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0274,
+      "title": "Gatchaman Crowds insight"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0273,
+      "title": "SPY x FAMILY Cour 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0272,
+      "title": "My Hero Academia Season 6"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0271,
+      "title": "The Testament of Sister New Devil BURST"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.027,
+      "title": "Kaze no Shoujo Emily"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0269,
+      "title": "Eon Kid"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0269,
+      "title": "IDOLiSH7 Second BEAT!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0269,
+      "title": "Mobile Suit GUNDAM Iron Blooded Orphans"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0269,
+      "title": "The Devil is a Part-Timer! Season 2 Part 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0267,
+      "title": "The Trapp Family Story"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0266,
+      "title": "DAN DA DAN Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0266,
+      "title": "March comes in like a lion"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0266,
+      "title": "The Adventures of Tom Sawyer"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0265,
+      "title": "Gokinjo Monogatari"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0265,
+      "title": "Ro-Kyu-Bu ~ Fast Break!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0264,
+      "title": "Kaiju No. 8"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0264,
+      "title": "Majikoi: Oh! Samurai Girls"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0263,
+      "title": "Takahashi Rumiko Anthology"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0262,
+      "title": "Kaiju No. 8 Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0261,
+      "title": "Black Summoner"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0261,
+      "title": "Comic Girls"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0261,
+      "title": "Mysterious Joker Season 4"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0261,
+      "title": "Shinzo"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0258,
+      "title": "Summer Time Rendering"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0258,
+      "title": "WIND BREAKER"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0257,
+      "title": "BLUE LOCK Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0257,
+      "title": "Banished from the Hero\u2019s Party, I Decided to Live a Quiet Life in the Countryside"
+    },
+    {
+      "flagged": false,
+      "happened": "dropped",
+      "probability": 0.0257,
+      "title": "Berserk 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0257,
+      "title": "Frieren: Beyond Journey\u2019s End Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0257,
+      "title": "Wistoria: Wand and Sword"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0256,
+      "title": "SHADOWS HOUSE"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0255,
+      "title": "My Hero Academia Season 7"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0254,
+      "title": "Gungrave"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0253,
+      "title": "Heaven's Memo Pad"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0253,
+      "title": "Love Live! Superstar!!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0252,
+      "title": "Air Gear"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0252,
+      "title": "Parallel World Pharmacy"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0251,
+      "title": "An Archdemon's Dilemma: How to Love Your Elf Bride"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0251,
+      "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0251,
+      "title": "Iron Fist Chinmi"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0251,
+      "title": "Miss Kobayashi's Dragon Maid S"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0251,
+      "title": "The Apothecary Diaries"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0249,
+      "title": "Mobile Suit Gundam: The Witch from Mercury"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0248,
+      "title": "Chillin' in Another World with Level 2 Super Cheat Powers"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0248,
+      "title": "Kyou no Go no Ni (2008)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0247,
+      "title": "Orb: On the Movements of the Earth"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0246,
+      "title": "Polyphonica Crimson S"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0244,
+      "title": "BLEACH: Thousand-Year Blood War"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0244,
+      "title": "Saga of Tanya the Evil Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0242,
+      "title": "High School DxD HERO"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0242,
+      "title": "Once Upon a Time... Life"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0241,
+      "title": "Fire Force Season 3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.024,
+      "title": "Otoboku: Maidens are Falling for Me"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0239,
+      "title": "Moyashimon"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0238,
+      "title": "Kyousougiga"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0238,
+      "title": "Remake Our Life!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0237,
+      "title": "My Dress-Up Darling"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0236,
+      "title": "Go Forward"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0236,
+      "title": "My Happy Marriage"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0235,
+      "title": "Gunslinger Girl -Il Teatrino-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0233,
+      "title": "The Shiunji Family Children"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0232,
+      "title": "A Sign of Affection"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0231,
+      "title": "Kuma Kuma Kuma Bear - Punch!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.023,
+      "title": "Arifureta: From Commonplace to World's Strongest Season 3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.023,
+      "title": "Is It Wrong to Try to Pick Up Girls in a Dungeon? IV Part 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0229,
+      "title": "Love Live! Superstar!! Season 3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0228,
+      "title": "BanG Dream! YUME\u221eMITA"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0228,
+      "title": "Date A Live IV"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0228,
+      "title": "ISHURA Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0228,
+      "title": "Sister Princess RePure"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0228,
+      "title": "Wistoria: Wand and Sword Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0226,
+      "title": "Love Hina"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0225,
+      "title": "Digimon Xros Wars: The Young Hunters Who Leapt Through Time"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0225,
+      "title": "Idaten Jump"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0225,
+      "title": "To Your Eternity Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0225,
+      "title": "Vision of Escaflowne"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0224,
+      "title": "Aharen-san wa Hakarenai Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0224,
+      "title": "My Hero Academia: Vigilantes Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0224,
+      "title": "Welcome to Demon School! Iruma-kun Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0224,
+      "title": "[C] - CONTROL - The Money and Soul of Possibility"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0223,
+      "title": "Komi Can't Communicate Part 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0223,
+      "title": "Legends of the Dark King: A Fist of the North Star Story"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0223,
+      "title": "Space Symphonic Poem Maetel ~Galaxy Express 999 Side Story~"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0222,
+      "title": "BUS GAMER"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.022,
+      "title": "Bamboo Blade"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.022,
+      "title": "Rascal Does Not Dream of Santa Claus"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.022,
+      "title": "Yowamushi Pedal Glory Line"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0219,
+      "title": "Farming Life in Another World 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0219,
+      "title": "Taisho Otome Fairy Tale"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0218,
+      "title": "Mushoku Tensei: Jobless Reincarnation Season 3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0218,
+      "title": "My Daddy Long Legs"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0218,
+      "title": "Phi-Brain ~ Puzzle of God: The Orpheus Order"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0217,
+      "title": "Ikki Tousen: Xtreme Xecutor"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0217,
+      "title": "The Apothecary Diaries Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0217,
+      "title": "Tokyo Revengers Season 2 Part 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0214,
+      "title": "Mobile Suit Gundam: The Witch from Mercury Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0213,
+      "title": "To Heart 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.021,
+      "title": "Bungo Stray Dogs 4"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0209,
+      "title": "Love Unseen Beneath the Clear Night Sky"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0209,
+      "title": "S.A: Special A"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0208,
+      "title": "Project ARMS: The 2nd Chapter"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0207,
+      "title": "Ascendance of a Bookworm Season 3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0205,
+      "title": "Girls und Panzer"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0205,
+      "title": "Invaders of the Rokujoma!?"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0204,
+      "title": "Pok\u00e9mon BW: Rival Destinies"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0203,
+      "title": "La Corda D'Oro: Primo Passo"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0203,
+      "title": "Love Live! Superstar!! Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0202,
+      "title": "Paranoia Agent"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0201,
+      "title": "Black Blood Brothers"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0201,
+      "title": "Ginga Densetsu Weed"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0201,
+      "title": "Love Lab"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0201,
+      "title": "Sasaki and Miyano"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0199,
+      "title": "Dropkick on My Devil!!! X"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0199,
+      "title": "Emma: A Victorian Romance"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0199,
+      "title": "Hanasaku Iroha ~Blossoms for Tomorrow~"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0198,
+      "title": "More than a Married Couple, but Not Lovers."
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0197,
+      "title": "Chobits"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0197,
+      "title": "I My Me! Strawberry Eggs"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0194,
+      "title": "Golden Kamuy Season 4"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0194,
+      "title": "Sailor Moon"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0192,
+      "title": "My Senpai is Annoying"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0192,
+      "title": "Rage of Bahamut: Genesis"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0191,
+      "title": "Galaxy Angel X"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0191,
+      "title": "Hajime no Ippo: The Fighting!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.019,
+      "title": "Gundam Build Fighters"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0189,
+      "title": "Cells at Work!!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0187,
+      "title": "Toilet-Bound Hanako-kun Season 2 Part 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0186,
+      "title": "PreCure Max Heart"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0186,
+      "title": "Smoking Behind the Supermarket with You"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0185,
+      "title": "Akudama Drive"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0184,
+      "title": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You Season 3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0184,
+      "title": "Yowamushi Pedal Limit Break"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0183,
+      "title": "Snow White with the Red Hair"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0181,
+      "title": "Knights of Sidonia"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0181,
+      "title": "Lupin the 3rd Part V"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0181,
+      "title": "Yuri!!! on ICE"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0179,
+      "title": "Chaika -The Coffin Princess-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0179,
+      "title": "Golden Kamuy"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0179,
+      "title": "Kingdom Season 5"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0179,
+      "title": "O Maidens in Your Savage Season"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0178,
+      "title": "World Trigger 3rd Season"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0175,
+      "title": "Teasing Master Takagi-san Season 3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0173,
+      "title": "Little Witch Academia (TV)"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0171,
+      "title": "Utano\u2606Princesama Legend Star"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0169,
+      "title": "BanG Dream! 2nd Season"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0169,
+      "title": "The Caf\u00e9 Terrace and Its Goddesses Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0168,
+      "title": "Rewrite: Moon and Terra"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0168,
+      "title": "Umamusume: Cinderella Gray 2nd Cour"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0166,
+      "title": "Free! -Iwatobi Swim Club-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0166,
+      "title": "Squid Girl"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0165,
+      "title": "When Supernatural Battles Became Commonplace"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0164,
+      "title": "Mobile Suit Gundam ZZ"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0161,
+      "title": "Kaze no Stigma"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0161,
+      "title": "My Roommate is a Cat"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.016,
+      "title": "Uzaki-chan Wants to Hang Out! Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0159,
+      "title": "Nanana's Buried Treasure"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0159,
+      "title": "PSYCHO-PASS 3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0159,
+      "title": "There's No Freaking Way I'll Be Your Lover! Unless\u2026 ~Next Shine~"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0156,
+      "title": "My Next Life as a Villainess: All Routes Lead to Doom!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0155,
+      "title": "ALDNOAH.ZERO"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0155,
+      "title": "Ace of the Diamond act II"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0154,
+      "title": "Magical Girl Lyrical Nanoha"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0152,
+      "title": "Sword Art Online"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0151,
+      "title": "Danganronpa: The Animation"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0149,
+      "title": "Blood Lad"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0149,
+      "title": "Violet Evergarden"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0147,
+      "title": "Hell Girl: Two Mirrors"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0147,
+      "title": "Rozen Maiden"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0144,
+      "title": "Beyblade: Metal Fury"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0144,
+      "title": "Fire Force Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0143,
+      "title": "MM!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0143,
+      "title": "Silver Spoon"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0142,
+      "title": "Digimon: Digital Monsters"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0142,
+      "title": "Galaxy Angel Z"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0142,
+      "title": "Mermaid Melody: Pichi Pichi Pitch Pure"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0141,
+      "title": "Kids on the Slope"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.014,
+      "title": "Hellsing"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.014,
+      "title": "Natsume's Book of Friends Season 1"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.014,
+      "title": "Strawberry Marshmallow"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0139,
+      "title": "SHIMONETA: A Boring World Where the Concept of Dirty Jokes Doesn\u2019t Exist"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0138,
+      "title": "Love Live! School Idol Project"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0135,
+      "title": "Banner of the Stars"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0135,
+      "title": "High School DxD"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0133,
+      "title": "Tales of Zestiria the X Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0132,
+      "title": "Samurai Harem"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0131,
+      "title": "LOVE STAGE!!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0131,
+      "title": "The Troubled Life of Miss Kotoura"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.013,
+      "title": "Daily Lives of High School Boys"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.013,
+      "title": "Tsukigakirei"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.013,
+      "title": "White Album 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0129,
+      "title": "One Week Friends"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0126,
+      "title": "Laid-Back Camp"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0123,
+      "title": "Rokka -Braves of the Six Flowers-"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0123,
+      "title": "Seitokai Yakuindomo"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0123,
+      "title": "Tomorrow's Joe 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0122,
+      "title": "Kinnikuman II Sei: ULTIMATE MUSCLE"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0122,
+      "title": "Please\u2606Twins!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0119,
+      "title": "That Time I Got Reincarnated as a Slime"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0118,
+      "title": "Sankarea: Undying Love"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0115,
+      "title": "RADIANT Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0114,
+      "title": "Owarimonogatari Second Season"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0113,
+      "title": "Kakegurui xx"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0112,
+      "title": "Please\u2606Teacher!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.011,
+      "title": "Ro-Kyu-Bu! SS"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0108,
+      "title": "Shakugan no Shana: Season II"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0107,
+      "title": "The Eccentric Family 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0107,
+      "title": "The Slayers Evolution-R"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0106,
+      "title": "Petshop of Horrors"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0104,
+      "title": "Seitokai Yakuindomo Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0101,
+      "title": "Minami-ke: Okawari"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0101,
+      "title": "Nisekoi"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.01,
+      "title": "MUSHI-SHI The Next Passage"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.01,
+      "title": "Overlord"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.01,
+      "title": "The Kawai Complex Guide to Manors and Hostel Behavior"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0099,
+      "title": "ARIA The NATURAL"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0097,
+      "title": "Blue Exorcist: Kyoto Saga"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0092,
+      "title": "City Hunter '91"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0091,
+      "title": "Charlotte"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.009,
+      "title": "Chaika -The Coffin Princess- AVENGING BATTLE"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.009,
+      "title": "Heaven's Lost Property: Forte"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0088,
+      "title": "Bunny Drop"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0087,
+      "title": "Owarimonogatari"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0087,
+      "title": "Symphogear G"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0087,
+      "title": "The Quintessential Quintuplets"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0086,
+      "title": "Toradora!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0085,
+      "title": "The Misfit of Demon King Academy: History\u2019s Strongest Demon King Reincarnates and Goes to School with His Descendants"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0084,
+      "title": "Sailor Moon Sailor Stars"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0083,
+      "title": "Saekano: How to Raise a Boring Girlfriend \u266d"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0081,
+      "title": "Knights of Sidonia: Battle for Planet Nine"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0081,
+      "title": "Symphogear GX"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0078,
+      "title": "K-ON! Season 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0078,
+      "title": "Major S1"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0076,
+      "title": "Blue Exorcist"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0076,
+      "title": "Zan Sayonara Zetsubou Sensei"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0075,
+      "title": "Baka and Test - Summon the Beasts 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0075,
+      "title": "Genshiken 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0074,
+      "title": "Gate 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0074,
+      "title": "Grappler Baki Maximum Tournament"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0073,
+      "title": "Chihayafuru 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0073,
+      "title": "No Game, No Life"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0071,
+      "title": "Sound! Euphonium 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0068,
+      "title": "Space Dandy 2"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0063,
+      "title": "The Devil is a Part-Timer!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0062,
+      "title": "Fate/Zero"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0062,
+      "title": "Initial D 2nd Stage"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0062,
+      "title": "Initial D Final Stage"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.006,
+      "title": "Ghost in the Shell: Stand Alone Complex 2nd GIG"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0059,
+      "title": "Puella Magi Madoka Magica"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0058,
+      "title": "InuYasha: The Final Act"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0057,
+      "title": "Food Wars! The Fourth Plate"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0057,
+      "title": "Major S3"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0055,
+      "title": "Durarara!! X2 The Second Arc"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0054,
+      "title": "Major S5"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0052,
+      "title": "Made in Abyss"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.005,
+      "title": "My Teen Romantic Comedy SNAFU TOO!"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0049,
+      "title": "Gintama.: Silver Soul Arc - Second Half War"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0046,
+      "title": "Overlord III"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0044,
+      "title": "Nodame Cantabile Finale"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.0039,
+      "title": "ERASED"
+    },
+    {
+      "flagged": false,
+      "happened": "completed",
+      "probability": 0.003,
+      "title": "My Hero Academia Season 3"
+    }
+  ],
+  "importance": {
+    "computed_on": "validation set (Phase 8 model selection)",
+    "metric": "drop in ROC-AUC when the input is shuffled",
+    "model": "selection candidate: random forest (max_features 0.33, min_samples_leaf 100), fitted on train only",
+    "rows": [
+      {
+        "feature": "user_genre_drop_rate",
+        "importance": 0.07219
+      },
+      {
+        "feature": "show_drop_rate_train",
+        "importance": 0.031419
+      },
+      {
+        "feature": "user_drop_rate",
+        "importance": 0.029267
+      },
+      {
+        "feature": "drop_share",
+        "importance": 0.018589
+      },
+      {
+        "feature": "user_n_history_log",
+        "importance": 0.002373
+      },
+      {
+        "feature": "average_score",
+        "importance": 0.001979
+      },
+      {
+        "feature": "episodes",
+        "importance": 0.001535
+      },
+      {
+        "feature": "user_avg_episodes_completed",
+        "importance": 0.000399
+      },
+      {
+        "feature": "source_material",
+        "importance": 8e-05
+      },
+      {
+        "feature": "genres",
+        "importance": -0.000196
+      }
+    ]
+  },
+  "model_sha256": "c83afc81c05c",
+  "model_version": "model_b_v1",
+  "my_list": [
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.1076,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Welsh & Shedar",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.1017,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "Onegai AiPri",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.091,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "Pok\u00e9mon Horizons: The Series",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0906,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "Suikoden",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0886,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "BanG Dream! MyGO!!!!! // Ave Mujica",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0879,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "Magical Sisters LuluttoLilly Part 2",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0846,
+      "score_source": "current community",
+      "status": "Planning",
+      "title": "Full Clearing Another World under a Goddess with Zero Believers",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0843,
+      "score_source": "forecast",
+      "status": "Planning",
+      "title": "HORROR COLLECTOR",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0838,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Dandivine",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0824,
+      "score_source": "current community",
+      "status": "Planning",
+      "title": "DARK MACHINE THE ANIMATION",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0817,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.081,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "The Iceblade Sorcerer Shall Rule the World II",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.079,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Izure Saikyou no Renkinjutsushi? 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.079,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Majo to Ryouken",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0784,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Saijaku Tamer wa Gomi Hiroi no Tabi wo Hajimemashita. 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0783,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "A Returner's Magic Should be Special Season 2",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0783,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "VERTEX FORCE",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0779,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Sekiro: No Defeat",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0777,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "S-Rank Party Kara Kaikosareta [Jugushi]",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0775,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "S-Rank Boukensha de Aru Ore no Musumetachi wa Juudo no Father-con deshita",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0775,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Yuusha Party wo Oidasareta Kiyou Binbou 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0773,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Re:Monster 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0769,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Sabikui Bisco 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0768,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Hell Mode: Yarikomi-zuki no Gamer wa Haisettei no Isekai de Musou Suru 3rd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0768,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Hitoribocchi no Isekai Kouryaku 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0767,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Hone Dragon no Mana Musume",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0765,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Tate no Yuusha no Nariagari Season 5",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0761,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "BORUTO: NARUTO NEXT GENERATIONS Part 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.076,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Otherworldly Munchkin: Let's Speedrun the Dungeon with Only 1 HP!",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0758,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Shin Samurai-den YAIBA 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0757,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kaze wo Tsugumono",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0757,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Nia Liston: The Merciless Maiden",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0752,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Isekai Tensei Soudouki",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0752,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Otome Game no Heroine de Saikyou Survival",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0752,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Saikyou Mahoushi no Inton Keikaku",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0748,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Monster no Niku wo Kutteitara Oui ni Tsuita Ken",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0748,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Saijaku na Boku wa \"Kabenuke Bug\" de Nariagaru: Kabe wo Surinuketara Shokai Clear Houshuu wo Mugen Kaishuu Dekimashita!",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0742,
+      "score_source": "current community",
+      "status": "Planning",
+      "title": "Dragon Ball Super: Beerus",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0742,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Maiden Blood",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0742,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "The Wrong Way to Use Healing Magic Season 2",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0734,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "PSYREN",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0732,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "The Prince of Tennis II U-17 WORLD CUP: Final Member Selection Match",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0731,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Fuun Kara no Saikyou Otoko",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.073,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Mukuwarenakatta Murabito A, Kizoku ni Hirowarete Dekiai sareru Ue ni, Jitsu wa Motteita Densetsu-kyuu no Kami Skill mo Kakusei shita",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.073,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "The Exiled Heavy Knight Knows How to Game the System",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0726,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0726,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Majo to Youhei",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0724,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Destiny Unchain Online",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0723,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "MAGICAL GIRL RAISING PROJECT restart",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.072,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Tenkaichi: The Greatest Warrior Under the Rising Sun",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0718,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "EAT-MAN The Over Order",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.071,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "#I'm Looking For a Zombie",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0707,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "KERORO\u2606",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.07,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "HOTEL INHUMANS Season 2",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0691,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "Star Detective Precure!",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.069,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "TANK CHAIR",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0687,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "BEYBLADE X",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0675,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Mairimashita! Iruma-kun: if Episode of Mafia",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0666,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Tsue to Tsurugi no Wistoria Season 3",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0665,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Love Live! Hasunosora Jogakuin School Idol Club",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0665,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0662,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kagurabachi",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.066,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "GATE 2: Jieitai Kano Umi nite, Kaku Tatakaeri",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0659,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Omniscient Reader",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0658,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "TOUGEN ANKI: Nikko Kegon Falls Arc",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0658,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "The Guy She Was Interested In Wasn't a Guy At All",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0658,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0655,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Mato Seihei no Slave 3",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0654,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0654,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Himekishi-sama no Himo",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0654,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Ranma1/2 (2024) Season 3",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0654,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Undead Unluck 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0653,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Giant Ojosama",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0653,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "One Punch Man Season 3 Part 2",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0653,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "The Seven Knights of the Marronnier Kingdom",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0653,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Uncle's Obsession with Cute Things",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0652,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kaketa Tsuki no Mercedes",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0652,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "LONA",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0651,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kill Ao 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0651,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Sasaki and Peeps Season 2",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.065,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Studio Cabana",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.065,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Sudachi no Maoujou",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0649,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "ELECEED",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0649,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Gacha wo Mawashite Nakama wo Fuyasu: Saikyou no Bishoujo Gundan wo Tsukuriagero",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0649,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "MURCI\u00c9LAGO",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0649,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Snowball Earth 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0648,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Rurouni Kenshin: Meiji Kenkaku Romantan 3rd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0647,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kin to Tetsu",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0647,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Ma no Monotachi wa Kuwadateru",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0646,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Game Sekai Tensei <Dankatsu>: Gamer wa [Dungeon Shuukatsu no Susume] wo <Hajime kara> Play Suru",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0646,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Yomi no Tsugai 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0645,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "A-Rank Party wo Ridatsu Shita Ore wa, Moto Oshiegotachi to Meikyuu Shinbu wo Mezasu. 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0645,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Hokuto no Ken: FIST OF THE NORTH STAR Part 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0645,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Seirei Gensouki 3",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0645,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Vampire Juuji Kai",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0645,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Yura Yura Q",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0644,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Fate Rewinder",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0644,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kami-sama Gakkou no Ochikobore",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0644,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Odebu Akujo ni Tensei Shitara, Naze ka Last Boss Ouji-sama ni Shuuchaku Sareteimasu",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0644,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Teenage Mercenary",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0644,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Tensei Shitara Slime Datta Ken 4th Season Part 3",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0644,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Tensei Shitara Slime Datta Ken: Clayman REVENGE",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0643,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Dark Gathering 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0643,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Isshun de Chiryou Shiteita no ni Yakutatazu to Tsuihou Sareta Tensai Chiyushi, Yami Healer Toshite Tanoshiku Ikiru 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0643,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Toaru Kagaku no Railgun 4th Season",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0642,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "A Certain Dark Item",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0641,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0641,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Sentenced to Be a Hero Season 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0641,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Tefuda ga Oome no Victoria 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0641,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Youchien WARS",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.064,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fianc\u00e9",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.064,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "From Far Away",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.064,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Igye Geomwang Saengjongi",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.064,
+      "score_source": "current community",
+      "status": "Planning",
+      "title": "Mission: Yozakura Family Season 2 Part 2",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.064,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "The Vermilion Mask",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.064,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Watari Tori to Katatsumuri",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0639,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Akuyaku Reijou no Naka no Hito",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0639,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Dorei Kara no Kitai to Hyouka no Sei de Sakushu Dekinai no da ga",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0639,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Histori\u00e9",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0639,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Tokyo BABYLON 2021",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0638,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "BLADE & BASTARD",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0638,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Berserk of Gluttony Season 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0638,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Boukensha License wo Hakudatsu Sareta Ossan Dakedo, Manamusume ga Dekita no de Nonbiri Jinsei wo Ouka Suru",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0638,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "Detective Conan",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0638,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Juuheisou-gata Joshikousei",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0638,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Ramen Aka Neko: Sono ni",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0637,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "99-kai Danzai sareta Loop Reijou desu ga Konse wa \"Chouzetsu Aisare Mode\" desu tte!? Shin no Chikara ni Mezamete Hajimaru 100-kaime no Jinsei",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0637,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "IDOLiSH7 4th Season",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0637,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "ONE PIECE",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0636,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "ARCANADEA",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0636,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Akazukin, Tabi no Tochuu de Shitai to Deau.",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0636,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Akuyaku no Ending wa Shi nomi",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0636,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Go with the Clouds, North-by-Northwest",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0636,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Junket Bank",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0636,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "MARRIAGETOXIN 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0636,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "The Fable 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0635,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Isshiki-san wa Koi wo Shiritai.",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0635,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "The Eternal Fool's Words of Wisdom: A Pawsitively Fantastic Adventure",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0635,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Zombie no Afureta Sekai de Ore dake ga Osowarenai",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0634,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "Magic Knight Rayearth (2026)",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0634,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Super Psychic Policeman Chojo",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0634,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "The World's Strongest Witch",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0633,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Higurashi no Naku Koro ni (Shin Anime)",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0633,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Hikaru ga Shinda Natsu 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0633,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Itou Junji: Crimson",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0633,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kinnikuman: Kanpeki Choujin Shiso-hen Season 3",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0633,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kusuriya no Hitorigoto 3rd Season Part 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0633,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "LIAR GAME 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0632,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "8-gatsu 31-nichi no Long Summer",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0632,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kanan-sama wa Akumade Choroi 2 EASY",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0632,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Nisemono no Renkinjutsushi",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0632,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Odoru Sennen Kazoku",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0631,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Rebuild World",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.063,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Bride of the Barrier Master",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.063,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Mamono Tsukai no Musume",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.063,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Omae, Tanuki ni Naranee ka?",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.063,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "The Detective Is Already Dead Season 2",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0629,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Doukyo Shiteiru Kensei no Onna Shishou ga Kawaisugite Mainichi Shiawase desu",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0629,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Futsutsuka na Akujo de wa Gozaimasu ga: Suuguu Chouso Torikae Den Part 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0628,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 5th Season 2-nensei-hen Ni Gakki - Zenhan",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0626,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Akane-banashi Season 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0626,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Ookami to Koushinryou: MERCHANT MEETS THE WISE WOLF 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0625,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Firefly Wedding",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0625,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Matsurika Kanriden",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0625,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Risou no Himo Seikatsu",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0623,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "GIRL CRUSH",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0622,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Namida Ame to Serenade",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.062,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Fate/kaleid liner Prisma\u2606Illya: FINALE",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0614,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "FX Fighter Kurumi-chan",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0612,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "E, Shanai System Subete One Ope Shiteiru Watashi wo Kaiko desu ka?",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0611,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Megane, Tokidoki, Yankee-kun",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.061,
+      "score_source": "forecast",
+      "status": "Planning",
+      "title": "Chitose Is in the Ramune Bottle 2nd Cour",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0609,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Biblia Koshodou no Jiken Techou",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0609,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "The Cold Sato-san is Only Sweet to Me",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0609,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Watashi wo Center ni Suru to Chikaimasuka?",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0608,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Gekkakoku Kiiden",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0608,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Mahou Shoujo ni Akogarete 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0607,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Dengeki Daisy",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0607,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Phantom Busters",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0607,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Ruri Dragon",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0605,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Hirayasumi",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0601,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Soshiki no Shukuteki to Kekkon Shitara Mecha Amai",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.06,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Zeikin de Katta Hon",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0596,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Amayo no Tsuki",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0596,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Make Heroine ga Oosugiru! 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0593,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0592,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Koiseyo Mayakashi Tenshi-domo",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0592,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Seibetsu \"Mona Lisa\" no Kimi e.",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0592,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Shin Oishinbo",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0591,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Mayonaka Heart Tune 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0588,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Boku no Suki na Hito ga Suki na Hito",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0588,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Everyone\u2019s Darling Has a Secret",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0588,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kizuguchi to Houtai",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0588,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Koisuru (Otome) no Tsukurikata",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0588,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Noa-senpai wa Tomodachi.",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0586,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Pen to Wappa to Jijitsukon",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0585,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Yuru Camp\u25b3 SEASON 4",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0584,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Funsou deshitara Hatta made",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0584,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kakunaru Ue wa",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0583,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "Please Excuse My Younger Brothers",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0582,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Dokagui Daisuki! Mochizuki-san",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0582,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Gokigenyou, Ikkyoku Ikaga?",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0582,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Minami-ke: Korekara",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0582,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Shin Kochira Katsushikaku Kameari Kouenmae Hashutsujo",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0581,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kore Kaite Shine 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0569,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Even the Student Council Has Its Holes!",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0569,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "TETSURYO! Meet With Tetsudou Musume",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0564,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Lv2 Kara Cheat datta Moto Yuusha Kouho no Mattari Isekai Life 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0553,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Jirai nan desu ka? Chihara-san",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0552,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Houkago Kitaku Biyori",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0552,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "[Oshi no Ko] Final Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0551,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka VI",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0551,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "SK\u221e 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0548,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "The Dangers in My Heart Season 3",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0547,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "2.5-jigen no Ririsa 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0541,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Boukyaku Battery (TV) 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.054,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Senren\uff0aBanka",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0537,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Grand Blue Season 4",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0533,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Ore to Yuu-nii!",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0527,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Blue Box Season 2",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0521,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "Aoashi Season 2",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0511,
+      "score_source": "current community",
+      "status": "Planning",
+      "title": "CARDFIGHT!! VANGUARD Divinez: Parallactic Fate",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0506,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Bless",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0504,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Nabe ni Dangan wo Ukenagara",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0494,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "The Ramparts of Ice Season 2",
+      "unaired": false
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0493,
+      "score_source": "current community",
+      "status": "Planning",
+      "title": "Ace of the Diamond act II -Second Season-",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0486,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "MF Ghost Final Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0482,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Witch Hat Atelier Season 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0479,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Bocchi the Rock! 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0472,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0472,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Kono Subarashii Sekai ni Shukufuku wo! 4",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0463,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Sousou no Frieren 3rd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0455,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Witch Watch 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0454,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "Black Clover Season 2",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0433,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Shangri-La Frontier Season 3",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0428,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Tsuki ga Michibiku Isekai Douchuu 3rd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0424,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Tokidoki Bosotto Rossiya-go de Dereru Tonari no Alya-san Season 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.042,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Gachiakuta Season 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0417,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "MASHLE: MAGIC AND MUSCLES The Tri-Magicathlon Divine Visionary Final Exam Arc",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0409,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru 2nd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0403,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Isekai Maou to Shoukan Shoujo no Dorei Majutsu ULT",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0403,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu Part 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0398,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "BLUE LOCK NEO EGOIST LEAGUE",
+      "unaired": true
+    },
+    {
+      "airing": true,
+      "flagged": false,
+      "probability": 0.0384,
+      "score_source": "forecast",
+      "status": "Current",
+      "title": "The Apothecary Diaries Season 3",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0372,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "NARUTO\u00d7NINKU",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0366,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Dandadan 3rd Season",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.036,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Skip and Loafer Season 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0355,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Jujutsu Kaisen: Shimetsu Kaiyuu - Kouhen",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0342,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "SAKAMOTO DAYS Season 2",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0308,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "AKIRA (Shin Anime)",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0243,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Go-toubun no Hanayome: Shunkashuutou",
+      "unaired": true
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0221,
+      "score_source": "current community",
+      "status": "Current",
+      "title": "BLEACH: Thousand-Year Blood War - The Calamity",
+      "unaired": false
+    },
+    {
+      "airing": false,
+      "flagged": false,
+      "probability": 0.0202,
+      "score_source": "none",
+      "status": "Planning",
+      "title": "Tsuihou Sareta Shounin wa Kin no Chikara de Sekai wo Sukuu",
+      "unaired": true
+    }
+  ],
+  "threshold": 0.200832
+}

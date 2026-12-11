@@ -1,0 +1,174 @@
+{
+  "_meta": {
+    "exported_at": "2026-12-11 17:13 UTC",
+    "source": "reports/model_a_v1.json, reports/model_a_data_funnel.md (committed)"
+  },
+  "criterion": {
+    "b1_mae": 1.6884,
+    "reduction_pct": 10.0127,
+    "required_pct": 10,
+    "result": "PASS",
+    "ridge_mae": 1.5194
+  },
+  "data_window": {
+    "evaluated": "Winter 2025 to Summer 2026",
+    "fit": "Fall 2018 to Fall 2024"
+  },
+  "final_model": "Ridge regression (alpha 100) on the change from the episode-3 score to the finale score",
+  "funnel": [
+    {
+      "shows": 1665,
+      "step": "Listed by AniList (TV/ONA, Japan, non-adult, popularity >= 2,000)"
+    },
+    {
+      "shows": 1431,
+      "step": "Eligible (length, episode count, finished)"
+    },
+    {
+      "shows": 1210,
+      "step": "Trainable (score history around episode 3 and a finale label)"
+    },
+    {
+      "shows": 873,
+      "step": "Used to fit the final model (train + validation)"
+    },
+    {
+      "shows": 337,
+      "step": "Held out as the test set"
+    }
+  ],
+  "lock_commit": "c3067c0",
+  "metric": "MAE (mean absolute error): the average miss in score points on AniList's 0-100 scale; lower is better",
+  "model": "Model A: season finale score after episode 3",
+  "paired": {
+    "ridge_minus_b1": {
+      "better": true,
+      "ci95": [
+        -0.2733,
+        -0.0594
+      ],
+      "mean": -0.1691
+    },
+    "ridge_minus_b3": {
+      "better": true,
+      "ci95": [
+        -0.2749,
+        -0.0715
+      ],
+      "mean": -0.1794
+    }
+  },
+  "primary": {
+    "B1": {
+      "mae": 1.6884,
+      "mae_ci95": [
+        1.5282,
+        1.8516
+      ],
+      "rmse": 2.269,
+      "within_3": 89.3175
+    },
+    "B2": {
+      "mae": 7.1091,
+      "mae_ci95": [
+        6.5896,
+        7.6235
+      ],
+      "rmse": 8.5877,
+      "within_3": 24.9258
+    },
+    "B3": {
+      "mae": 1.6988,
+      "mae_ci95": [
+        1.5393,
+        1.8542
+      ],
+      "rmse": 2.2535,
+      "within_3": 84.273
+    },
+    "ridge": {
+      "mae": 1.5194,
+      "mae_ci95": [
+        1.3837,
+        1.6589
+      ],
+      "rmse": 2.0084,
+      "within_3": 88.4273
+    }
+  },
+  "rows": {
+    "evaluated": 337,
+    "fit": 873
+  },
+  "run_count": 1,
+  "sensitivity": {
+    "by_format": {
+      "ONA": {
+        "b1_mae": 1.8205,
+        "n": 39,
+        "ridge_mae": 1.7058
+      },
+      "TV": {
+        "b1_mae": 1.6711,
+        "n": 298,
+        "ridge_mae": 1.495
+      }
+    },
+    "by_sequel": {
+      "non_sequel": {
+        "b1_mae": 1.652,
+        "n": 250,
+        "ridge_mae": 1.5175
+      },
+      "sequel": {
+        "b1_mae": 1.7931,
+        "n": 87,
+        "ridge_mae": 1.5249
+      }
+    },
+    "per_season": [
+      {
+        "b1_mae": 1.7209,
+        "n": 43,
+        "ridge_mae": 1.6874,
+        "season": "Winter 2025"
+      },
+      {
+        "b1_mae": 1.9535,
+        "n": 43,
+        "ridge_mae": 1.7974,
+        "season": "Spring 2025"
+      },
+      {
+        "b1_mae": 1.3077,
+        "n": 52,
+        "ridge_mae": 1.1459,
+        "season": "Summer 2025"
+      },
+      {
+        "b1_mae": 1.8125,
+        "n": 48,
+        "ridge_mae": 1.5942,
+        "season": "Fall 2025"
+      },
+      {
+        "b1_mae": 1.5,
+        "n": 48,
+        "ridge_mae": 1.4761,
+        "season": "Winter 2026"
+      },
+      {
+        "b1_mae": 1.7451,
+        "n": 51,
+        "ridge_mae": 1.6108,
+        "season": "Spring 2026"
+      },
+      {
+        "b1_mae": 1.8269,
+        "n": 52,
+        "ridge_mae": 1.4052,
+        "season": "Summer 2026"
+      }
+    ]
+  }
+}
