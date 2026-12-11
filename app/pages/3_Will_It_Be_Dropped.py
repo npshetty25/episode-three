@@ -15,7 +15,7 @@ st.set_page_config(page_title="Will It Be Dropped? | Episode Three", layout="wid
 
 DEMO_MISSING = ("The predictions for this page are missing. Create them from the episode-three folder with:\n\n"
                 "`python -m scripts.export_dropped_demo`")
-HOLDOUT, MY_LIST = "Nirav: hold-out", "Nirav: my list"
+HOLDOUT, MY_LIST = "Author: finished shows (hold-out)", "Author: planning & watching list"
 INPUT_NAMES = {
     "user_genre_drop_rate": "Viewer's drop rate in the show's genres",
     "show_drop_rate_train": "Show's drop rate among training viewers",
@@ -97,7 +97,7 @@ elif profile == HOLDOUT:
     st.caption("This is a demonstration on one viewer, not a test: no score is computed from these rows.")
 
 else:
-    st.subheader("The author's list: planned and watching")
+    st.subheader("The author's planning & watching list")
     author_banners()
     st.warning("**Shows that have not aired yet.** The model knows little about them. On test shows with the show "
                "information blanked out like this, Model B ranked shows only as well as the viewer's own drop rate "
@@ -106,6 +106,12 @@ else:
                "viewers who dropped them is an early reading and will change.")
     st.write(f"{author['list_rows']} TV shows the author is planning or watching: {author['unaired']} not aired yet "
              f"and {author['airing']} still airing. The drop chance uses the author's full history.")
+    nirav = model_b["nirav"]
+    drop_rate = round(100 * nirav["history_dropped"] / nirav["history_entries"])     # 126 of 4,181 in the snapshot
+    flag_line = round(100 * rf["threshold"])
+    reach = "no show here reaches" if not any(r["flagged"] for r in demo["my_list"]) else "few shows here reach"
+    st.write(f"The author drops about {drop_rate}% of the shows they finish or drop, so {reach} the {flag_line}% flag "
+             "line; the order of the list still shows which shows are likeliest to be dropped.")
     statuses = sorted({r["status"] for r in demo["my_list"]})
     shown = st.radio("Status", ["All"] + statuses, horizontal=True)
     rows = [r for r in by_chance(demo["my_list"]) if shown == "All" or r["status"] == shown]

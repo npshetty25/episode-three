@@ -200,7 +200,7 @@ def pick(at, profile):
 def test_dropped_page_offers_six_profiles_and_the_flag_line_from_the_report(snapshot):
     at = run(DROPPED_PAGE)
     assert at.selectbox[0].options == ["Test user A", "Test user B", "Test user C", "Test user D",
-                                       "Nirav: hold-out", "Nirav: my list"]
+                                       "Author: finished shows (hold-out)", "Author: planning & watching list"]
     assert [i.value for i in at.info] == ["**The flag line:** shows at or above 20% are flagged; about 1 in 3 flagged "
                                           "shows was really dropped on test."]
 
@@ -224,7 +224,7 @@ def test_each_test_user_shows_rows_by_chance_and_the_selection_rule(snapshot, pr
 
 
 def test_holdout_shows_the_author_banners_and_no_score(snapshot):
-    at = pick(run(DROPPED_PAGE), "Nirav: hold-out")
+    at = pick(run(DROPPED_PAGE), "Author: finished shows (hold-out)")
     assert list(at.dataframe[0].value["Title"]) == ["Dropped one", "Kept"]
     banners = [w.value for w in at.warning]
     assert len(banners) == 2 and "4,181" in banners[0] and "2,750" in banners[0] and "capped" in banners[0]
@@ -233,7 +233,7 @@ def test_holdout_shows_the_author_banners_and_no_score(snapshot):
 
 
 def test_my_list_shows_the_score_source_of_every_row_and_four_banners(snapshot):
-    at = pick(run(DROPPED_PAGE), "Nirav: my list")
+    at = pick(run(DROPPED_PAGE), "Author: planning & watching list")
     table = at.dataframe[0].value
     assert list(table.columns) == ["Title", "Status", "Drop chance", "Flagged", "Airing", "Score used"]
     assert list(table["Title"]) == ["Forecast show", "Unaired show", "Community show"]
@@ -257,3 +257,31 @@ def test_missing_demo_file_says_which_script_makes_it(snapshot):
     (snapshot / "dropped_demo.json").unlink()
     at = run(DROPPED_PAGE)
     assert not at.exception and "python -m scripts.export_dropped_demo" in at.error[0].value
+
+
+AUTHOR_LINE = ("The author drops about 3% of the shows they finish or drop, so {} the 20% flag line; the order of the "
+               "list still shows which shows are likeliest to be dropped.")
+
+
+def test_my_list_explains_why_nothing_is_flagged_from_the_data(snapshot):
+    demo_path = snapshot / "dropped_demo.json"
+    demo = json.loads(demo_path.read_text(encoding="utf-8"))
+    demo["my_list"] = [{**r, "flagged": False} for r in demo["my_list"]]
+    demo_path.write_text(json.dumps(demo), encoding="utf-8")
+    at = pick(run(DROPPED_PAGE), "Author: planning & watching list")
+    assert AUTHOR_LINE.format("no show here reaches") in visible_text(at)
+
+    report = json.loads((snapshot / "model_b_report.json").read_text(encoding="utf-8"))
+    report["nirav"].update(history_dropped=400, history_entries=4000)         # 10%: read from the report, not typed
+    (snapshot / "model_b_report.json").write_text(json.dumps(report), encoding="utf-8")
+    assert "The author drops about 10% of the shows" in visible_text(pick(run(DROPPED_PAGE), "Author: planning & watching list"))
+
+
+def test_my_list_line_does_not_claim_nothing_is_flagged_when_a_row_is(snapshot):
+    at = pick(run(DROPPED_PAGE), "Author: planning & watching list")       # the fixture has one flagged row
+    assert AUTHOR_LINE.format("few shows here reach") in visible_text(at)
+
+
+def test_forecast_caption_uses_the_instructor_wording(snapshot):
+    assert any("A few finished shows prove nothing either way, so they are not summarised; the model's quality is the "
+               "test result above." in c.value for c in run(FORECAST_PAGE).caption)

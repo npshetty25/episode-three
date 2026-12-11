@@ -69,8 +69,8 @@ else:
     st.dataframe(table, hide_index=True, width="stretch",
                  column_config={"Predicted finale": st.column_config.NumberColumn(format="%.1f")})
 st.caption("Sorted by predicted finale score. For a finished show, its actual finale score (the score on the day the "
-           "last episode aired) is shown next to the prediction, one show at a time. A few fresh results say little "
-           "about the model, so they are not summarised: the model's quality is the test result above.")
+           "last episode aired) is shown next to the prediction, one show at a time. A few finished shows prove "
+           "nothing either way, so they are not summarised; the model's quality is the test result above.")
 
 st.subheader("Shows without a forecast")
 MEANINGS = {
