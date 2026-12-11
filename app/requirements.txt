@@ -1,0 +1,7 @@
+# Dependencies of the dashboard only (TASK 024 ruling d), pinned to the project venv's versions.
+# Streamlit Community Cloud uses this file because it sits next to the entrypoint (app/Home.py), so the cloud build
+# installs the app's needs, not the data pipeline's or the models' (those are in the root requirements.txt).
+# Choose Python 3.13 in the deploy dialog's Advanced settings (the project runs on 3.13.5; Cloud's default is 3.12).
+streamlit==1.68.0
+pandas==3.0.6
+pyarrow==25.0.1
