@@ -86,8 +86,8 @@ Two practical blockers come on top: there is no TMDB token in `.env`, and Nirav'
 
 | Attempt | Result |
 |---|---|
-| Fetch `www.themoviedb.org/api-terms-of-use` and `/terms-of-use` | Nirav's network resolves `www.themoviedb.org` **and `api.themoviedb.org`** to **49.44.79.236**, a block address on his ISP (Jio). The connection is refused. |
-| Real addresses via Google DNS-over-HTTPS (`www` → 18.161.229.x CloudFront, `api` → 108.157.4.51) | `api`: a real TMDB answer (`{"status_code":7,"status_message":"Invalid API key…"}` without a token), so **the block is DNS-only**. `www`: **HTTP 403 "Just a moment..."**, a CloudFront bot challenge that only a real browser passes. |
+| Fetch `www.themoviedb.org/api-terms-of-use` and `/terms-of-use` | Nirav's network resolves `www.themoviedb.org` **and `api.themoviedb.org`** to **<ISP block address, redacted>**, a block address on his ISP (Jio). The connection is refused. |
+| Real addresses via Google DNS-over-HTTPS (`www` → <CloudFront address, redacted>, `api` → <CloudFront address, redacted>) | `api`: a real TMDB answer (`{"status_code":7,"status_message":"Invalid API key…"}` without a token), so **the block is DNS-only**. `www`: **HTTP 403 "Just a moment..."**, a CloudFront bot challenge that only a real browser passes. |
 | Internet Archive copies | WebFetch may not read archive.org; direct download got HTTP 429 (rate-limited) |
 | Web search (runs outside Nirav's network) | Worked, but returns **search-engine extracts of the official pages, not verified verbatim text** |
 
