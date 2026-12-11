@@ -118,7 +118,7 @@ def check_eligibility(media, allowed_statuses=TRAINING_STATUSES):
 
 
 def to_candidate_doc(media, listed_at=None, allowed_statuses=TRAINING_STATUSES):
-    """One AniList media -> one model_a_candidates document (forecast mode: see season_forecast.to_forecast_doc).
+    """One AniList media -> one model_a_candidates document (forecast mode adds its own fields on top).
 
     current_average_score and current_popularity are for ANALYSIS ONLY, never features.
     """
