@@ -1,0 +1,121 @@
+"""Build the dashboard's snapshot files (app_data/) from the database and the committed reports. Pure functions.
+
+The app reads ONLY these files, never MongoDB: a database outage or an IP change cannot break a demo. Every file
+carries `_meta` = {source, exported_at}; apart from exported_at the content is deterministic.
+"""
+import json
+import re
+from pathlib import Path
+
+SNAPSHOT_FILES = ("home.json", "model_a_report.json", "model_b_report.json")
+STATUS_ORDER = ("CURRENT", "PLANNING", "COMPLETED", "DROPPED", "PAUSED", "REPEATING")
+
+
+def with_meta(payload, source, exported_at):
+    return {**payload, "_meta": {"source": source, "exported_at": exported_at}}
+
+
+def _int(text):
+    return int(text.replace(",", ""))
+
+
+# --- Markdown helpers (the committed reports are the official record) ---------------------------------------------
+
+def parse_md_table(markdown, first_header):
+    """The rows of the first Markdown table whose header row starts with `| first_header |`, as lists of cell strings."""
+    lines = markdown.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith(f"| {first_header} |"):
+            rows = []
+            for row in lines[i + 2:]:                      # skip the header and the |---| line
+                if not row.startswith("|"):
+                    break
+                rows.append([cell.strip() for cell in row.strip().strip("|").split("|")])
+            return rows
+    raise ValueError(f"no table starting with '| {first_header} |'")
+
+
+def bold_number(markdown, label_pattern):
+    """The bold number after a label, e.g. 'Eligible: 1,431' in '**Eligible: 1,431**'."""
+    match = re.search(label_pattern + r"[^*\n]*\*\*([\d,]+)\*\*|\*\*" + label_pattern + r":\s*([\d,]+)\*\*", markdown)
+    if not match:
+        raise ValueError(f"no bold number for {label_pattern!r}")
+    return _int(match.group(1) or match.group(2))
+
+
+# --- home.json ---------------------------------------------------------------------------------------------------
+
+def home_view(entries, last_sync):
+    """Status counts of Nirav's synced AniList list and the last sync time."""
+    counts = {}
+    for e in entries:
+        status = e.get("anilist_status") or "UNKNOWN"
+        counts[status] = counts.get(status, 0) + 1
+    ordered = {s: counts[s] for s in STATUS_ORDER if s in counts} | {s: n for s, n in sorted(counts.items()) if s not in STATUS_ORDER}
+    usernames = sorted({e.get("username") for e in entries if e.get("username")})
+    return {"username": usernames[0] if usernames else None, "status_counts": ordered, "total": sum(counts.values()),
+            "last_synced_at": last_sync}
+
+
+# --- model_a_report.json ---------------------------------------------------------------------------------------------
+
+def model_a_view(report, funnel_md, lock_commit):
+    """Only what the Model Report page shows, copied from reports/model_a_v1.json and model_a_data_funnel.md."""
+    s = report["sensitivity"]
+    return {
+        "model": "Model A: season finale score after episode 3",
+        "final_model": f"Ridge regression (alpha {report['alpha']}) on the change from the episode-3 score to the finale score",
+        "metric": "MAE (mean absolute error): the average miss in score points on AniList's 0-100 scale; lower is better",
+        "primary": report["primary"], "paired": report["paired"], "criterion": report["criterion"],
+        "rows": report["rows"], "data_window": report["data_window"], "run_count": report["run_count"],
+        "lock_commit": lock_commit,
+        "funnel": [{"step": "Listed by AniList (TV/ONA, Japan, non-adult, popularity >= 2,000)", "shows": bold_number(funnel_md, "Listed by AniList")},
+                   {"step": "Eligible (length, episode count, finished)", "shows": bold_number(funnel_md, "Eligible")},
+                   {"step": "Trainable (score history around episode 3 and a finale label)", "shows": bold_number(funnel_md, "Trainable")},
+                   {"step": "Used to fit the final model (train + validation)", "shows": report["rows"]["fit"]},
+                   {"step": "Held out as the test set", "shows": report["rows"]["evaluated"]}],
+        "sensitivity": {"per_season": s["per_season"], "by_format": s["by_format"], "by_sequel": s["by_sequel"]},
+    }
+
+
+# --- model_b_report.json ---------------------------------------------------------------------------------------------
+
+def model_b_view(report, funnel_md, nirav, train_max_n_history, lock_commit):
+    """Only what the Model Report page shows, from reports/model_b_v1.json, model_b_data_funnel.md and Nirav's counts."""
+    s = report["sensitivity"]
+    steps = parse_md_table(funnel_md, "Step")
+    splits = parse_md_table(funnel_md, "Split")
+    return {
+        "model": "Model B: will a viewer finish or drop a show",
+        "final_model": (f"Random forest ({report['config']['params']['n_estimators']} trees, min_samples_leaf "
+                        f"{report['config']['params']['model__min_samples_leaf']}), refitted on {report['fit']['rows']:,} rows "
+                        f"from {report['fit']['users']:,} users"),
+        "metric": ("ROC-AUC: the chance that a show the viewer dropped gets a higher drop probability than a show they "
+                   "finished; 0.5 is a coin flip, 1.0 is perfect"),
+        "primary": report["primary"], "paired": report["paired"], "criterion": report["criterion"],
+        "rows": report["rows"], "users": report["users"], "test_drop_rate": report["test_drop_rate"],
+        "run_count": report["run_count"], "lock_commit": lock_commit, "corrections": report.get("corrections", []),
+        "funnel": [{"step": r[0], "rows_removed": r[1] or "", "rows_left": r[2]} for r in steps],
+        "splits": [{"split": r[0], "users": r[1], "target_rows": r[3]} for r in splits],
+        "calibration": s["calibration_rf"], "by_user_volume": s["by_user_volume"],
+        "n_history_quartile_edges": s["n_history_quartile_edges"], "robustness": s["robustness"],
+        "nirav": {**nirav, "train_max_n_history": train_max_n_history, "test_max_n_history": s["n_history_quartile_edges"][-1],
+                  "unaired_rf_blanked_roc_auc": s["robustness"]["rf"]["blanked"]["roc_auc"],
+                  "b2_roc_auc": s["robustness"]["B2"]["normal"]["roc_auc"],
+                  "rf_blanked_minus_b2": s["robustness"]["rf_blanked_minus_B2"]["roc_auc"]},
+    }
+
+
+# --- writing ---------------------------------------------------------------------------------------------------------
+
+def write_snapshot(directory, files, exported_at):
+    """files: {name: (payload, source)}. Writes each file with _meta and a manifest.json. Returns the manifest."""
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    manifest = {"exported_at": exported_at, "files": []}
+    for name, (payload, source) in files.items():
+        path = directory / name
+        path.write_text(json.dumps(with_meta(payload, source, exported_at), indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+        manifest["files"].append({"name": name, "source": source, "bytes": path.stat().st_size})
+    (directory / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    return manifest
