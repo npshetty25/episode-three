@@ -6,12 +6,13 @@ Run from the episode-three folder (after import_kaggle_users):
 Reads mal_user_lists, model_b_anime, my_entries and titles from MongoDB (nothing is written to the database).
 - Per-user history counts and the training-only show counts come from MongoDB aggregation pipelines; the same counts
   are recomputed in pandas and the build stops if they differ.
-- Writes data/processed/model_b_features_v1.parquet (one row per target entry: train / validation / test) and
+- Writes data/processed/model_b_features_v1.parquet (+ .meta.json: prior, clip, fingerprint) (one row per target entry: train / validation / test) and
   data/processed/nirav_features_v1.parquet (one row per PLANNING / CURRENT AniList-TV show of Nirav's). Both git-ignored.
 - Rewrites reports/model_b_features_v1.md (deterministic). For the test split only row counts and null rates are
   shown: no statistic of test labels (Phase 8 locks the test split).
 Safe to re-run: same input, same files, same fingerprint.
 """
+import json
 import math
 import sys
 from pathlib import Path
@@ -28,6 +29,7 @@ from episode_three.features import model_b as mb
 PROCESSED = PROJECT_ROOT / "data" / "processed"
 FEATURES_PATH = PROCESSED / "model_b_features_v1.parquet"
 NIRAV_PATH = PROCESSED / "nirav_features_v1.parquet"
+META_PATH = PROCESSED / "model_b_features_v1.meta.json"     # the settings the evaluation needs
 REPORT = PROJECT_ROOT / "reports" / "model_b_features_v1.md"
 SPLITS = ("train", "validation", "test")
 
@@ -154,6 +156,8 @@ def main():
     nirav.to_parquet(NIRAV_PATH, index=False)
     fingerprint = mb.data_fingerprint(pd.read_parquet(FEATURES_PATH))
     nirav_fingerprint = mb.data_fingerprint(pd.read_parquet(NIRAV_PATH))
+    meta = {"show_rate_prior": global_rate, "k": mb.K, "clip": clip, "train_max_n_history": train_max_n, "data_fingerprint": fingerprint}
+    META_PATH.write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     n_users = {s: int(entries.loc[entries["split"] == s, "user_key"].nunique()) for s in SPLITS}
     null_by_split = {s: mb.null_rates(rows[rows["split"] == s]) for s in SPLITS}
