@@ -1,8 +1,19 @@
-# Episode Three: Project Spec v1.16 (2026-12-11)
+# Episode Three: Project Spec v1.17 (2026-12-11)
 
 > Written by the instructor; saved here verbatim by TASK 002. Changes to the plan go into a new spec version with a changelog entry, not silent edits.
 
 ## Changelog
+
+**v1.17 (2026-12-11)**, TASK 018 (Model B evaluation harness + baselines on validation; 0 AniList requests; test split not loaded):
+1. **Ruling a: loader.** `models/data_b.load_model_b(splits=("train", "validation"))` reads the Parquet with a filter on `split`; asking for "test" without `allow_test=True` raises `TestSplitLocked` before the file is opened. Users are asserted disjoint across splits. The feature build also writes `model_b_features_v1.meta.json` (prior, k, clip, fingerprint; the Parquet is unchanged) so the evaluation needs no database (§7).
+2. **Ruling b: metrics.** ROC-AUC (primary), PR-AUC (average precision), Brier score, and precision / recall / F1 at the threshold that maximises F1 on validation; the threshold is recorded and reused unchanged (on train here, on test in Phase 8). ROC-AUC and PR-AUC are computed from rows sorted once (equal to sklearn, ties and weights included; tested), so 1,000 resamples of 112k rows take about 3 s (§7).
+3. **Ruling c: cluster bootstrap.** CIs resample users with replacement (all of a user's rows together), 1,000 resamples, seed 42; a user drawn k times weighs k on each row (tested equal to copying rows). Paired differences use the same resamples. On validation B3's ROC-AUC CI is **1.35x** as wide as a row bootstrap's (§7).
+4. **Validation results (24,501 rows, 748 users, 6.44% dropped).** ROC-AUC [95% CI] / PR-AUC [95% CI] / Brier / F1 at the validation threshold: **B1 0.732 [0.714, 0.748] / 0.186 [0.157, 0.218] / 0.0569 / 0.255; B2 0.789 [0.769, 0.805] / 0.210 [0.179, 0.242] / 0.0554 / 0.274; B3 0.837 [0.824, 0.849] / 0.325 [0.286, 0.366] / 0.0514 / 0.358.** Paired: B3 - B1 ROC-AUC +0.105 [+0.089, +0.123], PR-AUC +0.139 [+0.111, +0.167]; B3 - B2 ROC-AUC +0.048 [+0.037, +0.061], PR-AUC +0.115 [+0.092, +0.142]. A constant guess has Brier 0.060. **B3 is the best baseline on validation**, so the Phase 8 bar (ROC-AUC at least 0.03 above the best baseline) is set by B3's ROC-AUC **on test**, measured once in Phase 8 (§7).
+5. **B3 coefficients** (log-odds): intercept -4.4274, show_drop_rate_train +9.6688, user_drop_rate +8.1669 (§7).
+6. **Ruling d: breakdowns (descriptive only).** n_history quartile edges 16 / 49 / 88 / 174 / 1,499; B3 ROC-AUC by quartile 0.816 / 0.832 / 0.847 / 0.837; top 1% of users (8 users, 1,596 rows): B2 falls to 0.658 while B1 is 0.788. The top 10% of users (75) contribute 33.0% of validation rows. Rows whose show has no training history: **2** (no metrics) (§7).
+7. **Ruling e: robustness ("Nirav-like" rows).** Validation with show_drop_rate_train set to the prior and average_score / episodes / drop_share missing: B1 0.732 -> **0.500** ROC-AUC (PR-AUC 0.186 -> 0.064, the base rate); B2 unchanged 0.789 / 0.210; **B3 0.837 -> 0.789, exactly B2** (it can only rank by the user rate). On Nirav's unaired shows the show side of the baselines carries nothing (§7).
+8. **Ruling f: determinism.** `reports/model_b_baselines_v1.json` has no timestamps; it records code_commit, the train + validation data fingerprint (a22d29cb77f0...) and library versions. Two runs give identical bytes (§13).
+9. **Nirav's rows are not evaluation data.** They have no labels (PLANNING / CURRENT). Phase 9 decides how they are shown: the planning list with an "outside the training range / no show history" banner and/or a hold-out of his finished history (§7, §8).
 
 **v1.16 (2026-12-11)**, TASK 017 (Model B features to Parquet, plus Nirav's rows; 0 AniList requests):
 1. **Ruling a: `show_drop_rate_train`** (also baseline B1 in Phase 8) = `(drops + 10 x global) / (n + 10)` from **training users' history entries only**; global = the drop rate over those entries = **0.0810**. Target entries and validation/test users are never counted. A show with no training history gets the global rate. 3,438 shows have training history (§7).
