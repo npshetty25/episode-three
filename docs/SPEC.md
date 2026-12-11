@@ -1,8 +1,20 @@
-# Episode Three: Project Spec v1.14 (2026-10-19)
+# Episode Three: Project Spec v1.15 (2026-12-11)
 
 > Written by the instructor; saved here verbatim by TASK 002. Changes to the plan go into a new spec version with a changelog entry, not silent edits.
 
 ## Changelog
+
+**v1.15 (2026-12-11)**, TASK 016 (Kaggle sample imported as Model B training data; 0 AniList requests):
+1. **Ruling a: the TV filter.** A sample row is kept only if its MAL id maps to **exactly one** `model_b_anime` document with format TV and is_adult false. Exclusion reasons, counted at the first one a row fails: bad_status_code (0/5/33/55), duplicate_pair, unmapped, ambiguous_mapping, format_unknown, format_not_tv (sub-reason = the AniList format), adult. No country filter. Result on 850,801 rows: bad status 0, duplicates 0, unmapped 401, ambiguous 1 (MAL 32136), format unknown 0, **not TV 35,105 (TV_SHORT 31,698, ONA 3,302, SPECIAL 98, OVA 7)**, **adult 1,318** -> 813,976 rows (§7).
+2. **Ruling b: users with at least 20 remaining entries.** 13 users (237 rows) fall below: **4,987 users, 813,739 entries**, drop rate 7.71%. The sample was drawn under MAL's TV definition and is **not redrawn**; this is disclosed in `reports/model_b_data_funnel.md` (§7).
+3. **Ruling c: user split 70/15/15** (replaces GroupShuffleSplit): sort the unique user ids, permute with `numpy.random.default_rng(42)`, slice. **3,491 / 748 / 748** users; no user is in two splits (§7).
+4. **Ruling d: history/target per user.** `n_target = max(1, floor(0.2 x n))`, chosen with a per-user generator `default_rng([42, user_id])`, so one user's roles never depend on other users. Every user has at least 1 history and 1 target entry (n >= 20 gives 4+ targets) (§7).
+5. **Ruling e: data minimisation.** A stored entry holds only `anime_id` ("anilist:<id>"), `mal_id`, `status` ("completed" | "dropped") and `role` ("history" | "target"). Episodes watched and ratings are never stored (§5).
+6. **Ruling f: `mal_user_lists` documents.** `_id` "mal_user:<id>", `split`, `n_entries`, `n_history`, `n_target`, `entries`. Written in batches of 500 (upserts), then documents whose `_id` is not in the current user set are deleted. Index on `split`. A re-run gives identical content and an identical report (verified) (§5).
+7. **Ruling g: size.** The database size is measured as dataSize + indexSize (the shared Atlas tier returns no totalSize), checked **after every batch**; the import stops before the next batch if it passes 350 MB. Measured: total 32 MB -> **95 MB** (the 32 MB includes 500 documents from a first run that stopped on the missing totalSize field). `mal_user_lists`: 72.6 MB BSON = **89 B per entry** (estimate ~95 B), 8.4 MB compressed on disk (§5).
+8. **Ruling h: Nirav is not stored in `mal_user_lists`.** His features come from `my_entries` (TASK 017). Under the same filter he has 4,181 labelled entries, 3.0% dropped, 11 of them MAL non-TV (§7).
+9. **Per split.** Train: 455,633 history / 112,193 target rows, target drop rate 7.88%, entries per user 20 / 116 / 3,437 (min / median / max). Validation: 99,491 / 24,501, 6.44%, 20 / 110 / 1,873. Test: 97,843 / 24,078, 7.37%, 20 / 114.5 / 904 (§7).
+10. **Finding: Nirav is now above the training range.** Under AniList TV the largest training user has **3,437** entries (it was 4,434 under MAL TV), so his 4,181 is **above every one of the 4,987 users**. The v1.5 disclosure ("inside the range but at the extreme top") no longer holds; the Model Report must say he is outside the range (§7).
 
 **v1.14 (2026-10-19)**, TASK 015 (Model B show features from AniList + the TV-filter comparison):
 1. **Ruling a: new collection `model_b_anime`**, `_id` "anilist:<id>", `mal_id` indexed. It is not `titles` (the list sync) and not `mal_anime`. Fields: ids, format, status, episodes, duration, source, country, is_adult, genres, start_year, average_score, popularity, the raw `status_distribution` amounts and the computed `drop_share` (DROPPED / (COMPLETED + DROPPED), null when the denominator is 0). Nothing else from `stats` is stored. A second small collection, **`model_b_unmapped`** (`_id` "mal:<id>"), records the MAL ids AniList does not know, so a missing join is data (ruling e) (§5).
@@ -425,7 +437,7 @@ User IDs are Kaggle's numeric IDs, stored as `"mal_user:<id>"` (v1.1); no userna
 | `score_trends` (~1,000 × ~8 KB) | ~8 MB |
 | `model_a_features` | <1 MB |
 | `mal_anime` (~6,000 × ~0.5 KB) | ~3 MB |
-| `mal_user_lists` (5,000 users × ~170 entries × ~95 B; v1.3, measured mean 170) | ~81 MB |
+| `mal_user_lists` (5,000 users × ~170 entries × ~95 B; v1.3, measured mean 170) | ~81 MB (**v1.15 measured: 4,987 users, 813,739 entries, 72.6 MB BSON, 89 B per entry**) |
 | `my_entries`, `predictions`, `sync_runs` | ~2 MB |
 | *(later)* `listening_history` (~50 plays/day) | ~6 MB/year |
 | Indexes (~15%) | ~15 MB |
@@ -487,7 +499,7 @@ The sample dataset was measured (143 MB) and dropped in TASK 002.
 
 ### Model B: Drop predictor (classification)
 - **Unit:** one (user, anime) entry with status completed or dropped. Label: dropped = 1.
-- **History/target split:** each user's entries are randomly split 80% history / 20% target (seed 42). Features come only from history; rows are targets.
+- **History/target split:** each user's entries are randomly split 80% history / 20% target (seed 42). Features come only from history; rows are targets. **v1.15:** `n_target = max(1, floor(0.2 x n))`, per-user generator `default_rng([42, user_id])`.
 - **Features:**
   - **User:** history drop rate, number of history entries, smoothed drop rate for this anime's genres, average episode count of completed shows.
   - **Anime (v1.3): from AniList for BOTH training and inference anime.** Map the ~4,600 training anime with `idMal_in` (~95 requests, minimal fields): episodes, format, source, genres (multi-hot), average score (0–100), popularity (log scale), and the **drop share** from `stats.statusDistribution` (DROPPED / (COMPLETED + DROPPED)). Reason: the Kaggle data has no anime after ~2020, so `anime.csv` cannot describe Nirav's current shows; using one source for both keeps training and inference consistent.
@@ -495,7 +507,7 @@ The sample dataset was measured (143 MB) and dropped in TASK 002.
   - **Phase 8 experiment:** a training-user smoothed drop rate `(drops + k × global) / (n + k)`, k ≈ 10, computed from training users only.
   - `statusDistribution` shape (TASK 005): a list of `{status, amount}` for CURRENT, PLANNING, COMPLETED, DROPPED and PAUSED. It can be selected inside `MediaListCollection` without a complexity error.
 - **Leakage rules:** user features never see that user's target entries; global drop rates use training users only. Same-row `rating`/`watched_episodes` are never features.
-- **Split:** by user (`GroupShuffleSplit`), 70/15/15 train/validation/test. No user appears in two splits.
+- **Split:** by user, 70/15/15 train/validation/test. No user appears in two splits. **v1.15:** sorted user ids permuted with `default_rng(42)` and sliced (not GroupShuffleSplit): 3,491 / 748 / 748 users.
 - **Baselines:** B1 the anime's global drop rate; B2 the user's history drop rate; B3 logistic regression on both.
 - **Models:** LogisticRegression, RandomForestClassifier, HistGradientBoostingClassifier.
 - **Metrics:** ROC-AUC (primary), PR-AUC (classes are imbalanced), and precision/recall/F1 at a threshold chosen on validation.
