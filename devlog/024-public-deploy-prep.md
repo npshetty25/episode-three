@@ -83,6 +83,38 @@ Data as of 2026-12-11 17:13 UTC. 0 Kaggle user rows: no `mal_user`, `user_key`, 
 2. **Public vs local builds.** The same app shows four test viewers on your laptop and a one-line note on the internet: it serves whatever the folder it finds is allowed to contain.
 3. **Minimal dependencies.** The cloud installs only what `app/requirements.txt` lists: three packages instead of the whole ML stack, so it builds faster and has less to break.
 
+## Fix-up (instructor review, 0 AniList requests, no commit rewritten)
+
+| Commit | What |
+|---|---|
+| `77f7815` config for cloud | `.streamlit/config.toml` without `server.address`; config test updated |
+| `f5f7061` redact IPs | devlog 006: 3 addresses redacted; `tests/test_no_ip_addresses.py` |
+| `558627b` test-id cleanup | `demo_b.py` docstring id → `mal_user:12345`; this devlog's list item; real-id guard in `tests/test_public_data.py` |
+| `d9a8b9b` redact IPs (test examples) | the IP test scans its own tracked file, and its examples included the redacted ISP address: now private-range addresses joined from pieces |
+| this commit | spec v1.24, this section |
+
+**Local replacement for `server.address`.** The project config no longer binds the app to this computer. To keep the local app private, create the user-level file `%USERPROFILE%\.streamlit\config.toml` (for example `C:\Users\<you>\.streamlit\config.toml`), never committed, containing:
+
+```toml
+[server]
+address = "localhost"
+```
+
+Streamlit reads the user-level file and then the project file. The project file no longer sets `server.address`, so the user-level value applies. After this, `streamlit run app/Home.py` shows only a Local URL again.
+
+**IP addresses (current files only).**
+
+| File | Addresses | Replaced with |
+|---|---:|---|
+| devlog/006-tv-movie-tracker.md | 3 (the ISP's DNS-block address; 2 TMDB CloudFront addresses, one of them partial) | "<ISP block address, redacted>", "<CloudFront address, redacted>" ×2 |
+| devlogs 001 / 005 | 0 (they mention the Atlas IP access list, with no address) | n/a |
+
+None of these was a home IP, so the label "<home IP, redacted>" from the task would have been inaccurate; each placeholder names what it replaced. Allowed and kept: 0.0.0.0 (devlog 001's "no 0.0.0.0/0" rule), 127.0.0.1 (spec, devlog 021, the test network guard), 8.8.8.8 (Google Public DNS: `db.py` error advice and devlog 006). The old addresses remain in git history (history kept on purpose).
+
+**Kaggle ids.** The docstring id was a real one: it is in the 5,000-user sample. It also appeared in this devlog's own list of things to review. Both are replaced. The new test failed on the old files and passes now.
+
+**Results.** `python -m pytest`: **415 passed, 1 deselected** (411 + 2 IP + 2 Kaggle-id tests; the config test was changed, not added). `python -m scripts.secret_scan`: 175 commits, 23 hits, all references; real password / user / host in 0 commits; **0 secrets found**. Root commit `5546a99adbec8267469b14b2bf1d8449096e9ab4`, unchanged; every new commit was added on top, none amended after push.
+
 ## Next (manual, by the author, after the instructor's go)
 
 1. GitHub → repo Settings → General → Danger Zone → Change visibility → Public.
