@@ -50,8 +50,9 @@ for column, (status, count) in zip(columns, ordered):
 st.divider()
 st.subheader("Pages")
 st.page_link("pages/2_Season_Forecast.py", label="Season Forecast: this season's shows, with Model A's predicted finale score")
+st.page_link("pages/3_Will_It_Be_Dropped.py", label="Will It Be Dropped?: Model B's drop chance for test viewers and the author's list")
 st.page_link("pages/1_Model_Report.py", label="Model Report: how well both models did on held-out data, with the honest caveats")
 st.page_link("pages/9_About_and_Credits.py", label="About & Credits: data sources, limitations and design decisions")
-st.write("Will It Be Dropped? and My List are planned for later phases.")
+st.write("My List is planned for a later phase.")
 
 data.data_as_of()

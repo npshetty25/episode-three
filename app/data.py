@@ -26,11 +26,11 @@ def _read(path, modified):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def load(name):
-    """One snapshot file as a dict. If the snapshot is missing, show how to create it and stop the page."""
+def load(name, missing_message=MISSING_MESSAGE):
+    """One snapshot file as a dict. If it is missing, show how to create it and stop the page."""
     path = snapshot_dir() / name
     if not path.exists():
-        st.error(MISSING_MESSAGE)
+        st.error(missing_message)
         st.stop()
     return _read(str(path), path.stat().st_mtime)
 

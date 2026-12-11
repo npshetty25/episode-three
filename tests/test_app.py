@@ -11,8 +11,10 @@ from streamlit.testing.v1 import AppTest
 from tests.test_app_snapshot import write_fixture
 
 APP = Path(__file__).resolve().parent.parent / "app"
-PAGES = ["Home.py", "pages/1_Model_Report.py", "pages/2_Season_Forecast.py", "pages/9_About_and_Credits.py"]
+PAGES = ["Home.py", "pages/1_Model_Report.py", "pages/2_Season_Forecast.py", "pages/3_Will_It_Be_Dropped.py",
+         "pages/9_About_and_Credits.py"]
 FORECAST_PAGE = "pages/2_Season_Forecast.py"
+DROPPED_PAGE = "pages/3_Will_It_Be_Dropped.py"
 NOT_AFFILIATED = "Not affiliated with or endorsed by AniList or MyAnimeList."
 
 
@@ -138,9 +140,11 @@ def test_forecast_page_without_a_forecast_says_how_to_make_one(snapshot):
     assert not at.exception and "python -m scripts.forecast_season" in at.info[0].value and not at.dataframe
 
 
-def test_forecast_page_computes_no_metric_across_shows():
-    """Ruling e: the page shows each show on its own. No averaging, error or score function and no numeric library."""
-    source = (APP / FORECAST_PAGE).read_text(encoding="utf-8")
+@pytest.mark.parametrize("page", [FORECAST_PAGE, DROPPED_PAGE])
+def test_prediction_pages_compute_no_metric(page):
+    """TASK 022 ruling e and TASK 023 ruling a: each row is shown on its own. No averaging, error or score function and
+    no numeric library on either prediction page."""
+    source = (APP / page).read_text(encoding="utf-8")
     assert not re.search(r"\b(mean|median|std|var|average|corr|sum|abs|mae|rmse|brier|roc_auc)\s*\(", source, re.IGNORECASE)
     assert not re.search(r"^\s*(import|from)\s+(numpy|sklearn|scipy|statistics)", source, re.MULTILINE)
     assert ".agg(" not in source and ".describe(" not in source
@@ -175,3 +179,73 @@ def test_no_results_number_is_typed_into_the_app():
             if isinstance(node, ast.Constant) and isinstance(node.value, str):
                 text = node.value.replace("0.5 would be a coin flip", "")
                 assert not re.search(r"\d\.\d", text), f"{path.name}: {node.value!r}"
+
+
+# --- Will It Be Dropped? (TASK 023) -------------------------------------------------------------------------------------
+
+def pick(at, profile):
+    at.selectbox[0].set_value(profile).run()
+    assert not at.exception
+    return at
+
+
+def test_dropped_page_offers_six_profiles_and_the_flag_line_from_the_report(snapshot):
+    at = run(DROPPED_PAGE)
+    assert at.selectbox[0].options == ["Test user A", "Test user B", "Test user C", "Test user D",
+                                       "Nirav: hold-out", "Nirav: my list"]
+    assert [i.value for i in at.info] == ["**The flag line:** shows at or above 20% are flagged; about 1 in 3 flagged "
+                                          "shows was really dropped on test."]
+
+    report = json.loads((snapshot / "model_b_report.json").read_text(encoding="utf-8"))
+    report["primary"]["rf"].update(threshold=0.3, precision=0.24)          # read from the report, not typed
+    (snapshot / "model_b_report.json").write_text(json.dumps(report), encoding="utf-8")
+    assert "at or above 30% are flagged; about 1 in 4 flagged" in run(DROPPED_PAGE).info[0].value
+
+
+@pytest.mark.parametrize("profile", ["Test user A", "Test user B", "Test user C", "Test user D"])
+def test_each_test_user_shows_rows_by_chance_and_the_selection_rule(snapshot, profile):
+    at = pick(run(DROPPED_PAGE), profile)
+    letter = profile[-1]
+    table = at.dataframe[0].value
+    assert list(table.columns) == ["Title", "Drop chance", "Flagged", "What happened"]
+    assert list(table["Title"]) == [f"{letter} high", f"{letter} low"]
+    assert list(table["Flagged"]) == ["Yes", "No"] and list(table["What happened"]) == ["Dropped", "Completed"]
+    text = visible_text(at)
+    assert "16, 48, 92, 173, 724" in text and "fixed random seed (42)" in text and "Kaggle user ids are not shown" in text
+    assert not at.warning                                         # the author's banners are for the author's views only
+
+
+def test_holdout_shows_the_author_banners_and_no_score(snapshot):
+    at = pick(run(DROPPED_PAGE), "Nirav: hold-out")
+    assert list(at.dataframe[0].value["Title"]) == ["Dropped one", "Kept"]
+    banners = [w.value for w in at.warning]
+    assert len(banners) == 2 and "4,181" in banners[0] and "2,750" in banners[0] and "capped" in banners[0]
+    assert "bulk import" in banners[1]
+    assert "no score is computed" in visible_text(at)
+
+
+def test_my_list_shows_the_score_source_of_every_row_and_four_banners(snapshot):
+    at = pick(run(DROPPED_PAGE), "Nirav: my list")
+    table = at.dataframe[0].value
+    assert list(table.columns) == ["Title", "Status", "Drop chance", "Flagged", "Airing", "Score used"]
+    assert list(table["Title"]) == ["Forecast show", "Unaired show", "Community show"]
+    assert list(table["Score used"]) == ["forecast", "none", "current community"]
+    assert list(table["Airing"]) == ["Airing", "Not aired yet", "Aired"]
+    banners = [w.value for w in at.warning]
+    assert len(banners) == 4 and "have not aired yet" in banners[2] and "still airing" in banners[3]
+    assert "ROC-AUC 0.81 vs 0.81" in banners[2]                   # both numbers from the Model B report
+
+    at.radio[0].set_value("Planning").run()
+    assert list(at.dataframe[0].value["Title"]) == ["Unaired show", "Community show"]
+
+
+def test_importance_chart_says_what_it_was_computed_on(snapshot):
+    at = run(DROPPED_PAGE)
+    caption = next(c.value for c in at.caption if c.value.startswith("Computed on"))
+    assert "validation set" in caption and "selection candidate" in caption and "not the test set" in caption
+
+
+def test_missing_demo_file_says_which_script_makes_it(snapshot):
+    (snapshot / "dropped_demo.json").unlink()
+    at = run(DROPPED_PAGE)
+    assert not at.exception and "python -m scripts.export_dropped_demo" in at.error[0].value

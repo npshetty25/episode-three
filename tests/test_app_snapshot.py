@@ -49,9 +49,36 @@ def build_files():
             "forecast.json": (forecast, "fixture")}
 
 
+def demo_row(title, probability, happened=None, **extra):
+    row = {"title": title, "probability": probability, "flagged": probability >= 0.200832, **extra}
+    return row if happened is None else {**row, "happened": happened}
+
+
+def demo_fixture():
+    """A made-up dropped_demo.json (the real one is git-ignored): rows deliberately out of order, so the page must sort.
+    The importance chart uses the real committed selection report."""
+    from episode_three.models import demo_b
+    users = [{"label": f"Test user {c}", "quartile": f"Q{i + 1}", "n_history": 20 * (i + 1),
+              "rows": [demo_row(f"{c} low", 0.05, "completed"), demo_row(f"{c} high", 0.31, "dropped")]}
+             for i, c in enumerate("ABCD")]
+    my_list = [demo_row("Unaired show", 0.12, status="Planning", airing=False, unaired=True, score_source="none"),
+               demo_row("Forecast show", 0.25, status="Current", airing=True, unaired=False, score_source="forecast"),
+               demo_row("Community show", 0.08, status="Planning", airing=False, unaired=False, score_source="current community")]
+    return {"threshold": 0.200832, "model_version": "model_b_v1", "model_sha256": "c83afc81c05c",
+            "selection_rule": {"edges": [16, 48, 92, 173, 724], "seed": 42}, "test_users": users,
+            "author": {"history_entries": 4181, "train_max_n_history": 2750, "outside_training_range": True,
+                       "holdout_targets": 2, "holdout_history": 8, "list_rows": 3, "unaired": 1, "airing": 1,
+                       "missing_prediction_shows": 0, "missing_history_shows": 0},
+            "holdout": [demo_row("Kept", 0.1, "completed"), demo_row("Dropped one", 0.4, "dropped")],
+            "my_list": my_list,
+            "importance": demo_b.importance_view(json.loads((REPORTS / "model_b_selection_v1.json").read_text(encoding="utf-8")))}
+
+
 def write_fixture(directory, exported_at="2026-12-11 00:00 UTC"):
-    """A small snapshot for the app tests: real committed model reports, a made-up home list."""
-    return snap.write_snapshot(directory, build_files(), exported_at)
+    """A small snapshot for the app tests: real committed model reports, a made-up home list and demo predictions."""
+    manifest = snap.write_snapshot(directory, build_files(), exported_at)
+    snap.write_extra_file(directory, snap.DEMO_FILE, demo_fixture(), "fixture", exported_at)
+    return manifest
 
 
 def test_markdown_helpers():
@@ -100,4 +127,4 @@ def test_snapshot_is_deterministic_apart_from_the_export_time(tmp_path):
         assert one.pop("_meta")["exported_at"] != two.pop("_meta")["exported_at"]
         assert one == two
     manifest = json.loads((tmp_path / "one" / "manifest.json").read_text(encoding="utf-8"))
-    assert [f["name"] for f in manifest["files"]] == list(snap.SNAPSHOT_FILES) and all(f["source"] for f in manifest["files"])
+    assert [f["name"] for f in manifest["files"]] == list(snap.SNAPSHOT_FILES) + [snap.DEMO_FILE] and all(f["source"] for f in manifest["files"])
