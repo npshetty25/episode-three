@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-11
 - **Task:** TASK 023 from the instructor (spec v1.21 → v1.22). **32 AniList requests** (list sync 26, show refresh 6; budget sync 30 / anime 20, hard cap 50). The test split was loaded once, for display only.
-- **Status:** Done, pending the author's 3 screenshots. One item is open: the Season Forecast wording tweak was named without its text.
+- **Status:** Done, pending the author's 3 screenshots. Fix-up done: wording, labels and the 252 vs 253 trace (see the end).
 
 ## Summary
 
@@ -74,6 +74,31 @@ Author list by score source: forecast 30 (all airing), current community 30 (28 
 - **Re-using the test set for display is fine; re-using it to evaluate is not.** The test was a one-shot exam: the score is final. Showing a few test users' rows afterwards doesn't change that score, as long as nothing is measured, tuned or refitted on them. That's why the script computes no metric, and why the run is logged as "test loaded for display".
 - **A fair demo uses a rule fixed in advance.** If you pick the users whose predictions look good, the demo lies. One user per quarter, drawn with seed 42, means anyone can re-run it and get the same four users.
 - **How the two models connect.** For a show airing now, Model B needs the show's score, but the community score after a few episodes is immature. Model A predicts the finale score, so that prediction becomes Model B's score input ("forecast" in the Score used column).
+
+## Fix-up (instructor review, 0 AniList requests)
+
+| Commit | What |
+|---|---|
+| `49f41d3` wording + labels | Season Forecast caption in the instructor's wording; picker labels "Author: finished shows (hold-out)" / "Author: planning & watching list"; the drop-rate line on the list view (numbers from the report) |
+| this commit | trace 252 vs 253; `demo_b.author_shows` shared by both exports; spec amendment; this section |
+
+**252 vs 253: a genuine data change.** The v1.20 rows are saved in `data/processed/nirav_features_v1.parquet` (252), so the two sets can be compared directly in Atlas, with 0 requests:
+
+| Show | Before (model_b_anime, TASK 016) | Now (titles after today's sync, refreshed copy) | Effect |
+|---|---|---|---|
+| anilist:186057 Otome Game no Heroine de Saikyou Survival | no format | TV | in |
+| anilist:195703 99-kai Danzai sareta Loop Reijou desu ga ... | no format | TV | in |
+| anilist:209895 Jujutsu Kaisen: Shimetsu Kaiyuu - Kouhen | no format | TV | in |
+| anilist:202503 Majutsu wo Kiwamete Tabi ni Deta Tensei Elf ... | TV | ONA | out |
+| anilist:203275 Devils' Crest | TV | ONA | out |
+
++3 − 2 = +1. All five are PLANNING entries and the list itself did not change (0 added, removed or status changes). AniList filled in or corrected the format of upcoming shows. Airing 59 → 58 because BLEACH: Thousand-Year Blood War - The Calamity (anilist:185874) finished. The training data is unchanged: `model_b_anime` still has the old formats.
+
+**A bug found while tracing.** `export_app_snapshot` counted the author's rows from the training documents only. With today's titles that gives 250 (the 3 new TV shows fail the second format check), while the page shows 253. Both exports now use `demo_b.author_shows`. The snapshot count is now 253 / airing 58 / history 4,181 with 126 dropped, matching the page. Two tests: the refreshed format decides for prediction shows only, and both scripts call the shared function.
+
+**Wording note.** The requested list-view line said "the shows he finishes or drops"; the page says "the shows they finish or drop", because the wording rules ban he/his/him (tested).
+
+`python -m pytest`: **384 passed, 1 deselected** (379 + 3 wording tests + 2 trace tests).
 
 ## Next
 

@@ -191,3 +191,33 @@ def test_demo_file_keeps_its_manifest_entry(tmp_path):
     assert [f["name"] for f in manifest["files"]] == list(snap.SNAPSHOT_FILES) + [snap.DEMO_FILE]
     (tmp_path / snap.DEMO_FILE).unlink()
     assert [f["name"] for f in write_fixture(tmp_path)["files"]] == list(snap.SNAPSHOT_FILES)
+
+
+def test_author_shows_use_the_refreshed_format_for_prediction_shows_only():
+    """TASK 023 fix-up (252 vs 253): AniList changed formats after model_b_anime was collected. 3 planned shows had no
+    format in model_b_anime and are TV now; 2 were TV and are ONA now. Both exports must use the refreshed documents for
+    the prediction shows, while history shows keep their training document (training data unchanged)."""
+    from episode_three.features import model_b as mb
+    title = lambda n, fmt: {"_id": f"anilist:{n}", "anilist_id": n, "format": fmt, "is_adult": False}
+    doc = lambda n, fmt, status="NOT_YET_RELEASED": {"_id": f"anilist:{n}", "format": fmt, "is_adult": False, "status": status}
+    titles = {t["_id"]: t for t in [title(1, "TV"), title(2, "ONA"), title(3, "TV"), title(4, "TV")]}
+    my = [{"title_id": "anilist:1", "anilist_status": "PLANNING"},   # format None -> TV since collection: now in
+          {"title_id": "anilist:2", "anilist_status": "PLANNING"},   # TV -> ONA: now out (titles filter)
+          {"title_id": "anilist:3", "anilist_status": "CURRENT"},
+          {"title_id": "anilist:4", "anilist_status": "COMPLETED"}]  # history: keeps the training document
+    training = {d["_id"]: d for d in [doc(1, None), doc(2, "TV"), doc(3, "TV", "RELEASING"), doc(4, "TV", "FINISHED")]}
+    current = {d["_id"]: d for d in [doc(1, "TV"), doc(3, "TV", "RELEASING"), doc(4, "ONA")]}
+
+    shows = demo_b.author_shows(my, titles, training, current)
+    assert shows["anilist:1"]["format"] == "TV" and shows["anilist:4"]["format"] == "TV"      # 4: training doc kept
+    history, predict, _, _ = mb.nirav_entries(my, titles, shows)
+    assert list(predict["anime_id"]) == ["anilist:1", "anilist:3"] and list(history["anime_id"]) == ["anilist:4"]
+    _, old_way, _, _ = mb.nirav_entries(my, titles, training)                                  # the v1.20 count
+    assert list(old_way["anime_id"]) == ["anilist:3"]
+    assert training["anilist:1"]["format"] is None                                             # not modified
+
+
+def test_both_exports_build_the_author_shows_the_same_way():
+    for script in ("export_dropped_demo.py", "export_app_snapshot.py"):
+        source = (ROOT / "scripts" / script).read_text(encoding="utf-8")
+        assert "demo_b.author_shows(" in source, script

@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 from episode_three.collect import kaggle_import as ki
+from episode_three.collect import model_b_anime as mba
 from episode_three.features import model_b as mb
 from episode_three.models import data_b, features_b, train_b
 
@@ -88,6 +89,14 @@ def combined_shows(training_docs, current_docs, prediction_ids):
     shows = dict(training_docs)
     shows.update({i: current_docs[i] for i in prediction_ids if i in current_docs})
     return shows
+
+
+def author_shows(my_entries, titles_by_id, training_docs, current_docs):
+    """The show documents both exports pass to nirav_entries: training documents, with the refreshed one for each of the
+    author's PLANNING / CURRENT TV shows. One definition, so the snapshot's counts and the page's rows agree (TASK 023
+    fix-up: the snapshot export used the training documents only and would have counted 250 rows, not 253)."""
+    prediction_ids = {f"anilist:{i}" for i in mba.prediction_show_ids(my_entries, titles_by_id)}
+    return combined_shows(training_docs, current_docs, prediction_ids)
 
 
 def apply_score_source(rows, forecasts):

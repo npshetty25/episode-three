@@ -20,7 +20,9 @@ if str(PROJECT_ROOT) not in sys.path:
 import pandas as pd
 
 from episode_three import anilist_sync, app_snapshot, config, db
+from episode_three.collect import model_b_anime as mba
 from episode_three.features import model_b as mb
+from episode_three.models import demo_b
 
 APP_DATA = PROJECT_ROOT / "app_data"
 REPORTS = PROJECT_ROOT / "reports"
@@ -36,10 +38,13 @@ def iso(value):
 
 
 def nirav_counts(database):
-    titles = {t["_id"]: t for t in database["titles"].find({}, {"format": 1, "is_adult": 1})}
-    shows = {d["_id"]: d for d in database["model_b_anime"].find({}, {"format": 1, "is_adult": 1, "status": 1})}
+    """The author's counts for the Model B report, from the same show documents as the dropped-demo export."""
+    fields = {"format": 1, "is_adult": 1, "status": 1}
+    titles = {t["_id"]: t for t in database["titles"].find({}, {"anilist_id": 1, "format": 1, "is_adult": 1})}
+    training = {d["_id"]: d for d in database[mba.COLLECTION].find({}, fields)}
+    current = {d["_id"]: d for d in database[mba.CURRENT_COLLECTION].find({}, fields)}
     my = list(database["my_entries"].find({"source": "anilist"}, {"title_id": 1, "anilist_status": 1}))
-    history, predict, _, _ = mb.nirav_entries(my, titles, shows)
+    history, predict, _, _ = mb.nirav_entries(my, titles, demo_b.author_shows(my, titles, training, current))
     return {"history_entries": int(len(history)), "history_dropped": int((history["status"] == "dropped").sum()),
             "prediction_rows": int(len(predict)), "airing": int(predict["is_airing"].sum())}
 
