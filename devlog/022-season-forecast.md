@@ -38,7 +38,7 @@ Finished shows, per show: STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAG
 
 ## Verification
 
-- `python -m pytest`: **345 passed, 1 deselected, 0 warnings** (314 before + 9 forecast-mode + 15 forecast + 7 app/snapshot).
+- `python -m pytest`: **345 passed, 1 deselected, 0 warnings** (314 before + 8 forecast-mode + 15 forecast + 8 app/snapshot).
 - Forecast mode: RELEASING and FINISHED allowed, other statuses excluded; training mode unchanged (still `not_finished`); every other exclusion code kept.
 - Separation: `build_all` and the Model A loader raise on `role: "forecast"`; no training/evaluation module names `forecast_candidates`, `forecast_trends` or `season_forecast`; the script's only non-forecast collection is `model_a_snapshots`, and only with `find`. In Atlas after the run: 64/64 forecast candidates and 40/40 forecast trend documents carry the role; 0 Fall 2026 documents in `model_a_candidates` or `model_a_features`.
 - Locked model: the bundle must equal the lock (family, alpha, variant, fit rows); a mismatch raises before any request. Prediction plumbing tested with a stand-in model (ep3 score + predicted change).
