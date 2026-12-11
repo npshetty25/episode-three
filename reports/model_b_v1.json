@@ -1,0 +1,371 @@
+{
+  "code_commit": "1628b85e467acc103e3d3fbb2e62aa20d0847a47",
+  "config": {
+    "family": "rf",
+    "features": [
+      "user_drop_rate",
+      "user_genre_drop_rate",
+      "user_n_history_log",
+      "user_avg_episodes_completed",
+      "episodes",
+      "average_score",
+      "popularity_log",
+      "drop_share",
+      "drop_share_n",
+      "show_drop_rate_train",
+      "source_material",
+      "genres"
+    ],
+    "params": {
+      "class_weight": null,
+      "model__max_features": 0.33,
+      "model__min_samples_leaf": 200,
+      "n_estimators": 300,
+      "random_state": 42
+    },
+    "thresholds": {
+      "B1": 0.14192,
+      "B2": 0.156164,
+      "B3": 0.137201,
+      "rf": 0.200832
+    }
+  },
+  "corrections": [
+    {
+      "cause": "final_b re-exported final_a.lock_sha256, whose default path is Model A's lock (reports/model_a_test_lock.json)",
+      "corrected_to": "6943bf2a0b6f362a880de351f8dc8dfa1d315d1869bfedc7b052f85902550620",
+      "effect_on_results": "none: the lock check read the Model B lock; only the recorded hash was wrong",
+      "field": "lock_sha256",
+      "fixed_in_commit": "98cb71e",
+      "recorded_by_the_run": "cfa2cd9a843cf1f9619d9a769a6296708ab0c2e0a6b41340fc126c4e0fb32e53",
+      "test_split_reloaded": false
+    }
+  ],
+  "criterion": {
+    "bar": 0.03,
+    "paired_ci_entirely_above_0": true,
+    "result": "FAIL",
+    "rf_minus_b3_roc_auc": 0.025211,
+    "statement": "FAIL: RF's test ROC-AUC is +0.0252 vs B3 (below the +0.03 bar). The paired 95% CI lies entirely above 0: RF is reliably better than B3."
+  },
+  "fit": {
+    "rows": 136694,
+    "users": 4239
+  },
+  "lock_sha256": "6943bf2a0b6f362a880de351f8dc8dfa1d315d1869bfedc7b052f85902550620",
+  "model": "Model B v1 (RandomForest drop predictor)",
+  "paired": {
+    "rf-B2": {
+      "pr_auc": {
+        "ci95": [
+          0.10836,
+          0.164037
+        ],
+        "difference": 0.132492
+      },
+      "roc_auc": {
+        "ci95": [
+          0.045991,
+          0.064156
+        ],
+        "difference": 0.05409
+      }
+    },
+    "rf-B3": {
+      "pr_auc": {
+        "ci95": [
+          0.028467,
+          0.051865
+        ],
+        "difference": 0.039903
+      },
+      "roc_auc": {
+        "ci95": [
+          0.020319,
+          0.030709
+        ],
+        "difference": 0.025212
+      }
+    }
+  },
+  "primary": {
+    "B1": {
+      "brier": 0.064641,
+      "f1": 0.250734,
+      "pr_auc": 0.189324,
+      "pr_auc_ci95": [
+        0.163277,
+        0.217765
+      ],
+      "precision": 0.199666,
+      "recall": 0.336901,
+      "roc_auc": 0.713261,
+      "roc_auc_ci95": [
+        0.698909,
+        0.72789
+      ],
+      "threshold": 0.14192
+    },
+    "B2": {
+      "brier": 0.06116,
+      "f1": 0.319712,
+      "pr_auc": 0.24866,
+      "pr_auc_ci95": [
+        0.208454,
+        0.284105
+      ],
+      "precision": 0.248057,
+      "recall": 0.449577,
+      "roc_auc": 0.807376,
+      "roc_auc_ci95": [
+        0.788481,
+        0.824676
+      ],
+      "threshold": 0.156164
+    },
+    "B3": {
+      "brier": 0.058023,
+      "f1": 0.377148,
+      "pr_auc": 0.34125,
+      "pr_auc_ci95": [
+        0.298472,
+        0.382008
+      ],
+      "precision": 0.312269,
+      "recall": 0.476056,
+      "roc_auc": 0.836255,
+      "roc_auc_ci95": [
+        0.822154,
+        0.849456
+      ],
+      "threshold": 0.137201
+    },
+    "rf": {
+      "brier": 0.055328,
+      "f1": 0.410269,
+      "pr_auc": 0.381153,
+      "pr_auc_ci95": [
+        0.336598,
+        0.42451
+      ],
+      "precision": 0.359813,
+      "recall": 0.477183,
+      "roc_auc": 0.861466,
+      "roc_auc_ci95": [
+        0.847895,
+        0.8742
+      ],
+      "threshold": 0.200832
+    }
+  },
+  "rerun_reasons": [],
+  "rows": {
+    "test": 24078
+  },
+  "run_count": 1,
+  "sensitivity": {
+    "by_user_volume": {
+      "Q1": {
+        "B3": {
+          "pr_auc": 0.322445,
+          "roc_auc": 0.838259
+        },
+        "drop_rate": 0.072765,
+        "rf": {
+          "pr_auc": 0.372552,
+          "roc_auc": 0.846089
+        },
+        "rows": 1443,
+        "users": 190
+      },
+      "Q2": {
+        "B3": {
+          "pr_auc": 0.304998,
+          "roc_auc": 0.801876
+        },
+        "drop_rate": 0.07113,
+        "rf": {
+          "pr_auc": 0.338455,
+          "roc_auc": 0.829407
+        },
+        "rows": 3107,
+        "users": 187
+      },
+      "Q3": {
+        "B3": {
+          "pr_auc": 0.347863,
+          "roc_auc": 0.825937
+        },
+        "drop_rate": 0.079463,
+        "rf": {
+          "pr_auc": 0.375745,
+          "roc_auc": 0.84646
+        },
+        "rows": 5814,
+        "users": 184
+      },
+      "Q4": {
+        "B3": {
+          "pr_auc": 0.356607,
+          "roc_auc": 0.851393
+        },
+        "drop_rate": 0.07197,
+        "rf": {
+          "pr_auc": 0.398941,
+          "roc_auc": 0.87635
+        },
+        "rows": 13714,
+        "users": 187
+      },
+      "top_1pct_users": {
+        "B3": {
+          "pr_auc": 0.426868,
+          "roc_auc": 0.887233
+        },
+        "drop_rate": 0.073798,
+        "rf": {
+          "pr_auc": 0.473846,
+          "roc_auc": 0.916248
+        },
+        "rows": 1206,
+        "users": 8
+      }
+    },
+    "calibration_rf": [
+      {
+        "mean_predicted": 0.000677,
+        "observed": 0.000415,
+        "rows": 2408,
+        "score_max": 0.001468,
+        "score_min": 0.0
+      },
+      {
+        "mean_predicted": 0.002815,
+        "observed": 0.002492,
+        "rows": 2408,
+        "score_max": 0.004507,
+        "score_min": 0.001469
+      },
+      {
+        "mean_predicted": 0.006865,
+        "observed": 0.008306,
+        "rows": 2408,
+        "score_max": 0.009573,
+        "score_min": 0.004507
+      },
+      {
+        "mean_predicted": 0.012848,
+        "observed": 0.012043,
+        "rows": 2408,
+        "score_max": 0.016722,
+        "score_min": 0.009574
+      },
+      {
+        "mean_predicted": 0.021458,
+        "observed": 0.020349,
+        "rows": 2408,
+        "score_max": 0.026813,
+        "score_min": 0.016724
+      },
+      {
+        "mean_predicted": 0.034182,
+        "observed": 0.035299,
+        "rows": 2408,
+        "score_max": 0.042673,
+        "score_min": 0.026813
+      },
+      {
+        "mean_predicted": 0.054151,
+        "observed": 0.056894,
+        "rows": 2408,
+        "score_max": 0.068925,
+        "score_min": 0.042675
+      },
+      {
+        "mean_predicted": 0.088499,
+        "observed": 0.089701,
+        "rows": 2408,
+        "score_max": 0.111064,
+        "score_min": 0.068947
+      },
+      {
+        "mean_predicted": 0.146747,
+        "observed": 0.15538,
+        "rows": 2407,
+        "score_max": 0.197523,
+        "score_min": 0.111081
+      },
+      {
+        "mean_predicted": 0.338709,
+        "observed": 0.35646,
+        "rows": 2407,
+        "score_max": 0.779782,
+        "score_min": 0.197758
+      }
+    ],
+    "n_history_quartile_edges": [
+      16,
+      48,
+      92,
+      173,
+      724
+    ],
+    "robustness": {
+      "B2": {
+        "blanked": {
+          "pr_auc": 0.24866,
+          "roc_auc": 0.807376
+        },
+        "normal": {
+          "pr_auc": 0.24866,
+          "roc_auc": 0.807376
+        }
+      },
+      "rf": {
+        "blanked": {
+          "pr_auc": 0.263311,
+          "roc_auc": 0.80831
+        },
+        "normal": {
+          "pr_auc": 0.381153,
+          "roc_auc": 0.861466
+        }
+      },
+      "rf_blanked_minus_B2": {
+        "pr_auc": {
+          "ci95": [
+            0.007253,
+            0.026109
+          ],
+          "difference": 0.01465
+        },
+        "roc_auc": {
+          "ci95": [
+            -0.001863,
+            0.00394
+          ],
+          "difference": 0.000934
+        }
+      }
+    },
+    "top_10pct_users": {
+      "row_share": 0.30883,
+      "users": 75
+    }
+  },
+  "task": "TASK 020",
+  "test_data_fingerprint": "04158c3c853c7cececf808672c3eb507cbe266024dbfec4f4c5bf47a6dd7c23d",
+  "test_drop_rate": 0.073719,
+  "trainval_data_fingerprint": "a22d29cb77f00cce299bf3c3be93f5fe9689ee1794b98f73c58aa852421f1e1a",
+  "users": {
+    "test": 748
+  },
+  "versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "pyarrow": "25.0.1",
+    "python": "3.13.5",
+    "scikit-learn": "1.9.0"
+  }
+}
