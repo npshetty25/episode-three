@@ -1,0 +1,592 @@
+{
+  "calibration_chosen_validation": [
+    {
+      "mean_predicted": 0.000682,
+      "observed": 0.001224,
+      "rows": 2451,
+      "score_max": 0.00151,
+      "score_min": 0.0
+    },
+    {
+      "mean_predicted": 0.002768,
+      "observed": 0.001633,
+      "rows": 2450,
+      "score_max": 0.004358,
+      "score_min": 0.001511
+    },
+    {
+      "mean_predicted": 0.006557,
+      "observed": 0.005714,
+      "rows": 2450,
+      "score_max": 0.009011,
+      "score_min": 0.004358
+    },
+    {
+      "mean_predicted": 0.011941,
+      "observed": 0.013878,
+      "rows": 2450,
+      "score_max": 0.015206,
+      "score_min": 0.009013
+    },
+    {
+      "mean_predicted": 0.019869,
+      "observed": 0.017959,
+      "rows": 2450,
+      "score_max": 0.024969,
+      "score_min": 0.015209
+    },
+    {
+      "mean_predicted": 0.03098,
+      "observed": 0.032653,
+      "rows": 2450,
+      "score_max": 0.038218,
+      "score_min": 0.024979
+    },
+    {
+      "mean_predicted": 0.048233,
+      "observed": 0.050612,
+      "rows": 2450,
+      "score_max": 0.060779,
+      "score_min": 0.038219
+    },
+    {
+      "mean_predicted": 0.078477,
+      "observed": 0.075102,
+      "rows": 2450,
+      "score_max": 0.099991,
+      "score_min": 0.060781
+    },
+    {
+      "mean_predicted": 0.131309,
+      "observed": 0.121633,
+      "rows": 2450,
+      "score_max": 0.174785,
+      "score_min": 0.099993
+    },
+    {
+      "mean_predicted": 0.306749,
+      "observed": 0.323265,
+      "rows": 2450,
+      "score_max": 0.838549,
+      "score_min": 0.174785
+    }
+  ],
+  "chosen": {
+    "beats_B3": true,
+    "family": "rf",
+    "params": {
+      "max_features": 0.33,
+      "min_samples_leaf": 100
+    },
+    "statement": "RandomForest has the highest validation ROC-AUC and beats B3: the paired 95% CI of the difference lies entirely above 0.",
+    "validation_threshold": 0.201695
+  },
+  "code_commit": "a0f7323d054207876744fbec8356ea75edc904bb",
+  "cv": "GroupKFold(5) by user inside train, scoring ROC-AUC",
+  "cv_results": {
+    "hgb": {
+      "best_mean_roc_auc": 0.873771,
+      "best_params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 15
+      },
+      "best_std_roc_auc": 0.008662,
+      "configurations": [
+        {
+          "mean_roc_auc": 0.873771,
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "max_leaf_nodes": 15
+          },
+          "std_roc_auc": 0.008662
+        },
+        {
+          "mean_roc_auc": 0.873535,
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "max_leaf_nodes": 31
+          },
+          "std_roc_auc": 0.008733
+        },
+        {
+          "mean_roc_auc": 0.873063,
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 500,
+            "max_leaf_nodes": 15
+          },
+          "std_roc_auc": 0.008648
+        },
+        {
+          "mean_roc_auc": 0.8712,
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 500,
+            "max_leaf_nodes": 31
+          },
+          "std_roc_auc": 0.009151
+        },
+        {
+          "mean_roc_auc": 0.873025,
+          "params": {
+            "learning_rate": 0.1,
+            "max_iter": 200,
+            "max_leaf_nodes": 15
+          },
+          "std_roc_auc": 0.008554
+        },
+        {
+          "mean_roc_auc": 0.871462,
+          "params": {
+            "learning_rate": 0.1,
+            "max_iter": 200,
+            "max_leaf_nodes": 31
+          },
+          "std_roc_auc": 0.008836
+        },
+        {
+          "mean_roc_auc": 0.870608,
+          "params": {
+            "learning_rate": 0.1,
+            "max_iter": 500,
+            "max_leaf_nodes": 15
+          },
+          "std_roc_auc": 0.008966
+        },
+        {
+          "mean_roc_auc": 0.866543,
+          "params": {
+            "learning_rate": 0.1,
+            "max_iter": 500,
+            "max_leaf_nodes": 31
+          },
+          "std_roc_auc": 0.009097
+        }
+      ],
+      "per_fold": [
+        0.885728,
+        0.880936,
+        0.872493,
+        0.868007,
+        0.861688
+      ]
+    },
+    "logistic": {
+      "best_mean_roc_auc": 0.857176,
+      "best_params": {
+        "C": 0.01
+      },
+      "best_std_roc_auc": 0.010514,
+      "configurations": [
+        {
+          "mean_roc_auc": 0.857176,
+          "params": {
+            "C": 0.01
+          },
+          "std_roc_auc": 0.010514
+        },
+        {
+          "mean_roc_auc": 0.857141,
+          "params": {
+            "C": 0.1
+          },
+          "std_roc_auc": 0.010235
+        },
+        {
+          "mean_roc_auc": 0.856991,
+          "params": {
+            "C": 1
+          },
+          "std_roc_auc": 0.010111
+        },
+        {
+          "mean_roc_auc": 0.856924,
+          "params": {
+            "C": 10
+          },
+          "std_roc_auc": 0.010077
+        }
+      ],
+      "per_fold": [
+        0.868064,
+        0.868802,
+        0.856054,
+        0.852351,
+        0.840608
+      ]
+    },
+    "rf": {
+      "best_mean_roc_auc": 0.872069,
+      "best_params": {
+        "max_features": 0.33,
+        "min_samples_leaf": 100
+      },
+      "best_std_roc_auc": 0.008091,
+      "configurations": [
+        {
+          "mean_roc_auc": 0.869353,
+          "params": {
+            "max_features": "sqrt",
+            "min_samples_leaf": 20
+          },
+          "std_roc_auc": 0.007617
+        },
+        {
+          "mean_roc_auc": 0.869843,
+          "params": {
+            "max_features": "sqrt",
+            "min_samples_leaf": 50
+          },
+          "std_roc_auc": 0.007692
+        },
+        {
+          "mean_roc_auc": 0.869201,
+          "params": {
+            "max_features": "sqrt",
+            "min_samples_leaf": 100
+          },
+          "std_roc_auc": 0.007874
+        },
+        {
+          "mean_roc_auc": 0.870326,
+          "params": {
+            "max_features": 0.33,
+            "min_samples_leaf": 20
+          },
+          "std_roc_auc": 0.008309
+        },
+        {
+          "mean_roc_auc": 0.871658,
+          "params": {
+            "max_features": 0.33,
+            "min_samples_leaf": 50
+          },
+          "std_roc_auc": 0.007979
+        },
+        {
+          "mean_roc_auc": 0.872069,
+          "params": {
+            "max_features": 0.33,
+            "min_samples_leaf": 100
+          },
+          "std_roc_auc": 0.008091
+        }
+      ],
+      "per_fold": [
+        0.880766,
+        0.880942,
+        0.870912,
+        0.868164,
+        0.859562
+      ]
+    }
+  },
+  "data_fingerprint_train_validation": "a22d29cb77f00cce299bf3c3be93f5fe9689ee1794b98f73c58aa852421f1e1a",
+  "fixed_for_task_020": "the chosen configuration, B3 and the validation threshold are refitted on train + validation and scored on test once, under a committed pre-registration lock",
+  "importance_chosen_validation": [
+    {
+      "feature": "user_genre_drop_rate",
+      "mean_drop_roc_auc": 0.07219,
+      "std": 0.003038
+    },
+    {
+      "feature": "show_drop_rate_train",
+      "mean_drop_roc_auc": 0.031419,
+      "std": 0.001559
+    },
+    {
+      "feature": "user_drop_rate",
+      "mean_drop_roc_auc": 0.029267,
+      "std": 0.002166
+    },
+    {
+      "feature": "drop_share",
+      "mean_drop_roc_auc": 0.018589,
+      "std": 0.001168
+    },
+    {
+      "feature": "user_n_history_log",
+      "mean_drop_roc_auc": 0.002373,
+      "std": 0.000428
+    },
+    {
+      "feature": "average_score",
+      "mean_drop_roc_auc": 0.001979,
+      "std": 0.000374
+    },
+    {
+      "feature": "episodes",
+      "mean_drop_roc_auc": 0.001535,
+      "std": 0.000456
+    },
+    {
+      "feature": "user_avg_episodes_completed",
+      "mean_drop_roc_auc": 0.000399,
+      "std": 0.000205
+    },
+    {
+      "feature": "source_material",
+      "mean_drop_roc_auc": 8e-05,
+      "std": 9.9e-05
+    },
+    {
+      "feature": "genres",
+      "mean_drop_roc_auc": -0.000196,
+      "std": 0.000155
+    }
+  ],
+  "model": "Model B candidates",
+  "n_bootstrap": 1000,
+  "nirav_unaired_rule": {
+    "chosen_blanked_minus_b2_roc_auc": {
+      "ci95": [
+        -0.002778,
+        0.004381
+      ],
+      "difference": 0.000751
+    },
+    "reason": "the model's ROC-AUC without show information is not below B2's beyond sampling noise",
+    "score_unaired_with": "model"
+  },
+  "paired_vs_B3_validation": {
+    "hgb": {
+      "pr_auc": {
+        "ci95": [
+          0.019748,
+          0.05232
+        ],
+        "difference": 0.036489
+      },
+      "roc_auc": {
+        "ci95": [
+          0.013505,
+          0.026127
+        ],
+        "difference": 0.020184
+      }
+    },
+    "logistic": {
+      "pr_auc": {
+        "ci95": [
+          0.008181,
+          0.031796
+        ],
+        "difference": 0.02012
+      },
+      "roc_auc": {
+        "ci95": [
+          0.003718,
+          0.011449
+        ],
+        "difference": 0.007593
+      }
+    },
+    "rf": {
+      "pr_auc": {
+        "ci95": [
+          0.022021,
+          0.055932
+        ],
+        "difference": 0.038917
+      },
+      "roc_auc": {
+        "ci95": [
+          0.015594,
+          0.026255
+        ],
+        "difference": 0.021131
+      }
+    }
+  },
+  "robustness_validation": {
+    "B1": {
+      "blanked": {
+        "pr_auc": 0.064365,
+        "roc_auc": 0.5
+      },
+      "normal": {
+        "pr_auc": 0.185863,
+        "roc_auc": 0.731666
+      }
+    },
+    "B2": {
+      "blanked": {
+        "pr_auc": 0.209761,
+        "roc_auc": 0.788541
+      },
+      "normal": {
+        "pr_auc": 0.209761,
+        "roc_auc": 0.788541
+      }
+    },
+    "B3": {
+      "blanked": {
+        "pr_auc": 0.209761,
+        "roc_auc": 0.788541
+      },
+      "normal": {
+        "pr_auc": 0.324837,
+        "roc_auc": 0.836587
+      }
+    },
+    "hgb": {
+      "blanked": {
+        "pr_auc": 0.223407,
+        "roc_auc": 0.790667
+      },
+      "normal": {
+        "pr_auc": 0.361326,
+        "roc_auc": 0.856771
+      }
+    },
+    "logistic": {
+      "blanked": {
+        "pr_auc": 0.22751,
+        "roc_auc": 0.783517
+      },
+      "normal": {
+        "pr_auc": 0.344957,
+        "roc_auc": 0.84418
+      }
+    },
+    "rf": {
+      "blanked": {
+        "pr_auc": 0.224324,
+        "roc_auc": 0.789292
+      },
+      "normal": {
+        "pr_auc": 0.363754,
+        "roc_auc": 0.857718
+      }
+    }
+  },
+  "rows": {
+    "train": 112193,
+    "validation": 24501
+  },
+  "splits_loaded": [
+    "train",
+    "validation"
+  ],
+  "task": "TASK 019",
+  "test_split_loaded": false,
+  "total_fits": {
+    "cv": 90,
+    "final_on_train": 4
+  },
+  "validation": {
+    "B1": {
+      "brier": 0.056903,
+      "f1": 0.255211,
+      "pr_auc": 0.185863,
+      "pr_auc_ci95": [
+        0.156995,
+        0.21767
+      ],
+      "precision": 0.192,
+      "recall": 0.380469,
+      "roc_auc": 0.731666,
+      "roc_auc_ci95": [
+        0.714494,
+        0.747537
+      ],
+      "threshold": 0.14192
+    },
+    "B2": {
+      "brier": 0.055373,
+      "f1": 0.273554,
+      "pr_auc": 0.209761,
+      "pr_auc_ci95": [
+        0.178679,
+        0.241703
+      ],
+      "precision": 0.210293,
+      "recall": 0.391249,
+      "roc_auc": 0.788541,
+      "roc_auc_ci95": [
+        0.76902,
+        0.805434
+      ],
+      "threshold": 0.156164
+    },
+    "B3": {
+      "brier": 0.051431,
+      "f1": 0.358054,
+      "pr_auc": 0.324837,
+      "pr_auc_ci95": [
+        0.28551,
+        0.3657
+      ],
+      "precision": 0.303619,
+      "recall": 0.436271,
+      "roc_auc": 0.836587,
+      "roc_auc_ci95": [
+        0.823976,
+        0.849171
+      ],
+      "threshold": 0.137201
+    },
+    "hgb": {
+      "brier": 0.049435,
+      "f1": 0.396781,
+      "pr_auc": 0.361326,
+      "pr_auc_ci95": [
+        0.322997,
+        0.401652
+      ],
+      "precision": 0.352738,
+      "recall": 0.453393,
+      "roc_auc": 0.856771,
+      "roc_auc_ci95": [
+        0.844895,
+        0.868625
+      ],
+      "threshold": 0.199136
+    },
+    "logistic": {
+      "brier": 0.050565,
+      "f1": 0.372489,
+      "pr_auc": 0.344957,
+      "pr_auc_ci95": [
+        0.304545,
+        0.388675
+      ],
+      "precision": 0.358104,
+      "recall": 0.388079,
+      "roc_auc": 0.84418,
+      "roc_auc_ci95": [
+        0.831751,
+        0.857041
+      ],
+      "threshold": 0.176473
+    },
+    "rf": {
+      "brier": 0.049387,
+      "f1": 0.398775,
+      "pr_auc": 0.363754,
+      "pr_auc_ci95": [
+        0.325813,
+        0.403873
+      ],
+      "precision": 0.355511,
+      "recall": 0.454027,
+      "roc_auc": 0.857718,
+      "roc_auc_ci95": [
+        0.845286,
+        0.86979
+      ],
+      "threshold": 0.201695
+    }
+  },
+  "versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "pyarrow": "25.0.1",
+    "python": "3.13.5",
+    "scikit-learn": "1.9.0"
+  }
+}
