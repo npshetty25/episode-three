@@ -58,14 +58,19 @@ def test_entry_in_custom_list_is_counted_once():
 
 
 def fake_entries(created_at_list):
-    """Minimal entries: just an id and a createdAt (unix seconds), enough for the origin rule."""
+    """Minimal entries: an id and a createdAt (unix seconds); origins() adds the other fields."""
     return [{"id": number, "createdAt": created} for number, created in enumerate(created_at_list, 1)]
 
 
 def origins(created_at_list):
     entries = fake_entries(created_at_list)
-    bursts = anilist_sync.import_burst_minutes(entries)
-    return [anilist_sync.entry_origin(e["createdAt"], bursts) for e in entries]
+    return [doc["origin"] for doc in anilist_sync.build_entry_docs(
+        [e | ENTRY_FIELDS for e in entries], "testuser", SYNCED)]
+
+
+# The fields to_entry_doc needs besides id and createdAt, so origins() goes through build_entry_docs.
+ENTRY_FIELDS = {"mediaId": 1, "status": "PLANNING", "progress": 0, "score": 0, "startedAt": None,
+                "completedAt": None, "updatedAt": None}
 
 
 IMPORT_MINUTE = int(datetime(2026, 10, 10, 12, 59, tzinfo=timezone.utc).timestamp())
@@ -89,6 +94,43 @@ def test_two_separate_bursts_are_both_imports():
     second = [IMPORT_MINUTE + (i % 60) for i in range(70)]
     manual = [IMPORT_MINUTE + 7200]
     assert origins(first + second + manual) == ["mal_import"] * 125 + ["anilist"]
+
+
+def test_burst_straddling_a_minute_boundary_is_an_import():
+    """TASK 026: 50 entries from 12:59:35 to 13:00:24. The old same-minute rule split them 25 + 25 and missed both."""
+    start = int(datetime(2026, 10, 10, 12, 59, 35, tzinfo=timezone.utc).timestamp())
+    burst = [start + i for i in range(50)]
+    assert [sum(1 for t in burst if t // 60 == minute) for minute in sorted({t // 60 for t in burst})] == [25, 25]
+    assert origins(burst) == ["mal_import"] * 50
+
+
+def test_49_vs_50_entries_inside_the_window():
+    """The entry itself counts: 50 entries within 60 s of each other are an import, 49 are not."""
+    start = IMPORT_MINUTE + 30                                     # also straddles a minute boundary
+    assert origins([start + i for i in range(49)]) == ["anilist"] * 49
+    assert origins([start + i for i in range(50)]) == ["mal_import"] * 50
+    assert anilist_sync.IMPORT_BURST_WINDOW_SECONDS == 60
+
+
+def test_isolated_entry_next_to_a_burst_is_not_an_import():
+    """An entry added by hand 61 s after the burst's last entry sees only itself in its window."""
+    burst = [IMPORT_MINUTE + i for i in range(50)]                 # last one at +49 s
+    after = [IMPORT_MINUTE + 49 + 61, IMPORT_MINUTE + 100]         # windows reach 0 and 10 burst entries
+    assert origins(burst + after) == ["mal_import"] * 50 + ["anilist", "anilist"]
+    # Within 60 s of the whole burst, an entry cannot be told apart from it: it counts as part of the import.
+    assert origins(burst + [IMPORT_MINUTE + 49 + 11]) == ["mal_import"] * 51
+
+
+def test_origins_keep_the_input_order_and_scale():
+    many = [IMPORT_MINUTE + (i % 50) for i in range(12_735)] + [IMPORT_MINUTE + 86_400]
+    result = anilist_sync.entry_origins(list(reversed(many)))
+    assert result[0] == "anilist" and set(result[1:]) == {"mal_import"}
+
+
+def test_origin_changes_lists_only_entries_whose_origin_moved():
+    stored = [{"_id": "a", "origin": "anilist"}, {"_id": "b", "origin": "mal_import"}, {"_id": "gone", "origin": "anilist"}]
+    fresh = [{"_id": "a", "origin": "mal_import"}, {"_id": "b", "origin": "mal_import"}, {"_id": "new", "origin": "anilist"}]
+    assert anilist_sync.origin_changes(stored, fresh) == ["a"]
 
 
 def test_missing_created_at_counts_as_import():

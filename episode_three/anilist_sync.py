@@ -8,6 +8,7 @@ AniList, and stores only the fields the app uses.
 Safe to re-run: every document has a fixed _id, documents are only written when
 their content changed, and entries removed on AniList are removed here too.
 """
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
@@ -45,10 +46,14 @@ STATUS_TO_MAL_CODE = {"CURRENT": 1, "COMPLETED": 2, "REPEATING": 2, "PAUSED": 3,
 
 # Origin rule (burst detection). A MyAnimeList import creates hundreds of entries within
 # one minute, while hand-added entries trickle in one at a time. So an entry is
-# "mal_import" if at least this many entries share its createdAt minute (UTC).
+# "mal_import" if at least IMPORT_BURST_MIN_ENTRIES entries (itself included) have a
+# createdAt within IMPORT_BURST_WINDOW_SECONDS of its own (spec v1.6 ruling 7, TASK 026).
+# A sliding window, not the clock minute: a burst that straddles a minute boundary
+# (e.g. 12:59:40 to 13:00:20) would be split in two by the minute and could be missed.
 # Evidence: the 2026-10-08 import (139 entries) and the 2026-10-10 re-import (12,735
 # entries) were each created within a single minute.
 IMPORT_BURST_MIN_ENTRIES = 50
+IMPORT_BURST_WINDOW_SECONDS = 60
 
 STALE_AFTER_DAYS = 180
 
@@ -127,29 +132,34 @@ def unix_to_datetime(seconds):
     return datetime.fromtimestamp(seconds, tz=timezone.utc)
 
 
-def created_minute(created_at_seconds):
-    """The UTC minute an entry was created in (whole minutes since 1970)."""
-    return created_at_seconds // 60
+def entry_origins(created_at_list, min_entries=IMPORT_BURST_MIN_ENTRIES, window=IMPORT_BURST_WINDOW_SECONDS):
+    """One origin per createdAt (unix seconds), in the same order.
 
-
-def import_burst_minutes(entries, min_entries=IMPORT_BURST_MIN_ENTRIES):
-    """The UTC minutes in which at least `min_entries` entries were created (an import)."""
-    per_minute = Counter(created_minute(e["createdAt"]) for e in entries if e["createdAt"])
-    return {minute for minute, count in per_minute.items() if count >= min_entries}
-
-
-def entry_origin(created_at_seconds, burst_minutes):
-    """'mal_import' if the entry was created inside an import burst (or has no createdAt), else 'anilist'."""
-    if not created_at_seconds or created_minute(created_at_seconds) in burst_minutes:
-        return "mal_import"
-    return "anilist"
+    'mal_import' if at least `min_entries` createdAt values (this entry's own included) lie within
+    `window` seconds of it, or if it has no createdAt; otherwise 'anilist'. The timestamps are sorted
+    once, and two binary searches (bisect) count the neighbours of each entry: O(n log n).
+    """
+    times = sorted(t for t in created_at_list if t)
+    origins = []
+    for created in created_at_list:
+        if not created:
+            origins.append("mal_import")
+            continue
+        near = bisect_right(times, created + window) - bisect_left(times, created - window)
+        origins.append("mal_import" if near >= min_entries else "anilist")
+    return origins
 
 
 def build_entry_docs(entries, username, changed_at, min_burst=IMPORT_BURST_MIN_ENTRIES):
     """All my_entries documents for a list of AniList entries, with burst-detected origins."""
-    bursts = import_burst_minutes(entries, min_burst)
-    return [to_entry_doc(entry, username, changed_at, entry_origin(entry["createdAt"], bursts))
-            for entry in entries]
+    origins = entry_origins([entry["createdAt"] for entry in entries], min_burst)
+    return [to_entry_doc(entry, username, changed_at, origin) for entry, origin in zip(entries, origins)]
+
+
+def origin_changes(stored_docs, fresh_docs):
+    """_ids whose origin differs between the stored and the fresh documents (entries in both only), sorted."""
+    stored = {doc["_id"]: doc.get("origin") for doc in stored_docs}
+    return sorted(doc["_id"] for doc in fresh_docs if doc["_id"] in stored and stored[doc["_id"]] != doc["origin"])
 
 
 def to_entry_doc(entry, username, changed_at, origin):
@@ -312,7 +322,9 @@ def sync(db, username, chunks=None, ping=ping_database, fetch=fetch_list):
     title_docs = list({doc["_id"]: doc for doc in
                        (to_title_doc(entry["media"], started_at) for entry in entries)}.values())
 
-    entry_plan = plan_changes(db["my_entries"].find(stored_entries_filter(username)), entry_docs)
+    stored_entries = list(db["my_entries"].find(stored_entries_filter(username)))
+    changed_origins = origin_changes(stored_entries, entry_docs)
+    entry_plan = plan_changes(stored_entries, entry_docs)
     title_plan = plan_changes(db["titles"].find({"_id": {"$in": [doc["_id"] for doc in title_docs]}}), title_docs)
 
     # AniList is the truth for anime: AniList entries gone from AniList are deleted,
@@ -326,6 +338,7 @@ def sync(db, username, chunks=None, ping=ping_database, fetch=fetch_list):
         **entry_counts,
         "by_status": dict(sorted(Counter(doc["anilist_status"] for doc in entry_docs).items())),
         "by_origin": dict(sorted(Counter(doc["origin"] for doc in entry_docs).items())),
+        "origin_changes": len(changed_origins),
         "titles": {"fetched": len(title_docs), **{k: v for k, v in title_counts.items() if k != "deleted"}},
     }
     finished_at = datetime.now(timezone.utc)

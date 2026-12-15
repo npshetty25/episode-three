@@ -82,6 +82,9 @@ def main():
     print("\nBy origin (burst detection):")
     for origin, count in counts["by_origin"].items():
         print(f"  {origin:<10} {count:>4}")
+    print(f"Origin changes vs the stored entries: {counts['origin_changes']} "
+          f"(burst rule: >= {anilist_sync.IMPORT_BURST_MIN_ENTRIES} entries within "
+          f"{anilist_sync.IMPORT_BURST_WINDOW_SECONDS} s)")
     print(f"\nAniList requests used: {counts['requests_used']} (HTTP attempts incl. retries)")
     print("Run with --stale to list Watching/Paused entries worth updating on AniList.")
 
