@@ -29,6 +29,29 @@ def test_blocks_carry_the_report_numbers(reports):
     assert "748 test viewers, 24,078 shows, 7.4% dropped" in results
 
 
+def test_fail_line_says_how_the_bar_was_judged(reports):
+    """TASK 026 ruling 2: the sentence follows the FAIL line, with the interval from the report."""
+    a, b = reports
+    summary = rr.summary_block(a, b)
+    note = ("(**FAIL**). The bar was judged on the point estimate, as decided before testing; the interval "
+            "(+0.020 to +0.031) doesn't rule out a true gain of 0.03.")
+    assert note in summary
+    narrow = copy.deepcopy(b)
+    narrow["paired"]["rf-B3"]["roc_auc"]["ci95"] = [0.021, 0.029]
+    assert "(+0.021 to +0.029) rules out a true gain of 0.03." in rr.summary_block(a, narrow)
+
+
+def test_calibration_sentence_names_the_largest_gap(reports):
+    """TASK 026 ruling 3: the bound is the largest gap rounded UP to 0.01, and the tenth it came from."""
+    assert ("in every tenth of the test rows, sorted by prediction, the mean predicted probability was within 0.02 of "
+            "the observed drop rate (largest gap: top tenth, 0.339 vs 0.356).") in rr.results_block(*reports)
+    bins = [{"mean_predicted": 0.10, "observed": 0.10}] * 10
+    bins = bins[:3] + [{"mean_predicted": 0.20, "observed": 0.23}] + bins[4:]     # gap exactly 0.03, 4th tenth
+    assert "within 0.03 of the observed drop rate (largest gap: tenth 4 of 10, 0.200 vs 0.230)" in rr.calibration_sentence(bins)
+    bins[3] = {"mean_predicted": 0.20, "observed": 0.2301}
+    assert "within 0.04" in rr.calibration_sentence(bins)
+
+
 def test_a_changed_report_changes_the_readme_numbers(reports):
     a, b = copy.deepcopy(reports[0]), copy.deepcopy(reports[1])
     a["primary"]["ridge"]["mae"] = 1.4
@@ -94,6 +117,6 @@ def test_readme_shape():
     assert len(text.splitlines()) <= 250
     assert "`<APP_URL>`" in text and "```mermaid" in text
     for heading in ("## In 30 seconds", "## Architecture", "## How each model works", "## Results",
-                    "## How the evaluation was kept honest", "## Limitations", "## How this was built",
+                    "## How the evaluation was kept honest", "## Limitations", "## How this was built (from the author)",
                     "## Run it locally", "## Credits and data terms", "## License"):
         assert heading in text, heading

@@ -8,7 +8,7 @@
 
 <!-- SUMMARY:START -->
 - **Model A** predicts a new season's final AniList score from data available after episode 3. Tested once on 337 shows it never saw (Winter 2025 to Summer 2026): MAE **1.52** [1.38, 1.66] points on the 0-100 scale, vs 1.69 for "the score stays where it is", 10.01% lower. **PASS**, by a hair: the bar set in advance was an MAE at least 10% below Baseline 1.
-- **Model B** predicts whether a viewer finishes or drops a show. Tested once on 748 viewers it never saw (24,078 shows): ROC-AUC **0.861** [0.848, 0.874], vs 0.836 for the best baseline. It beats that baseline reliably (paired difference +0.025 [+0.020, +0.031]) but **misses** the pre-set bar of +0.03 (**FAIL**).
+- **Model B** predicts whether a viewer finishes or drops a show. Tested once on 748 viewers it never saw (24,078 shows): ROC-AUC **0.861** [0.848, 0.874], vs 0.836 for the best baseline. It beats that baseline reliably (paired difference +0.025 [+0.020, +0.031]) but **misses** the pre-set bar of +0.03 (**FAIL**). The bar was judged on the point estimate, as decided before testing; the interval (+0.020 to +0.031) doesn't rule out a true gain of 0.03.
 <!-- SUMMARY:END -->
 
 Both results come from a single run on a test set that was locked in git before it was opened (see [How the evaluation was kept honest](#how-the-evaluation-was-kept-honest)).
@@ -17,7 +17,7 @@ Both results come from a single run on a test set that was locked in git before 
 
 - **Not new:** tracking anime lists. AniList, MyAnimeList, Simkl and others already do it. This project is not a tracker and does not replace one: AniList stays the source of truth, and the app reads a snapshot of the author's list.
 - **Not new:** anime recommenders and score or popularity predictors. A model that predicts a score is not new in itself.
-- **New here, as far as our research found:** predicting a season's *final* score from data available after episode 3 (Model A); a per-viewer finish-or-drop predictor (Model B); and the two combined, where Model A's predicted finale score becomes Model B's score input for shows still airing.
+- **What we didn't find in existing tools (as far as our research went):** predicting a season's *final* score from data available after episode 3 (Model A); a per-viewer finish-or-drop predictor (Model B); and the two combined, where Model A's predicted finale score becomes Model B's score input for shows still airing.
 
 ## Screenshots
 
@@ -82,7 +82,7 @@ The app never connects to the database: it reads only the exported JSON snapshot
 | Baseline 3: both rates combined (logistic regression) | 0.836 [0.822, 0.849] | 0.341 [0.298, 0.382] |  |  |
 | **Model B: random forest** | 0.861 [0.848, 0.874] | 0.381 [0.337, 0.425] | +0.025 [+0.020, +0.031] | **FAIL** (needed +0.03) |
 
-Calibration on test: in each tenth of the test rows, sorted by prediction, the mean predicted probability is close to the observed drop rate (top tenth 0.339 predicted vs 0.356 observed). At the locked flag line (20%) it catches 48% of drops, and 36% of flagged shows were dropped.
+Calibration on test: in every tenth of the test rows, sorted by prediction, the mean predicted probability was within 0.02 of the observed drop rate (largest gap: top tenth, 0.339 vs 0.356). At the locked flag line (20%) it catches 48% of drops, and 36% of flagged shows were dropped.
 <!-- RESULTS:END -->
 
 The full numbers, sensitivity tables and largest errors are in [`reports/model_a_v1.md`](reports/model_a_v1.md) and [`reports/model_b_v1.md`](reports/model_b_v1.md), with the data funnels in `reports/*_data_funnel.md`.
@@ -125,7 +125,7 @@ The commit hashes are the evidence: git history is kept unchanged for this reaso
 - **Separate collections for the season forecast:** a tag alone would rely on every training query remembering a filter; separate collections make the leak impossible by construction.
 - **Git history kept as evidence:** rewriting it would change the hashes that prove each test plan was committed before its result.
 
-## How this was built
+## How this was built (from the author)
 
 Built as an exercise in directing AI-assisted development. Claude Code wrote the code and an AI instructor planned the tasks; I made the decisions between options, ran every acceptance check myself, and kept the spec, devlogs and test locks in this repo as the record. Every design choice here is one I can explain.
 

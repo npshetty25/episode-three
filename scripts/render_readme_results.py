@@ -12,6 +12,7 @@ No number in these blocks is typed by hand: tests/test_readme.py fails if the RE
 Running it twice changes nothing.
 """
 import json
+import math
 import re
 import subprocess
 import sys
@@ -64,9 +65,32 @@ def summary_block(a, b):
         f"never saw ({b['rows']['test']:,} shows): ROC-AUC **{num(rf['roc_auc'], 3)}** {ci(rf['roc_auc_ci95'], 3)}, vs "
         f"{num(b3['roc_auc'], 3)} for the best baseline. It beats that baseline reliably (paired difference "
         f"{signed(paired_b['difference'], 3)} {ci(paired_b['ci95'], 3, sign=True)})"
-        + (f" but **misses** the pre-set bar of {signed(cb['bar'], 2)} (**FAIL**)." if cb["result"] == "FAIL"
+        + (f" but **misses** the pre-set bar of {signed(cb['bar'], 2)} (**FAIL**). {bar_note(cb, paired_b)}"
+           if cb["result"] == "FAIL"
            else f" and **clears** the pre-set bar of {signed(cb['bar'], 2)} (**PASS**)."),
     ])
+
+
+def bar_note(criterion, paired):
+    """TASK 026 ruling 2: say how the bar was judged, and whether the interval reaches it."""
+    low, high = paired["ci95"]
+    reach = "doesn't rule out" if high >= criterion["bar"] else "rules out"
+    return (f"The bar was judged on the point estimate, as decided before testing; the interval "
+            f"({signed(low, 3)} to {signed(high, 3)}) {reach} a true gain of {criterion['bar']:g}.")
+
+
+def tenth_name(index, count):
+    return "top tenth" if index == count - 1 else "bottom tenth" if index == 0 else f"tenth {index + 1} of {count}"
+
+
+def calibration_sentence(bins):
+    """TASK 026 ruling 3: the largest gap between predicted and observed, over every tenth."""
+    gaps = [abs(b["mean_predicted"] - b["observed"]) for b in bins]
+    worst = max(range(len(bins)), key=gaps.__getitem__)
+    bound = math.ceil(round(gaps[worst] * 100, 9)) / 100          # rounded UP to 0.01 (round() drops float noise)
+    return (f"Calibration on test: in every tenth of the test rows, sorted by prediction, the mean predicted probability "
+            f"was within {bound:.2f} of the observed drop rate (largest gap: {tenth_name(worst, len(bins))}, "
+            f"{num(bins[worst]['mean_predicted'], 3)} vs {num(bins[worst]['observed'], 3)}).")
 
 
 def results_block(a, b):
@@ -92,12 +116,8 @@ def results_block(a, b):
         bar = f"**{cb['result']}** (needed {signed(cb['bar'], 2)})" if key == "rf" else ""
         lines.append(f"| {name} | {num(m['roc_auc'], 3)} {ci(m['roc_auc_ci95'], 3)} | "
                      f"{num(m['pr_auc'], 3)} {ci(m['pr_auc_ci95'], 3)} | {paired} | {bar} |")
-    calibration = b["sensitivity"]["calibration_rf"]
-    top = calibration[-1]
     rf = b["primary"]["rf"]
-    lines += ["", f"Calibration on test: in each tenth of the test rows, sorted by prediction, the mean predicted "
-              f"probability is close to the observed drop rate (top tenth {num(top['mean_predicted'], 3)} predicted vs "
-              f"{num(top['observed'], 3)} observed). At the locked flag line ({rf['threshold'] * 100:.0f}%) it catches "
+    lines += ["", f"{calibration_sentence(b['sensitivity']['calibration_rf'])} At the locked flag line ({rf['threshold'] * 100:.0f}%) it catches "
               f"{rf['recall'] * 100:.0f}% of drops, and {rf['precision'] * 100:.0f}% of flagged shows were dropped."]
     return "\n".join(lines)
 
