@@ -52,7 +52,7 @@ def summary_block(a, b):
     rf, b3 = b["primary"]["rf"], b["primary"]["B3"]
     margin = ca["reduction_pct"] - ca["required_pct"]
     a_verdict = (f"**{ca['result']}**" + (", by a hair" if ca["result"] == "PASS" and margin < 0.5 else "")
-                 + f": the bar set in advance was {ca['required_pct']:g}% lower than Baseline 1")
+                 + f": the bar set in advance was an MAE at least {ca['required_pct']:g}% below Baseline 1")
     paired_b = b["paired"]["rf-B3"]["roc_auc"]
     return "\n".join([
         f"- **Model A** predicts a new season's final AniList score from data available after episode 3. "
@@ -95,9 +95,9 @@ def results_block(a, b):
     calibration = b["sensitivity"]["calibration_rf"]
     top = calibration[-1]
     rf = b["primary"]["rf"]
-    lines += ["", f"Model B's probabilities are calibrated: in each tenth of the test rows the mean prediction is close to "
-              f"the observed drop rate (top tenth {num(top['mean_predicted'], 3)} predicted vs {num(top['observed'], 3)} "
-              f"observed). At the locked flag line ({rf['threshold'] * 100:.0f}%) it catches "
+    lines += ["", f"Calibration on test: in each tenth of the test rows, sorted by prediction, the mean predicted "
+              f"probability is close to the observed drop rate (top tenth {num(top['mean_predicted'], 3)} predicted vs "
+              f"{num(top['observed'], 3)} observed). At the locked flag line ({rf['threshold'] * 100:.0f}%) it catches "
               f"{rf['recall'] * 100:.0f}% of drops, and {rf['precision'] * 100:.0f}% of flagged shows were dropped."]
     return "\n".join(lines)
 
@@ -143,11 +143,12 @@ def render(a, b, evidence_rows, root=PROJECT_ROOT):
 
 def apply(text, blocks):
     """Replace the content between each block's markers; every marker pair must be present exactly once."""
+    text = text.replace("\r\n", "\n")                     # a Windows checkout may have CRLF line endings
     for name, content in blocks.items():
-        pattern = re.compile(rf"(<!-- {name}:START -->\n).*?(\n<!-- {name}:END -->)", re.DOTALL)
+        pattern = re.compile(rf"(<!-- {name}:START -->\n)(?:.*?\n)?(<!-- {name}:END -->)", re.DOTALL)
         if len(pattern.findall(text)) != 1:
             raise ValueError(f"README.md needs exactly one <!-- {name}:START --> ... <!-- {name}:END --> pair")
-        text = pattern.sub(lambda m: m.group(1) + content + m.group(2), text)
+        text = pattern.sub(lambda m: m.group(1) + content + "\n" + m.group(2), text)
     return text
 
 
@@ -159,7 +160,7 @@ def load_reports():
 def main():
     sys.stdout.reconfigure(errors="backslashreplace")
     a, b = load_reports()
-    old = README.read_text(encoding="utf-8")
+    old = README.read_text(encoding="utf-8").replace("\r\n", "\n")
     new = apply(old, render(a, b, evidence(a, b)))
     if new != old:
         README.write_text(new, encoding="utf-8", newline="\n")

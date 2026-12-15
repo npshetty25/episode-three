@@ -50,6 +50,8 @@ def test_apply_replaces_between_markers_only_and_is_idempotent():
     once = rr.apply(text, {"RESULTS": "new\ntable"})
     assert once == "intro\n<!-- RESULTS:START -->\nnew\ntable\n<!-- RESULTS:END -->\noutro\n"
     assert rr.apply(once, {"RESULTS": "new\ntable"}) == once
+    empty = "a\n<!-- RESULTS:START -->\n<!-- RESULTS:END -->\r\nb\n"           # empty block, CRLF tail
+    assert rr.apply(empty, {"RESULTS": "x"}) == "a\n<!-- RESULTS:START -->\nx\n<!-- RESULTS:END -->\nb\n"
     with pytest.raises(ValueError, match="SUMMARY"):
         rr.apply(text, {"SUMMARY": "x"})
 
@@ -61,3 +63,37 @@ def test_screenshots_block_waits_for_all_three_images(tmp_path):
         (tmp_path / path).write_bytes(b"png")
     block = rr.screenshots_block(tmp_path)
     assert block.count("![") == 3 and "docs/img/model_report.png" in block
+
+
+# --- The committed README.md --------------------------------------------------------------------------------------------
+
+README = ROOT / "README.md"
+
+
+def test_readme_numbers_equal_a_fresh_render_from_the_reports(reports):
+    a, b = reports
+    text = README.read_text(encoding="utf-8").replace("\r\n", "\n")
+    assert rr.apply(text, rr.render(a, b, rr.evidence(a, b))) == text, \
+        "README.md differs from the reports: run python -m scripts.render_readme_results"
+
+
+def test_readme_follows_the_wording_rules():
+    """Ruling c: the app's banned-phrase list also applies to the README."""
+    from tests.test_app import BANNED, NOT_AFFILIATED
+    text = README.read_text(encoding="utf-8").lower()
+    assert NOT_AFFILIATED.lower() in text
+    text = text.replace(NOT_AFFILIATED.lower(), "")
+    assert "endorse" not in text, "the only mention of endorsement is the non-affiliation line"
+    for pattern, rule in BANNED.items():
+        found = re.search(pattern, text)
+        assert not found, f"README: '{found.group(0)}' ({rule})"
+
+
+def test_readme_shape():
+    text = README.read_text(encoding="utf-8")
+    assert len(text.splitlines()) <= 250
+    assert "`<APP_URL>`" in text and "```mermaid" in text
+    for heading in ("## In 30 seconds", "## Architecture", "## How each model works", "## Results",
+                    "## How the evaluation was kept honest", "## Limitations", "## How this was built",
+                    "## Run it locally", "## Credits and data terms", "## License"):
+        assert heading in text, heading
