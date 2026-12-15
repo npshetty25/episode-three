@@ -1,8 +1,14 @@
-# Episode Three: Project Spec v1.24 (2026-12-11)
+# Episode Three: Project Spec v1.25 (2026-12-15)
 
 > Written by the instructor; saved here verbatim by TASK 002. Changes to the plan go into a new spec version with a changelog entry, not silent edits.
 
 ## Changelog
+
+**v1.25 (2026-12-15)**, TASK 025 (README, recruiter-first; **0 AniList requests**). Builds on the 2026-12-11 decisions: public repo, public Streamlit app, an open account of how the project was built.
+1. **Ruling a: structure.** `README.md` (166 lines, limit about 250): title, pitch, live-app placeholder `<APP_URL>` and "Built with"; In 30 seconds; what exists vs what is new (§1 wording); screenshots; one Mermaid architecture diagram; how each model works; one results table per model (all baselines, test metric with 95% CI, paired CI vs the best baseline, PASS/FAIL vs the pre-set bar); how the evaluation was kept honest (with the lock and results commits); limitations; design decisions (§17 and the rulings); how this was built (the agreed text); run it locally; credits and data terms; license. This replaces the §13 outline and results-table template.
+2. **Ruling b: numbers are generated.** `python -m scripts.render_readme_results` rewrites four marked blocks: SUMMARY (the "In 30 seconds" figures) and RESULTS from `reports/model_a_v1.json` / `model_b_v1.json`; EVIDENCE from git (the commits that added each test lock and each report, and whether the lock is an ancestor of the results: Model A `c3067c0` → `b1913b0`, Model B `1ea8cd8` → `f06d38c`); SCREENSHOTS from `docs/img/season-forecast.png`, `will-it-be-dropped.png` and `model-report.png` (a note until all three exist). A second run changes nothing. `tests/test_readme.py` fails if the README differs from a fresh render. Screenshot files use hyphens because the separation guard allows no non-forecast script to name the forecast module.
+3. **Ruling c: wording.** The app's banned-phrase list (§1) also runs on `README.md`; the only mention of endorsement is the non-affiliation line.
+4. **Ruling d: license.** `LICENSE`: the standard MIT text, copyright `npshetty25` (the git author name). The README states that the data is not covered.
 
 **v1.24 (2026-12-11)**, TASK 024 fix-up (pre-publication cleanup; **0 AniList requests**; no commit rewritten).
 1. **Git history is kept** (decision 2026-12-11). The commit hashes are the evidence that each test lock was committed before its results (Model A `c3067c0`, Model B `1ea8cd8`); rewriting history would change every hash after the rewrite point. The root commit stays `5546a99`. Consequence: the author's university email stays on the existing commits; **future commits use the GitHub noreply address** (set by the author in git config).
