@@ -255,6 +255,22 @@ def test_importance_chart_says_what_it_was_computed_on(snapshot):
     assert "validation set" in caption and "selection candidate" in caption and "not the test set" in caption
 
 
+def test_importance_chart_uses_short_labels_and_a_table_of_full_names(snapshot):
+    """TASK 026: long names were cut off on the chart's axis ("Viewer's drop rat..."); short labels plus a table."""
+    tree = ast.parse((APP / DROPPED_PAGE).read_text(encoding="utf-8"))
+    inputs = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
+                  and getattr(node.targets[0], "id", "") == "INPUTS")
+    shorts = [short for short, _ in inputs.values()]
+    assert max(map(len, shorts)) <= 22 and len(set(shorts)) == len(shorts)
+    report = json.loads((APP.parent / "reports" / "model_b_v1.json").read_text(encoding="utf-8"))
+    assert set(report["config"]["features"]) <= set(inputs), "every Model B input has a label"
+    at = run(DROPPED_PAGE)
+    legend = at.dataframe[-1].value
+    assert list(legend.columns) == ["Input", "What it is", "Importance"]
+    assert len(legend) == 10 and all(len(label) <= 22 for label in legend["Input"])
+    assert legend.iloc[0].tolist() == ["Viewer genre drop rate", "Viewer's drop rate in the show's genres", 0.07219]
+
+
 def test_missing_demo_file_says_which_script_makes_it(snapshot):
     (snapshot / "dropped_demo.json").unlink()
     at = run(DROPPED_PAGE)

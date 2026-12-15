@@ -18,19 +18,22 @@ DEMO_MISSING = ("The predictions for this page are missing. Create them from the
 PUBLIC_LINE = ("Demo viewers from the anonymous Kaggle test set are shown only in the local version: that data was "
                "collected from MyAnimeList, and its per-user rows are not republished.")
 HOLDOUT, MY_LIST = "Author: finished shows (hold-out)", "Author: planning & watching list"
-INPUT_NAMES = {
-    "user_genre_drop_rate": "Viewer's drop rate in the show's genres",
-    "show_drop_rate_train": "Show's drop rate among training viewers",
-    "user_drop_rate": "Viewer's overall drop rate",
-    "drop_share": "Share of AniList viewers who dropped the show",
-    "drop_share_n": "AniList viewers who finished or dropped the show",
-    "user_n_history_log": "Shows in the viewer's history",
-    "average_score": "Show's AniList score",
-    "popularity_log": "Show's popularity",
-    "episodes": "Episode count",
-    "user_avg_episodes_completed": "Viewer's typical length of a finished show",
-    "source_material": "Source material",
-    "genres": "Genres",
+# Model B's inputs: a short chart label (at most SHORT_LABEL_MAX characters, so the chart's axis never cuts it off)
+# and the full name, shown in the table under the chart.
+SHORT_LABEL_MAX = 22
+INPUTS = {
+    "user_genre_drop_rate": ("Viewer genre drop rate", "Viewer's drop rate in the show's genres"),
+    "show_drop_rate_train": ("Show drop rate (train)", "Show's drop rate among training viewers"),
+    "user_drop_rate": ("Viewer drop rate", "Viewer's overall drop rate"),
+    "drop_share": ("AniList drop share", "Share of AniList viewers who dropped the show"),
+    "drop_share_n": ("AniList viewer count", "AniList viewers who finished or dropped the show"),
+    "user_n_history_log": ("Viewer history size", "Shows in the viewer's history"),
+    "average_score": ("Show AniList score", "Show's AniList score"),
+    "popularity_log": ("Show popularity", "Show's popularity"),
+    "episodes": ("Episode count", "Episode count"),
+    "user_avg_episodes_completed": ("Viewer typical length", "Viewer's typical length of a finished show"),
+    "source_material": ("Source material", "Source material"),
+    "genres": ("Genres", "Genres"),
 }
 
 model_b = data.load("model_b_report.json")
@@ -131,10 +134,14 @@ else:
 
 st.subheader("What the model looks at")
 importance = demo["importance"]
-chart = pd.DataFrame([{"Input": INPUT_NAMES.get(r["feature"], r["feature"]), "Importance": r["importance"]}
-                      for r in importance["rows"]])
+labels = {r["feature"]: INPUTS.get(r["feature"], (r["feature"], r["feature"])) for r in importance["rows"]}
+chart = pd.DataFrame([{"Input": labels[r["feature"]][0], "Importance": r["importance"]} for r in importance["rows"]])
 st.bar_chart(chart, x="Input", y="Importance", horizontal=True, sort="-Importance",
              x_label=importance["metric"][:1].upper() + importance["metric"][1:], y_label="")
+legend = pd.DataFrame([{"Input": labels[r["feature"]][0], "What it is": labels[r["feature"]][1],
+                        "Importance": r["importance"]} for r in importance["rows"]])
+st.dataframe(legend, hide_index=True, width="stretch",
+             column_config={"Importance": st.column_config.NumberColumn(format="%.4f")})
 st.caption(f"Computed on the {importance['computed_on']}, for the {importance['model']}: not the final model and not "
            "the test set. Each bar is how much the model's ranking got worse when that input was shuffled. Inputs not "
            "listed were not measured.")
