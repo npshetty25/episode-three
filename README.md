@@ -155,6 +155,8 @@ To rebuild everything from the sources (Python 3.13, a MongoDB Atlas database, a
 
 Each step is `python -m scripts.<name>` from the repo root.
 
+Free Atlas clusters pause after 30 days without connections (resume them in the Atlas UI) and keep no backups: `python -m scripts.backup_db` writes `backups/<UTC date>/`, and `python -m scripts.restore_db backups/<date> --target <database>` restores one.
+
 ## Credits and data terms
 
 - **AniList** (anilist.co): list, show and score data through the public GraphQL API, used non-commercially under its terms.

@@ -120,3 +120,5 @@ def test_readme_shape():
                     "## How the evaluation was kept honest", "## Limitations", "## How this was built (from the author)",
                     "## Run it locally", "## Credits and data terms", "## License"):
         assert heading in text, heading
+    run_locally = text.split("## Run it locally", 1)[1].split("\n## ", 1)[0]
+    assert "pause after 30 days" in run_locally and "scripts.backup_db" in run_locally and "scripts.restore_db" in run_locally
