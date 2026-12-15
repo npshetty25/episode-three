@@ -22,7 +22,7 @@ Both results come from a single run on a test set that was locked in git before 
 ## Screenshots
 
 <!-- SCREENSHOTS:START -->
-*Screenshots are added after the app is deployed: `docs/img/season_forecast.png`, `docs/img/will_it_be_dropped.png`, `docs/img/model_report.png`.*
+*Screenshots are added after the app is deployed: `docs/img/season-forecast.png`, `docs/img/will-it-be-dropped.png`, `docs/img/model-report.png`.*
 <!-- SCREENSHOTS:END -->
 
 ## Architecture

@@ -62,7 +62,7 @@ def test_screenshots_block_waits_for_all_three_images(tmp_path):
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / path).write_bytes(b"png")
     block = rr.screenshots_block(tmp_path)
-    assert block.count("![") == 3 and "docs/img/model_report.png" in block
+    assert block.count("![") == 3 and "docs/img/model-report.png" in block
 
 
 # --- The committed README.md --------------------------------------------------------------------------------------------
