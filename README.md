@@ -23,12 +23,6 @@ Both results come from a single run on a test set that was locked in git before 
 - **Not new:** anime recommenders and score or popularity predictors. A model that predicts a score is not new in itself.
 - **What we didn't find in existing tools (as far as our research went):** predicting a season's *final* score from data available after episode 3 (Model A); a per-viewer finish-or-drop predictor (Model B); and the two combined, where Model A's predicted finale score becomes Model B's score input for shows still airing.
 
-## Screenshots
-
-<!-- SCREENSHOTS:START -->
-*Screenshots are added after the app is deployed: `docs/img/season-forecast.png`, `docs/img/will-it-be-dropped.png`, `docs/img/model-report.png`.*
-<!-- SCREENSHOTS:END -->
-
 ## Architecture
 
 ```mermaid

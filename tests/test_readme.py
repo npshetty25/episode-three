@@ -79,15 +79,6 @@ def test_apply_replaces_between_markers_only_and_is_idempotent():
         rr.apply(text, {"SUMMARY": "x"})
 
 
-def test_screenshots_block_waits_for_all_three_images(tmp_path):
-    assert "Screenshots are added after the app is deployed" in rr.screenshots_block(tmp_path)
-    for path, _ in rr.SCREENSHOTS:
-        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / path).write_bytes(b"png")
-    block = rr.screenshots_block(tmp_path)
-    assert block.count("![") == 3 and "docs/img/model-report.png" in block
-
-
 def test_demo_block_waits_for_the_gif_and_has_alt_text(tmp_path):
     assert rr.demo_block(tmp_path) == "*A demo GIF is added after the app is deployed: `docs/img/demo.gif`.*"
     (tmp_path / "docs/img").mkdir(parents=True)
@@ -131,6 +122,7 @@ def test_readme_shape():
     assert len(text.splitlines()) <= 250
     assert "**Live app:** [episode-three.streamlit.app](https://episode-three.streamlit.app/)" in text and "<APP_URL>" not in text
     assert "```mermaid" in text
+    assert "## Screenshots" not in text and "SCREENSHOTS:" not in text, "removed 2026-12-16: the GIF and live app cover it"
     for heading in ("## In 30 seconds", "## Architecture", "## How each model works", "## Results",
                     "## How the evaluation was kept honest", "## Limitations", "## How this was built (from the author)",
                     "## Run it locally", "## Credits and data terms", "## License"):

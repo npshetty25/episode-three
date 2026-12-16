@@ -7,7 +7,6 @@ Each block sits between <!-- NAME:START --> and <!-- NAME:END --> markers and is
   SUMMARY      the "In 30 seconds" figures        reports/model_a_v1.json, reports/model_b_v1.json
   RESULTS      one results table per model        the same reports
   EVIDENCE     lock commit -> results commit      git: the commits that added each test lock and each report
-  SCREENSHOTS  the three screenshots              docs/img/*.png if all exist, otherwise a note naming the missing files
   DEMO         the demo GIF under the pitch       docs/img/demo.gif if it exists, otherwise a note (TASK 027)
 No number in these blocks is typed by hand: tests/test_readme.py fails if the README differs from a fresh render.
 Running it twice changes nothing.
@@ -22,10 +21,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 README = PROJECT_ROOT / "README.md"
 REPORTS = PROJECT_ROOT / "reports"
-BLOCKS = ("DEMO", "SUMMARY", "RESULTS", "EVIDENCE", "SCREENSHOTS")
-SCREENSHOTS = [("docs/img/season-forecast.png", "Season Forecast"),
-               ("docs/img/will-it-be-dropped.png", "Will It Be Dropped? (the author's view)"),
-               ("docs/img/model-report.png", "Model Report")]
+BLOCKS = ("DEMO", "SUMMARY", "RESULTS", "EVIDENCE")
 DEMO_GIF = "docs/img/demo.gif"
 DEMO_ALT = ("Demo of the live app: Home, then Model Report, then Season Forecast, then Will It Be Dropped? "
             "(the author's view), then About and Credits")
@@ -154,13 +150,6 @@ def evidence_block(rows):
     return "\n".join(lines)
 
 
-def screenshots_block(root=PROJECT_ROOT):
-    missing = [path for path, _ in SCREENSHOTS if not (root / path).exists()]
-    if missing:
-        return "*Screenshots are added after the app is deployed: " + ", ".join(f"`{p}`" for p in missing) + ".*"
-    return "\n".join(f"**{title}**\n\n![{title}]({path})\n" for path, title in SCREENSHOTS).rstrip()
-
-
 def demo_block(root=PROJECT_ROOT):
     if not (root / DEMO_GIF).exists():
         return f"*A demo GIF is added after the app is deployed: `{DEMO_GIF}`.*"
@@ -169,7 +158,7 @@ def demo_block(root=PROJECT_ROOT):
 
 def render(a, b, evidence_rows, root=PROJECT_ROOT):
     return {"DEMO": demo_block(root), "SUMMARY": summary_block(a, b), "RESULTS": results_block(a, b),
-            "EVIDENCE": evidence_block(evidence_rows), "SCREENSHOTS": screenshots_block(root)}
+            "EVIDENCE": evidence_block(evidence_rows)}
 
 
 def apply(text, blocks):
