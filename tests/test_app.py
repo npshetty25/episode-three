@@ -262,6 +262,7 @@ def test_importance_chart_uses_short_labels_and_a_table_of_full_names(snapshot):
                   and getattr(node.targets[0], "id", "") == "INPUTS")
     shorts = [short for short, _ in inputs.values()]
     assert max(map(len, shorts)) <= 22 and len(set(shorts)) == len(shorts)
+    assert inputs["drop_share_n"][0] == "Finished+dropped count"      # TASK 027: says what is counted
     report = json.loads((APP.parent / "reports" / "model_b_v1.json").read_text(encoding="utf-8"))
     assert set(report["config"]["features"]) <= set(inputs), "every Model B input has a label"
     at = run(DROPPED_PAGE)

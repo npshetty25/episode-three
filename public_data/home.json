@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "exported_at": "2026-12-16 10:24 UTC",
+    "exported_at": "2026-12-16 10:29 UTC",
     "source": "MongoDB my_entries + sync_runs (read-only copy of Nirav's AniList list)"
   },
-  "last_synced_at": "2026-12-11 11:53 UTC",
+  "last_synced_at": "2026-12-16 10:27 UTC",
   "status_counts": {
     "COMPLETED": 12017,
     "CURRENT": 74,

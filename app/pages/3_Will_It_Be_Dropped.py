@@ -26,7 +26,7 @@ INPUTS = {
     "show_drop_rate_train": ("Show drop rate (train)", "Show's drop rate among training viewers"),
     "user_drop_rate": ("Viewer drop rate", "Viewer's overall drop rate"),
     "drop_share": ("AniList drop share", "Share of AniList viewers who dropped the show"),
-    "drop_share_n": ("AniList viewer count", "AniList viewers who finished or dropped the show"),
+    "drop_share_n": ("Finished+dropped count", "AniList viewers who finished or dropped the show"),
     "user_n_history_log": ("Viewer history size", "Shows in the viewer's history"),
     "average_score": ("Show AniList score", "Show's AniList score"),
     "popularity_log": ("Show popularity", "Show's popularity"),

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "exported_at": "2026-12-16 10:24 UTC",
+    "exported_at": "2026-12-16 10:29 UTC",
     "source": "MongoDB forecast_candidates + sync_runs (scripts/forecast_season.py, model_a_v1)"
   },
   "counts": {
