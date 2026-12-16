@@ -8,6 +8,7 @@ Each block sits between <!-- NAME:START --> and <!-- NAME:END --> markers and is
   RESULTS      one results table per model        the same reports
   EVIDENCE     lock commit -> results commit      git: the commits that added each test lock and each report
   SCREENSHOTS  the three screenshots              docs/img/*.png if all exist, otherwise a note naming the missing files
+  DEMO         the demo GIF under the pitch       docs/img/demo.gif if it exists, otherwise a note (TASK 027)
 No number in these blocks is typed by hand: tests/test_readme.py fails if the README differs from a fresh render.
 Running it twice changes nothing.
 """
@@ -21,10 +22,14 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 README = PROJECT_ROOT / "README.md"
 REPORTS = PROJECT_ROOT / "reports"
-BLOCKS = ("SUMMARY", "RESULTS", "EVIDENCE", "SCREENSHOTS")
+BLOCKS = ("DEMO", "SUMMARY", "RESULTS", "EVIDENCE", "SCREENSHOTS")
 SCREENSHOTS = [("docs/img/season-forecast.png", "Season Forecast"),
                ("docs/img/will-it-be-dropped.png", "Will It Be Dropped? (the author's view)"),
                ("docs/img/model-report.png", "Model Report")]
+DEMO_GIF = "docs/img/demo.gif"
+DEMO_ALT = ("30-second demo of the app: Home, then Season Forecast, then Will It Be Dropped? (the author's view), "
+            "then Model Report")
+DEMO_MAX_BYTES = 10 * 1024 * 1024
 A_NAMES = {"B1": "Baseline 1: the score stays where it is after episode 3",
            "B2": "Baseline 2: every show gets the average finale score",
            "B3": "Baseline 3: a straight-line fit on the episode-3 score",
@@ -156,8 +161,14 @@ def screenshots_block(root=PROJECT_ROOT):
     return "\n".join(f"**{title}**\n\n![{title}]({path})\n" for path, title in SCREENSHOTS).rstrip()
 
 
+def demo_block(root=PROJECT_ROOT):
+    if not (root / DEMO_GIF).exists():
+        return f"*A 30-second demo GIF is added after the app is deployed: `{DEMO_GIF}`.*"
+    return f"![{DEMO_ALT}]({DEMO_GIF})"
+
+
 def render(a, b, evidence_rows, root=PROJECT_ROOT):
-    return {"SUMMARY": summary_block(a, b), "RESULTS": results_block(a, b),
+    return {"DEMO": demo_block(root), "SUMMARY": summary_block(a, b), "RESULTS": results_block(a, b),
             "EVIDENCE": evidence_block(evidence_rows), "SCREENSHOTS": screenshots_block(root)}
 
 

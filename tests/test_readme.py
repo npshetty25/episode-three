@@ -88,6 +88,20 @@ def test_screenshots_block_waits_for_all_three_images(tmp_path):
     assert block.count("![") == 3 and "docs/img/model-report.png" in block
 
 
+def test_demo_block_waits_for_the_gif_and_has_alt_text(tmp_path):
+    assert rr.demo_block(tmp_path) == "*A 30-second demo GIF is added after the app is deployed: `docs/img/demo.gif`.*"
+    (tmp_path / "docs/img").mkdir(parents=True)
+    (tmp_path / rr.DEMO_GIF).write_bytes(b"GIF89a")
+    block = rr.demo_block(tmp_path)
+    assert block.startswith("![30-second demo of the app: Home, then Season Forecast") and block.endswith("(docs/img/demo.gif)")
+
+
+def test_committed_demo_gif_is_at_most_10_mb():
+    gif = ROOT / rr.DEMO_GIF
+    if gif.exists():
+        assert gif.stat().st_size <= rr.DEMO_MAX_BYTES, f"{rr.DEMO_GIF} is {gif.stat().st_size / 2**20:.1f} MB (limit 10 MB)"
+
+
 # --- The committed README.md --------------------------------------------------------------------------------------------
 
 README = ROOT / "README.md"

@@ -4,6 +4,10 @@
 
 **Live app:** `<APP_URL>` (link added after deployment) · **Built with:** Python, MongoDB Atlas, scikit-learn, Streamlit
 
+<!-- DEMO:START -->
+*A 30-second demo GIF is added after the app is deployed: `docs/img/demo.gif`.*
+<!-- DEMO:END -->
+
 ## In 30 seconds
 
 <!-- SUMMARY:START -->
