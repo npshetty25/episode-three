@@ -46,6 +46,7 @@ WHERE THE RESULTS LIVE
 - public_data/: the committed JSON snapshot the public app reads (no Kaggle user rows; guarded by tests).
 
 DEPLOYMENT
+Live app: https://episode-three.streamlit.app/ (released as git tag v1.0).
 The app reads JSON snapshots only and never connects to MongoDB, so the hosted app needs no secrets and no Atlas
 allowlist entry. Streamlit Community Cloud: main file app/Home.py, Python 3.13, requirements in app/requirements.txt.
 Locally it reads app_data/ (git-ignored; includes anonymous Kaggle test users) when present, otherwise public_data/.

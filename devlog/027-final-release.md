@@ -61,9 +61,18 @@ Eight items, each printing `PASS`/`FAIL` with a detail. A check that crashes cou
 - **A release checklist as code:** a list in your head gets skipped when you're tired; a script that exits 1 cannot be skipped by accident, and its output is the proof you attach to the release.
 - **An annotated tag** (`git tag -a`) is a named, dated, signed-off pointer to one commit: "v1.0 is exactly this code". Recruiters (and you, in a year) can check out that state even after later commits.
 
+## Addendum: app link, demo GIF, release
+
+- **Live app:** https://episode-three.streamlit.app/ (deployed by the author; the author checked every page). `<APP_URL>` is replaced and `test_readme_shape` now checks the link and that no placeholder is left.
+- **Demo GIF:** the author's recording was 15.07 MB, 1902×801, 566 frames, 65.6 s: over the 10 MB limit, and longer than the ~30 s target.
+  - Before publishing, I checked frames at 0, 7, 21, 43, 51, 56 and 65 s: only the app's address, the public AniList username and extension icons are visible.
+  - I reduced it to 960 px wide (GitHub shows README images at most about 880 px wide), with one palette shared by all frames so unchanged areas stay identical between frames: **9.25 MB**, all 566 frames and the 65.6 s timing kept. A first attempt with one palette per frame grew to 16.33 MB, because every pixel then counted as changed.
+  - The original is kept outside the repo.
+  - **Deviation:** it runs 65.6 s, not ~30 s, and shows Home → Model Report → Season Forecast → Will It Be Dropped? (author view) → About and Credits, not the planned order. The alt text follows the recording.
+- README: 172 lines. Commit `cd3c7fa TASK 027: README app link + demo`.
+- **Still a note:** the Screenshots section reads "*Screenshots are added after the app is deployed: …*". The three PNGs were never recorded; that is for the instructor to decide (record them, or drop the section now that the GIF exists).
+- The release check and the tag follow on the commit that adds this addendum (the hash is in the report).
+
 ## Next
 
-1. The author deploys on share.streamlit.io (main file `app/Home.py`, Python 3.13) and sends the URL.
-2. The author records `docs/img/demo.gif`.
-3. The developer fills `<APP_URL>`, adds the GIF, and re-runs the renderer and the release check.
-4. After the author confirms the cloud app works: `git tag -a v1.0 -m "Episode Three v1.0"`, then push the tag.
+None: v1.0 is released. To reopen the project, see `docs/INSTRUCTOR_HANDOFF.md`.
