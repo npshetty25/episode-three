@@ -74,6 +74,18 @@ Consequence, written down in the spec: an entry added within 60 s of a whole bur
 
 Atlas was still unreachable on 2026-12-16. Added `python -m scripts.sync_anilist --check-origins`. It recomputes every stored entry's origin from its stored `created_at` with the current rule, then prints how many would change and the first 20 `_id`s. It uses 0 AniList requests and does not depend on the 24-hour skip. Test: a stored 50-entry burst straddling a minute boundary, which the old rule saved as "anilist", is reported; once corrected, nothing is reported. pytest: `440 passed, 2 deselected in 155.27s`, exit code 0.
 
+## Addendum (2026-12-16): Atlas reachable again; the blocked checks
+
+The author added the current IP to Atlas Network Access. All of the following used 0 AniList requests.
+- `python -m scripts.backup_db`: 14 collections, 42,943 documents, **8.07 MB compressed, 15 files** (14 `.json.gz` + `manifest.json`) in `backups/2026-12-16/`. Largest: `mal_user_lists` 5.0 MB, `titles` 1.4 MB. `git status` is clean (git-ignored).
+- `python -m pytest -m live -q tests/test_backup.py`: `1 passed, 8 deselected`, exit code 0.
+- A full restore of the real backup into a scratch database `episode_three_restore_check`: every collection's documents (compared in full, sorted by `_id`) and index names were **identical** to `episode_three`. 0 collections differed. The scratch database was then dropped.
+- `restore_db ... --target episode_three` without the flag: "Restore refused: …", exit code 2.
+- `python -m scripts.sync_anilist --check-origins`: 12,735 stored entries, **0 would change**. The ±60 s rule agrees with the minute rule on the real list, as expected: both imports were created inside single minutes.
+- Snapshots: `export_app_snapshot` and `export_app_snapshot --public` re-exported. Only `exported_at` changed in every file (checked field by field), and the sizes were identical. Committed as `bfe9803 TASK 026: snapshots`. `export_dropped_demo` was **not** re-run: it re-syncs and refreshes through AniList (up to 50 requests), and the labels live in the page, so it would change nothing the chart shows.
+
+Still for the author (spends AniList requests): `python -m scripts.sync_anilist` with the normal 24-hour rule (at most 30 requests). Its "Origin changes vs the stored entries" line should read 0.
+
 ## Next
 
-Once the author's IP is back on the Atlas allowlist: `python -m scripts.backup_db`, `python -m pytest -m live -q`, `python -m scripts.sync_anilist --check-origins` (0 requests; expect 0), then `python -m scripts.sync_anilist` (it reports origin changes; expect 0), then `export_dropped_demo`, `export_app_snapshot` and `export_app_snapshot --public`, and commit the refreshed `public_data/`.
+The author's sync (above), then the TASK 026 report to the instructor.
