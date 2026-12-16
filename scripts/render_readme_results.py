@@ -27,8 +27,8 @@ SCREENSHOTS = [("docs/img/season-forecast.png", "Season Forecast"),
                ("docs/img/will-it-be-dropped.png", "Will It Be Dropped? (the author's view)"),
                ("docs/img/model-report.png", "Model Report")]
 DEMO_GIF = "docs/img/demo.gif"
-DEMO_ALT = ("30-second demo of the app: Home, then Season Forecast, then Will It Be Dropped? (the author's view), "
-            "then Model Report")
+DEMO_ALT = ("Demo of the live app: Home, then Model Report, then Season Forecast, then Will It Be Dropped? "
+            "(the author's view), then About and Credits")
 DEMO_MAX_BYTES = 10 * 1024 * 1024
 A_NAMES = {"B1": "Baseline 1: the score stays where it is after episode 3",
            "B2": "Baseline 2: every show gets the average finale score",
@@ -163,7 +163,7 @@ def screenshots_block(root=PROJECT_ROOT):
 
 def demo_block(root=PROJECT_ROOT):
     if not (root / DEMO_GIF).exists():
-        return f"*A 30-second demo GIF is added after the app is deployed: `{DEMO_GIF}`.*"
+        return f"*A demo GIF is added after the app is deployed: `{DEMO_GIF}`.*"
     return f"![{DEMO_ALT}]({DEMO_GIF})"
 
 

@@ -2,10 +2,10 @@
 
 **Two ML models on anime data: one predicts a new anime season's final score after only three episodes, the other predicts whether a viewer will finish or drop a show. A read-only copy of the author's AniList list demonstrates them on a real profile.**
 
-**Live app:** `<APP_URL>` (link added after deployment) · **Built with:** Python, MongoDB Atlas, scikit-learn, Streamlit
+**Live app:** [episode-three.streamlit.app](https://episode-three.streamlit.app/) · **Built with:** Python, MongoDB Atlas, scikit-learn, Streamlit
 
 <!-- DEMO:START -->
-*A 30-second demo GIF is added after the app is deployed: `docs/img/demo.gif`.*
+![Demo of the live app: Home, then Model Report, then Season Forecast, then Will It Be Dropped? (the author's view), then About and Credits](docs/img/demo.gif)
 <!-- DEMO:END -->
 
 ## In 30 seconds

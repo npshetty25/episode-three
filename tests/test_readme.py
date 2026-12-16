@@ -89,11 +89,11 @@ def test_screenshots_block_waits_for_all_three_images(tmp_path):
 
 
 def test_demo_block_waits_for_the_gif_and_has_alt_text(tmp_path):
-    assert rr.demo_block(tmp_path) == "*A 30-second demo GIF is added after the app is deployed: `docs/img/demo.gif`.*"
+    assert rr.demo_block(tmp_path) == "*A demo GIF is added after the app is deployed: `docs/img/demo.gif`.*"
     (tmp_path / "docs/img").mkdir(parents=True)
     (tmp_path / rr.DEMO_GIF).write_bytes(b"GIF89a")
     block = rr.demo_block(tmp_path)
-    assert block.startswith("![30-second demo of the app: Home, then Season Forecast") and block.endswith("(docs/img/demo.gif)")
+    assert block.startswith("![Demo of the live app: Home, then Model Report, then Season Forecast") and block.endswith("(docs/img/demo.gif)")
 
 
 def test_committed_demo_gif_is_at_most_10_mb():
@@ -129,7 +129,8 @@ def test_readme_follows_the_wording_rules():
 def test_readme_shape():
     text = README.read_text(encoding="utf-8")
     assert len(text.splitlines()) <= 250
-    assert "`<APP_URL>`" in text and "```mermaid" in text
+    assert "**Live app:** [episode-three.streamlit.app](https://episode-three.streamlit.app/)" in text and "<APP_URL>" not in text
+    assert "```mermaid" in text
     for heading in ("## In 30 seconds", "## Architecture", "## How each model works", "## Results",
                     "## How the evaluation was kept honest", "## Limitations", "## How this was built (from the author)",
                     "## Run it locally", "## Credits and data terms", "## License"):
