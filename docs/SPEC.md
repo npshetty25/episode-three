@@ -1,8 +1,16 @@
-# Episode Three: Project Spec v1.26 (2026-12-15)
+# Episode Three: Project Spec v1.27 (2026-12-16)
 
 > Written by the instructor; saved here verbatim by TASK 002. Changes to the plan go into a new spec version with a changelog entry, not silent edits.
 
 ## Changelog
+
+**v1.27 (2026-12-16)**, TASK 027 (final release; **0 AniList requests** by the developer). **v1.0 released.**
+1. **TASK 026 sync result.** The author's `sync_anilist` on 2026-12-16 used 26 AniList requests. Entries: 12,735, all unchanged (0 inserted / modified / deleted). Titles: 10,950 modified (daily score and popularity changes), 1,785 unchanged. Origin: mal_import 12,735. "Origin changes vs the stored entries: 0", matching the 0-request `sync_anilist --check-origins`.
+2. **Label fix.** `drop_share_n` (AniList's COMPLETED + DROPPED count for the show) is labelled "Finished+dropped count". It is not one of the 10 inputs on the importance chart, so the chart is unchanged. The snapshots were re-exported; only `exported_at` and `last_synced_at` changed.
+3. **Release check.** `python -m scripts.release_check` prints PASS/FAIL for: secret scan 0 secrets; README render "no change"; `public_data/` with 0 Kaggle user rows and a public manifest; every README link to a repo file exists; LICENSE is the exact MIT text; both test locks are ancestors of their results commits; pytest exit code 0; git status clean (checked last). Exit code 1 if any item fails.
+4. **README demo and app link.** A generated DEMO block under the pitch shows `docs/img/demo.gif` (≤ 10 MB, about 30 s: Home → Season Forecast → Will It Be Dropped? author view → Model Report) with alt text once the file exists, and a one-line note until then. `<APP_URL>` is replaced by the live URL when the author deploys, together with `test_readme_shape`.
+5. **Handoff.** `docs/INSTRUCTOR_HANDOFF.md` describes the final state: phases done, where the results live, and how to resume (re-add the IP, resume a paused cluster, back up and restore, refresh, run the release check, never reuse the v1 test sets).
+6. **v1.0.** The annotated tag `v1.0` ("Episode Three v1.0") goes on the release commit after the author confirms the cloud app works. Phase 12 is done. The limitations list is unchanged.
 
 **v1.26 (2026-12-15)**, TASK 026 (README wording rulings, backups, small cleanups; **0 AniList requests**). From now on every report shows pytest's own final line and its exit code (no piping through tail or head).
 1. **README wording.** (1) "What we didn't find in existing tools (as far as our research went):" replaces "New here, as far as our research found:". (2) After Model B's FAIL line, generated from the report: "The bar was judged on the point estimate, as decided before testing; the interval (+0.020 to +0.031) doesn't rule out a true gain of 0.03." (it says "rules out" if the interval's top is below the bar). (3) The calibration sentence is generated: "in every tenth, the mean predicted probability was within <largest gap, rounded up to 0.01> of the observed drop rate (largest gap: <tenth>, <predicted> vs <observed>)"; today 0.02, top tenth, 0.339 vs 0.356. (4) Section title "How this was built (from the author)".
