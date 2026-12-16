@@ -73,6 +73,18 @@ Eight items, each printing `PASS`/`FAIL` with a detail. A check that crashes cou
 - **Still a note:** the Screenshots section reads "*Screenshots are added after the app is deployed: …*". The three PNGs were never recorded; that is for the instructor to decide (record them, or drop the section now that the GIF exists).
 - The release check and the tag follow on the commit that adds this addendum (the hash is in the report).
 
+## Close (2026-12-16): screenshots section removed
+
+Instructor decisions:
+- The 65 s GIF is accepted as recorded (order and alt text unchanged).
+- The README's Screenshots section goes: the GIF and the live app cover it.
+
+What changed:
+- Removed the section, the SCREENSHOTS generator block, its 3 PNG paths and its test; `test_readme_shape` now checks the section stays gone.
+- README: 166 lines. The renderer fills 4 blocks; both runs said "no change" (the block was removed from the README by hand).
+- Commit `d714fd3 TASK 027: remove screenshots section`. This is a docs-only change after the release, so **`v1.0` stays on `6c4368b`**: a published tag is never moved.
+- Release check on `d714fd3`: 8 of 8 PASS (pytest `449 passed, 2 deselected in 77.12s`, exit code 0; one test fewer, the screenshots test).
+
 ## Next
 
 None: v1.0 is released. To reopen the project, see `docs/INSTRUCTOR_HANDOFF.md`.
