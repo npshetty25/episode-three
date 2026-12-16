@@ -5,6 +5,7 @@ Run from the episode-three folder:
     python scripts\\sync_anilist.py --force      # sync even if the last sync was recent
     python scripts\\sync_anilist.py --test       # into episode_three_test instead
     python scripts\\sync_anilist.py --stale      # list entries to fix on AniList (no AniList request)
+    python scripts\\sync_anilist.py --check-origins  # recompute stored origins with the current rule (no AniList request)
     python scripts\\sync_anilist.py --username someone
 """
 import argparse
@@ -35,11 +36,24 @@ def print_stale(database, username):
     print(f"Entries with no start or finish date: {anilist_sync.count_without_dates(entries)} of {len(entries)}")
 
 
+def print_origin_check(database, username):
+    entries = list(database["my_entries"].find(anilist_sync.stored_entries_filter(username),
+                                               {"origin": 1, "created_at": 1}))
+    changed = anilist_sync.recheck_origins(entries)
+    print(f"\nOrigins recomputed for {len(entries)} stored entries (>= {anilist_sync.IMPORT_BURST_MIN_ENTRIES} "
+          f"entries within {anilist_sync.IMPORT_BURST_WINDOW_SECONDS} s): {len(changed)} would change")
+    for _id in changed[:20]:
+        print(f"  {_id}")
+    print("AniList requests used: 0")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Sync a public AniList anime list into MongoDB.")
     parser.add_argument("--username", help="AniList username (default: ANILIST_USERNAME from .env)")
     parser.add_argument("--test", action="store_true", help=f"write to the {TEST_DB} database")
     parser.add_argument("--stale", action="store_true", help="only print the stale-entry report from the database")
+    parser.add_argument("--check-origins", action="store_true",
+                        help="recompute the stored entries' origins with the current burst rule (no AniList request)")
     parser.add_argument("--force", action="store_true",
                         help=f"sync even if the last sync was under {anilist_sync.SYNC_MIN_INTERVAL_HOURS} hours ago")
     args = parser.parse_args()
@@ -51,6 +65,9 @@ def main():
 
     if args.stale:
         print_stale(database, username)
+        return
+    if args.check_origins:
+        print_origin_check(database, username)
         return
 
     # Fail fast: check Atlas before any AniList request (a sync is 26 requests).

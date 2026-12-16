@@ -70,6 +70,10 @@ Consequence, written down in the spec: an entry added within 60 s of a whole bur
 - **Sliding window vs clock minute:** "same minute" is like asking whether two people were born the same day. Two people born 5 minutes apart on either side of midnight fail that test. "Within 60 s of each other" has no boundary to fall across.
 - **Refuse before writing:** every check happens before the first insert, so a refused restore leaves the database exactly as it was.
 
+## Addendum (2026-12-16): origin check without AniList requests
+
+Atlas was still unreachable on 2026-12-16. Added `python -m scripts.sync_anilist --check-origins`. It recomputes every stored entry's origin from its stored `created_at` with the current rule, then prints how many would change and the first 20 `_id`s. It uses 0 AniList requests and does not depend on the 24-hour skip. Test: a stored 50-entry burst straddling a minute boundary, which the old rule saved as "anilist", is reported; once corrected, nothing is reported. pytest: `440 passed, 2 deselected in 155.27s`, exit code 0.
+
 ## Next
 
-Once the author's IP is back on the Atlas allowlist: `python -m scripts.backup_db`, `python -m pytest -m live -q`, `python -m scripts.sync_anilist` (it reports origin changes; expect 0), then `export_dropped_demo`, `export_app_snapshot` and `export_app_snapshot --public`, and commit the refreshed `public_data/`.
+Once the author's IP is back on the Atlas allowlist: `python -m scripts.backup_db`, `python -m pytest -m live -q`, `python -m scripts.sync_anilist --check-origins` (0 requests; expect 0), then `python -m scripts.sync_anilist` (it reports origin changes; expect 0), then `export_dropped_demo`, `export_app_snapshot` and `export_app_snapshot --public`, and commit the refreshed `public_data/`.

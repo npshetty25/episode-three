@@ -133,6 +133,19 @@ def test_origin_changes_lists_only_entries_whose_origin_moved():
     assert anilist_sync.origin_changes(stored, fresh) == ["a"]
 
 
+def test_recheck_origins_finds_entries_the_old_minute_rule_got_wrong():
+    """--check-origins: a burst straddling a minute boundary was stored as 'anilist' by the old rule."""
+    start = datetime(2026, 10, 10, 12, 59, 35, tzinfo=timezone.utc)
+    stored = [{"_id": f"anilist_entry:{i}", "created_at": start + timedelta(seconds=i), "origin": "anilist"}
+              for i in range(50)]
+    stored.append({"_id": "anilist_entry:hand", "created_at": start + timedelta(days=1), "origin": "anilist"})
+    stored.append({"_id": "anilist_entry:nodate", "created_at": None, "origin": "mal_import"})
+    assert anilist_sync.recheck_origins(stored) == sorted(f"anilist_entry:{i}" for i in range(50))
+    for doc in stored[:50]:
+        doc["origin"] = "mal_import"
+    assert anilist_sync.recheck_origins(stored) == []
+
+
 def test_missing_created_at_counts_as_import():
     assert origins([None, 0, IMPORT_MINUTE]) == ["mal_import", "mal_import", "anilist"]
 

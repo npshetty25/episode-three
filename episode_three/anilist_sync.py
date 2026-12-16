@@ -162,6 +162,18 @@ def origin_changes(stored_docs, fresh_docs):
     return sorted(doc["_id"] for doc in fresh_docs if doc["_id"] in stored and stored[doc["_id"]] != doc["origin"])
 
 
+def recheck_origins(stored_docs, min_entries=IMPORT_BURST_MIN_ENTRIES):
+    """Recompute every stored entry's origin from its stored created_at with the current rule (0 AniList requests).
+
+    Returns the _ids whose stored origin differs, sorted. created_at was stored from AniList's createdAt (whole
+    seconds), so .timestamp() gives back the exact createdAt.
+    """
+    created = [int(doc["created_at"].timestamp()) if doc.get("created_at") else None for doc in stored_docs]
+    fresh = [{"_id": doc["_id"], "origin": origin}
+             for doc, origin in zip(stored_docs, entry_origins(created, min_entries))]
+    return origin_changes(stored_docs, fresh)
+
+
 def to_entry_doc(entry, username, changed_at, origin):
     """One AniList list entry -> one my_entries document.
 
