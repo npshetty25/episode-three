@@ -84,8 +84,15 @@ The author added the current IP to Atlas Network Access. All of the following us
 - `python -m scripts.sync_anilist --check-origins`: 12,735 stored entries, **0 would change**. The ±60 s rule agrees with the minute rule on the real list, as expected: both imports were created inside single minutes.
 - Snapshots: `export_app_snapshot` and `export_app_snapshot --public` re-exported. Only `exported_at` changed in every file (checked field by field), and the sizes were identical. Committed as `bfe9803 TASK 026: snapshots`. `export_dropped_demo` was **not** re-run: it re-syncs and refreshes through AniList (up to 50 requests), and the labels live in the page, so it would change nothing the chart shows.
 
-Still for the author (spends AniList requests): `python -m scripts.sync_anilist` with the normal 24-hour rule (at most 30 requests). Its "Origin changes vs the stored entries" line should read 0.
+## Addendum (2026-12-16): the author's sync (closes TASK 026)
+
+The author ran `python -m scripts.sync_anilist` on 2026-12-16 with the normal 24-hour rule:
+- **26 AniList requests** (budget 30).
+- Entries: 12,735, all unchanged (0 inserted, 0 modified, 0 deleted).
+- Titles: 10,950 modified (AniList's daily score and popularity changes), 1,785 unchanged.
+- Origin: mal_import 12,735.
+- **"Origin changes vs the stored entries: 0"**: the same answer as `--check-origins`, now from a real sync.
 
 ## Next
 
-The author's sync (above), then the TASK 026 report to the instructor.
+TASK 027: final release (label fix, demo GIF, release checklist, v1.0 tag).
